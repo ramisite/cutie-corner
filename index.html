@@ -1,581 +1,372 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cutie Corner | Keychains & Matching Gifts Algeria 🇩🇿</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Fredoka (Retro Rounded Logo), Plus Jakarta Sans (Clean UI), Space Mono (Tags & Promos) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-  <!-- Font Awesome for crisp icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <title>CUTIE CORNER — Keychains, Accessoires &amp; Cadeaux Mignons</title>
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              pink: '#FADADD',
-              pinkLight: '#FFF5F6',
-              pinkMid: '#F5C2C7',
-              maroon: '#6D071A',
-              maroonDark: '#4D0412',
-              cream: '#FFFDFD',
-            }
-          },
-          fontFamily: {
-            logo: ['"Fredoka"', 'cursive', 'sans-serif'],
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            mono: ['"Space Mono"', 'monospace'],
-          }
-        }
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      --font-logo: "Fredoka", system-ui, sans-serif;
+      --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+
+      --color-brand-pink: #F6C8D0;
+      --color-brand-pinkLight: #FDF2F4;
+      --color-brand-pinkMid: #FADCE2;
+      --color-brand-maroon: #6D071A;
+      --color-brand-maroonDark: #4A0411;
+      --color-brand-cream: #FFF8F9;
+    }
+
+    @layer base {
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--color-brand-cream);
+        color: var(--color-brand-maroon);
+        overflow-x: hidden;
       }
     }
-  </script>
 
-  <style>
-    body {
-      background-color: #FFFDFD;
-      color: #6D071A;
-      overflow-x: hidden;
-    }
-
-    /* Infinite Marquee Animation */
-    @keyframes marquee {
+    @keyframes marqueeScroll {
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
+
     .animate-marquee {
       display: flex;
       width: max-content;
-      animation: marquee 22s linear infinite;
+      animation: marqueeScroll 26s linear infinite;
     }
+
     .animate-marquee:hover {
       animation-play-state: paused;
     }
 
-    /* Subtle floating doodles */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(3deg); }
-    }
-    .animate-float {
-      animation: floatSlow 6s ease-in-out infinite;
-    }
-
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #FFF5F6;
+      background: #FDF2F4;
     }
     ::-webkit-scrollbar-thumb {
-      background: #6D071A;
+      background: #6D071A40;
       border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6D071A70;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-brand-pink selection:text-brand-maroon">
+<body class="bg-brand-cream text-brand-maroon antialiased selection:bg-brand-pink selection:text-brand-maroon">
 
-  <!-- ==================== STICKY TOP NAVBAR ==================== -->
-  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-maroon/15">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
-      
-      <!-- Left: Custom Circular Logo + Brand Name -->
-      <a href="#" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none">
-        <!-- Custom SVG matching user's exact Cutie Corner logo -->
-        <div id="navLogoContainer" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-brand-pink flex items-center justify-center shadow-sm border border-brand-maroon/15 group-hover:scale-105 transition-transform shrink-0 overflow-hidden">
-          <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="58" fill="#FADADD"/>
-            <!-- Left Burst Strokes -->
-            <path d="M12 43 L21 47 M10 55 L20 55 M13 67 L22 63" stroke="#6D071A" stroke-width="4" stroke-linecap="round"/>
-            <!-- Right Burst Strokes -->
-            <path d="M108 43 L99 47 M110 55 L100 55 M107 67 L98 63" stroke="#6D071A" stroke-width="4" stroke-linecap="round"/>
-            <!-- Stacked Bubbly Retro Text -->
-            <text x="58" y="54" text-anchor="middle" fill="#6D071A" font-family="'Fredoka', sans-serif" font-weight="700" font-size="27" letter-spacing="-0.8">Cutie</text>
-            <!-- Cute Maroon Heart replacing dot above 'i' -->
-            <path d="M72 31.5 C70.5 29.8 68 30.7 68 32.8 C68 34.8 72 37.5 72 37.5 C72 37.5 76 34.8 76 32.8 C76 30.7 73.5 29.8 72 31.5 Z" fill="#6D071A"/>
-            <text x="60" y="81" text-anchor="middle" fill="#6D071A" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.8">Corner</text>
-          </svg>
+  <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
+  <div class="bg-brand-maroon text-white py-2 px-4 text-center font-mono text-[11px] sm:text-xs tracking-wider uppercase">
+    LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿
+  </div>
+
+  <!-- ==================== 2. STICKY HEADER BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-maroon/12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="openMenuBtn" type="button" aria-label="Ouvrir le menu" class="w-10 h-10 rounded-full hover:bg-brand-pink/50 text-brand-maroon flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-bars text-base"></i>
+        </button>
+        <button id="searchToggleBtn" type="button" aria-label="Rechercher un produit" class="w-10 h-10 rounded-full hover:bg-brand-pink/50 text-brand-maroon flex items-center justify-center transition-colors">
+          <i class="fa-solid fa-magnifying-glass text-base"></i>
+        </button>
+      </div>
+
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div id="headerLogoBadge" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-pink border border-brand-maroon/15 overflow-hidden flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
         </div>
-        <span id="navBrandTitle" class="font-extrabold text-base sm:text-xl tracking-tight text-brand-maroon uppercase">
+        <span id="headerBrandName" class="font-logo text-lg sm:text-xl font-bold tracking-tight text-brand-maroon uppercase">
           CUTIE CORNER
         </span>
       </a>
 
-      <!-- Right: Search, Cart, Hamburger Menu -->
-      <div class="flex items-center gap-1 sm:gap-2">
-        <!-- Search Toggle -->
-        <button id="searchToggleBtn" aria-label="Search products" class="p-2.5 rounded-full text-brand-maroon hover:bg-brand-pink/50 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path stroke-linecap="round" d="M20 20l-3.5-3.5"></path>
-          </svg>
-        </button>
-
-        <!-- Cart Button -->
-        <button id="openCartBtn" aria-label="Open Cart" class="relative p-2.5 rounded-full text-brand-maroon hover:bg-brand-pink/50 transition-colors">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path>
-          </svg>
-          <span id="cartBadge" class="absolute top-1 right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-maroon text-white text-[11px] font-bold flex items-center justify-center shadow-sm">
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="openCartBtn" type="button" aria-label="Ouvrir le panier" class="relative h-10 px-3.5 rounded-full bg-brand-pink hover:bg-brand-pinkMid text-brand-maroon font-mono text-xs font-bold flex items-center gap-2 transition-colors shadow-xs">
+          <i class="fa-solid fa-bag-shopping text-sm"></i>
+          <span>Panier</span>
+          <span id="cartBadge" class="min-w-5 h-5 px-1.5 rounded-full bg-brand-maroon text-white text-[11px] font-bold flex items-center justify-center">
             0
           </span>
-        </button>
-
-        <!-- Hamburger Menu -->
-        <button id="openMenuBtn" aria-label="Open Menu" class="p-2.5 rounded-full text-brand-maroon hover:bg-brand-pink/50 transition-colors">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
         </button>
       </div>
     </div>
 
-    <!-- Collapsible Search Bar -->
-    <div id="searchBarContainer" class="hidden border-t border-brand-maroon/10 bg-brand-pinkLight px-4 py-3">
-      <div class="max-w-5xl mx-auto relative flex items-center">
-        <input type="text" id="searchInput" placeholder="Search keychains, couple gifts, ninja bike, helmet..." 
-               class="w-full pl-4 pr-10 py-2.5 rounded-xl bg-white border border-brand-maroon/20 text-brand-maroon placeholder-brand-maroon/40 text-sm focus:outline-none focus:border-brand-maroon">
-        <button id="clearSearchBtn" class="absolute right-3 text-brand-maroon/50 hover:text-brand-maroon text-sm font-mono">
-          ✕
+    <div id="searchBarContainer" class="hidden border-t border-brand-maroon/10 bg-brand-pinkLight/70 px-4 sm:px-6 py-3">
+      <div class="max-w-2xl mx-auto flex items-center gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-maroon/50 text-xs"></i>
+          <input type="text" id="searchInput" placeholder="Rechercher un keychain, accessoire, cadeau..."
+                 class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-brand-maroon/20 text-sm text-brand-maroon placeholder:text-brand-maroon/45 focus:outline-none focus:border-brand-maroon" />
+        </div>
+        <button id="clearSearchBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white border border-brand-maroon/20 font-mono text-xs font-bold text-brand-maroon hover:bg-brand-pink/40 transition-colors">
+          Effacer
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section class="relative overflow-hidden pt-10 pb-14 sm:pt-16 sm:pb-20 px-4 sm:px-6">
-    
-    <!-- Soft Pastel Blob & Decorative Line-Art Doodles (Matching Reference Vibe) -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <!-- Soft Pink Arch Shape -->
-      <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-[92%] max-w-2xl h-[460px] bg-brand-pink/35 rounded-t-full rounded-b-[4rem] -z-10"></div>
-
-      <!-- Translucent Watermark Emblem -->
-      <svg class="absolute right-[-40px] bottom-10 w-72 h-72 text-brand-maroon/[0.04] -z-10" viewBox="0 0 200 200" fill="currentColor">
-        <circle cx="100" cy="100" r="95"/>
-      </svg>
-
-      <!-- Groovy Flower Line-Art Doodle (Top Left) -->
-      <svg class="animate-float absolute top-14 left-6 sm:left-24 w-24 h-24 text-brand-maroon/25" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path d="M50 35 C42 15, 22 22, 35 42 C15 42, 15 62, 35 58 C22 78, 42 85, 50 65 C58 85, 78 78, 65 58 C85 62, 85 42, 65 42 C78 22, 58 15, 50 35 Z"/>
-        <circle cx="50" cy="50" r="6"/>
-      </svg>
-
-      <!-- Groovy Flower & Heart Doodle (Bottom Right) -->
-      <svg class="animate-float absolute bottom-12 right-6 sm:right-24 w-20 h-20 text-brand-maroon/30" style="animation-delay: 2s;" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
-        <path d="M50 35 C42 15, 22 22, 35 42 C15 42, 15 62, 35 58 C22 78, 42 85, 50 65 C58 85, 78 78, 65 58 C85 62, 85 42, 65 42 C78 22, 58 15, 50 35 Z"/>
-        <circle cx="50" cy="50" r="5"/>
-      </svg>
-    </div>
-
-    <!-- Hero Content -->
-    <div class="max-w-3xl mx-auto relative z-10">
-    <!-- Soft Pastel Blob & Decorative Line-Art Heart Doodles -->
-    <div class="pointer-events-none absolute inset-0 overflow-hidden">
-      <!-- Soft Pink Arch Shape -->
-      <div class="absolute -top-10 left-1/2 -translate-x-1/2 w-[92%] max-w-2xl h-[460px] bg-brand-pink/35 rounded-t-full rounded-b-[4rem] -z-10"></div>
-
-      <!-- Translucent Heart Watermark Emblem -->
-      <svg class="absolute right-[-30px] bottom-10 w-72 h-72 text-brand-maroon/[0.04] -z-10" viewBox="0 0 100 100" fill="currentColor">
-        <path d="M50 86 C50 86 12 60 12 34 C12 20 23 11 35 11 C42 11 47 15 50 20 C53 15 58 11 65 11 C77 11 88 20 88 34 C88 60 50 86 50 86 Z"/>
-      </svg>
-
-      <!-- Minimalist Line-Art Heart Doodle (Top Left) -->
-      <svg class="animate-float absolute top-14 left-6 sm:left-24 w-24 h-24 text-brand-maroon/25" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M50 82 C50 82 14 57 14 33 C14 21 23 13 34 13 C41 13 47 17 50 22 C53 17 59 13 66 13 C77 13 86 21 86 33 C86 57 50 82 50 82 Z"/>
-      </svg>
-
-      <!-- Minimalist Line-Art Heart Doodle (Bottom Right) -->
-      <svg class="animate-float absolute bottom-12 right-6 sm:right-24 w-20 h-20 text-brand-maroon/30" style="animation-delay: 2s;" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M50 82 C50 82 14 57 14 33 C14 21 23 13 34 13 C41 13 47 17 50 22 C53 17 59 13 66 13 C77 13 86 21 86 33 C86 57 50 82 50 82 Z"/>
-      </svg>
-    </div>
-
-    <!-- Hero Content -->
-    <div class="max-w-3xl mx-auto relative z-10">
-      <p id="heroTaglineDisplay" class="font-mono text-xs sm:text-sm tracking-[0.18em] uppercase text-brand-maroon/75 mb-4">
-        KEYCHAINS • COUPLE SETS • NATIONWIDE DELIVERY 🇩🇿
+  <!-- ==================== 3. HERO SECTION ==================== -->
+  <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-4xl mx-auto text-center relative z-10">
+      <p id="heroTagline" class="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-brand-maroon/70 mb-3">
+        KEYCHAINS • ACCESSOIRES • CADEAUX MIGNONS
       </p>
-
-      <h1 id="heroHeadlineDisplay" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-brand-maroon leading-[1.08] mb-6">
-        Cute keychains & matching gifts, delivered anywhere in Algeria.
+      <h1 id="heroHeadline" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-brand-maroon leading-[1.08] mb-5">
+        Des petits détails qui font toute la différence.
       </h1>
-
-      <p id="heroDescriptionDisplay" class="text-base sm:text-lg text-brand-maroon/80 leading-relaxed max-w-xl mb-8">
-        Cutie Corner is your favorite Algerian spot for matching couple keychains, Lego figures, mini helmets & die-cast bikes. Straight from your Pinterest & TikTok feed to your hands.
+      <p id="heroDescription" class="max-w-2xl mx-auto text-sm sm:text-base text-brand-maroon/80 leading-relaxed mb-7">
+        Découvrez notre sélection de porte-clés adorables, accessoires tendance et idées cadeaux soignées. Commande simple en quelques clics avec livraison vers les 58 wilayas.
       </p>
-
-      <!-- Dual CTA Buttons -->
-      <div class="flex flex-col sm:flex-row gap-3.5 sm:max-w-md">
-        <a id="heroPrimaryBtn" href="#products-section" class="w-full py-4 px-6 rounded-xl bg-brand-maroon text-white font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-center shadow-md hover:bg-brand-maroonDark active:scale-[0.98] transition-all">
-          VIEW ALL PRODUCTS
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a id="heroPrimaryBtn" href="#productsSection" class="px-6 py-3.5 rounded-2xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm transition-colors">
+          VOIR TOUS LES PRODUITS
         </a>
-        <a id="heroInstagramBtn" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-full py-4 px-6 rounded-xl bg-white/90 border-2 border-brand-maroon text-brand-maroon font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-center hover:bg-brand-pink/40 active:scale-[0.98] transition-all">
-          FOLLOW ON INSTAGRAM
+        <a id="heroSecondaryBtn" href="#footerSection" class="px-6 py-3.5 rounded-2xl bg-brand-pink hover:bg-brand-pinkMid text-brand-maroon font-mono text-xs sm:text-sm font-bold uppercase tracking-wider border border-brand-maroon/15 transition-colors">
+          NOUS CONTACTER
         </a>
-      </div>
-
-      <div class="mt-10 flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] uppercase text-brand-maroon/50">
-        <span>SCROLL</span>
-        <span class="inline-block w-8 h-[1px] bg-brand-maroon/30"></span>
       </div>
     </div>
   </section>
 
-  <!-- ==================== TRUST STATS & MARQUEE ==================== -->
-  <section class="bg-brand-pinkLight/70 border-t border-brand-maroon/10 pt-12">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
-      <p class="font-mono text-xs tracking-[0.2em] uppercase text-brand-maroon/65 mb-2">
-        WELCOME TO CUTIE CORNER
-      </p>
-      <h2 id="welcomeSubtitleDisplay" class="text-2xl sm:text-3xl font-bold text-brand-maroon mb-8">
-        Welcome to our shop !! ♥
-      </h2>
-
-      <!-- 2x2 Clean Stats Grid -->
-      <div class="grid grid-cols-2 gap-y-8 gap-x-6">
-        <div>
-          <div id="statOrdersDisplay" class="text-3xl sm:text-4xl font-extrabold text-brand-maroon tracking-tight">500+</div>
-          <div class="font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase text-brand-maroon/70 mt-1">ORDERS DELIVERED</div>
-        </div>
-        <div>
-          <div id="statCategoriesDisplay" class="text-3xl sm:text-4xl font-extrabold text-brand-maroon tracking-tight">4</div>
-          <div class="font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase text-brand-maroon/70 mt-1">CATEGORIES</div>
-        </div>
-        <div>
-          <div id="statWilayasDisplay" class="text-3xl sm:text-4xl font-extrabold text-brand-maroon tracking-tight">58</div>
-          <div class="font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase text-brand-maroon/70 mt-1">WILAYAS DELIVERED TO</div>
-        </div>
-        <div>
-          <div id="statRatingDisplay" class="text-3xl sm:text-4xl font-extrabold text-brand-maroon tracking-tight flex items-center gap-1">
-            4.9<span>★</span>
-          </div>
-          <div class="font-mono text-[11px] sm:text-xs tracking-[0.15em] uppercase text-brand-maroon/70 mt-1">CUSTOMER RATING</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Infinite Horizontal Marquee Banner (Dynamic Categories) -->
-    <div class="bg-white border-y border-brand-maroon/15 py-3.5 overflow-hidden">
-      <div id="dynamicMarqueeTrack" class="animate-marquee font-mono text-xs tracking-[0.22em] uppercase text-brand-maroon font-bold">
-        <!-- Populated dynamically via JS from categoriesList -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PRODUCT CATALOG ("FEATURED DROPS") ==================== -->
-  <main id="products-section" class="max-w-5xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
-    
-    <!-- Section Header -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+  <!-- ==================== 4. STATS BAR ==================== -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 mb-10">
+    <div class="grid grid-cols-3 gap-3 sm:gap-6 bg-white rounded-3xl border border-brand-maroon/12 p-4 sm:p-6 shadow-xs text-center">
       <div>
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-brand-maroon/65 mb-1.5">
-          SELECTED PIECES
-        </p>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-brand-maroon tracking-tight">
-          Featured Drops
-        </h2>
+        <div id="statOrdersValue" class="font-mono text-xl sm:text-3xl font-bold text-brand-maroon">500+</div>
+        <div class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-brand-maroon/65 mt-1">Commandes livrées</div>
       </div>
-
-      <!-- Dynamic Category Filter Pills -->
-      <div id="categoryFilters" class="flex flex-wrap gap-2">
-        <!-- Populated dynamically via JS from categoriesList -->
+      <div class="border-x border-brand-maroon/12">
+        <div class="font-mono text-xl sm:text-3xl font-bold text-brand-maroon">58</div>
+        <div class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-brand-maroon/65 mt-1">Wilayas couvertes</div>
       </div>
-    </div>
-
-    <!-- Active Bundle Promo Banner -->
-    <div id="promoBannerBox" class="mb-8 p-4 rounded-2xl bg-brand-pink/40 border border-brand-maroon/15 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <span class="w-9 h-9 rounded-xl bg-brand-maroon text-white flex items-center justify-center text-sm shrink-0">
-          🎁
-        </span>
-        <p id="promoBannerDisplay" class="font-mono text-xs sm:text-sm text-brand-maroon">
-          <strong>OFFRE SPÉCIALE:</strong> Achri 2 keychains (1,200 DA) w tdihm fizoj b <strong>2,000 DA</strong> automatiquement f panier!
-        </p>
+      <div>
+        <div id="statRatingValue" class="font-mono text-xl sm:text-3xl font-bold text-brand-maroon">4.9</div>
+        <div class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-brand-maroon/65 mt-1">Avis clients ★</div>
       </div>
     </div>
+  </section>
 
-    <!-- Product Grid (1 col on mobile like reference, 2-3 cols on larger screens) -->
-    <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Products injected cleanly via JavaScript -->
+  <!-- ==================== 5. MARQUEE CATEGORIES RIBBON ==================== -->
+  <div class="bg-brand-pink/65 border-y border-brand-maroon/12 py-3 mb-10 overflow-hidden">
+    <div id="marqueeCategoriesTrack" class="animate-marquee font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
+    </div>
+  </div>
+
+  <!-- ==================== 6. PRODUCTS CATALOG & FILTER BAR ==================== -->
+  <main id="productsSection" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="text-center max-w-2xl mx-auto mb-8">
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-maroon mb-2">Notre Collection</h2>
+      <p id="welcomeSubtitle" class="text-sm sm:text-base text-brand-maroon/75">
+        Choisis tes articles préférés et valide ta commande en quelques secondes.
+      </p>
     </div>
 
-    <!-- Empty Search State -->
-    <div id="emptyState" class="hidden text-center py-16 px-4 rounded-3xl bg-brand-pinkLight border border-brand-maroon/10">
-      <p class="text-4xl mb-3">🥺</p>
-      <h3 class="text-xl font-bold text-brand-maroon mb-1">Malqina walou b had l'ism!</h3>
-      <p class="text-sm text-brand-maroon/70 mb-4">Jarreb tbeddel l'kelma wella chouf ga3 l'produits.</p>
-      <button onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brand-maroon text-white font-mono text-xs uppercase font-bold">
-        Show All Products
+    <div id="categoryFilterBar" class="flex items-center justify-center flex-wrap gap-2 mb-10">
+    </div>
+
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
+    </div>
+
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-brand-maroon/12 mt-6">
+      <p class="font-mono text-sm font-bold text-brand-maroon mb-2">Aucun produit trouvé</p>
+      <p class="text-xs sm:text-sm text-brand-maroon/70 mb-4">Essaie un autre mot-clé ou réinitialise les filtres.</p>
+      <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase">
+        Réinitialiser
       </button>
     </div>
   </main>
 
-  <!-- ==================== HOW TO ORDER / DELIVERY BANNER ==================== -->
-  <section id="delivery-info" class="bg-brand-pink/35 border-t border-brand-maroon/10 py-14 px-4 sm:px-6">
-    <div class="max-w-4xl mx-auto">
-      <div class="text-center mb-10">
-        <p class="font-mono text-xs tracking-[0.2em] uppercase text-brand-maroon/70 mb-2">FAST & RELIABLE</p>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-brand-maroon">Livraison 58 Wilayas 🇩🇿</h2>
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer id="footerSection" class="bg-brand-maroon text-white pt-12 pb-8 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/15">
+      <div>
+        <div id="footerBrandName" class="font-logo text-2xl font-bold tracking-tight uppercase mb-2">
+          CUTIE CORNER
+        </div>
+        <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
+          Boutique d'accessoires, porte-clés et petites attentions avec livraison ZR Express sur les 58 wilayas.
+        </p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="bg-white p-6 rounded-2xl border border-brand-maroon/10 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-brand-pink text-brand-maroon font-bold flex items-center justify-center mb-4">1</div>
-          <h3 class="font-bold text-brand-maroon mb-1">Kheyer w Zide l'Panier</h3>
-          <p class="text-sm text-brand-maroon/75">Ekhtar les keychains wella les modèles li 3ejbouk w zidhom lel panier.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-brand-maroon/10 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-brand-pink text-brand-maroon font-bold flex items-center justify-center mb-4">2</div>
-          <h3 class="font-bold text-brand-maroon mb-1">3ammer Ma3loumatek</h3>
-          <p class="text-sm text-brand-maroon/75">Issemek, numérok, w l'wilaya (Stop Desk wella l'dar) — l'prix yet7seb wa7dou.</p>
-        </div>
-        <div class="bg-white p-6 rounded-2xl border border-brand-maroon/10 shadow-sm">
-          <div class="w-10 h-10 rounded-xl bg-brand-pink text-brand-maroon font-bold flex items-center justify-center mb-4">3</div>
-          <h3 class="font-bold text-brand-maroon mb-1">Paiement à la Livraison</h3>
-          <p class="text-sm text-brand-maroon/75">Khelles ki tel7a9ek l'commande bin yeddik (Yalidine / ZR Express).</p>
+
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-brand-pink mb-3">Navigation</h4>
+        <ul id="footerCategoriesList" class="space-y-2 text-xs sm:text-sm text-white/85">
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-brand-pink mb-3">Réseaux sociaux</h4>
+        <div class="flex items-center gap-3">
+          <a id="footerInstagramLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors">
+            <i class="fa-brands fa-instagram text-base"></i>
+          </a>
+          <a id="footerTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors">
+            <i class="fa-brands fa-tiktok text-base"></i>
+          </a>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-brand-maroon text-brand-cream py-12 px-4 sm:px-6">
-    <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-      <div class="flex items-center gap-3">
-        <div id="footerLogoContainer" class="w-11 h-11 rounded-full bg-brand-pink flex items-center justify-center shrink-0 overflow-hidden">
-          <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="60" cy="60" r="58" fill="#FADADD"/>
-            <path d="M12 43 L21 47 M10 55 L20 55 M13 67 L22 63" stroke="#6D071A" stroke-width="4" stroke-linecap="round"/>
-            <path d="M108 43 L99 47 M110 55 L100 55 M107 67 L98 63" stroke="#6D071A" stroke-width="4" stroke-linecap="round"/>
-            <text x="58" y="54" text-anchor="middle" fill="#6D071A" font-family="'Fredoka', sans-serif" font-weight="700" font-size="27" letter-spacing="-0.8">Cutie</text>
-            <path d="M72 31.5 C70.5 29.8 68 30.7 68 32.8 C68 34.8 72 37.5 72 37.5 C72 37.5 76 34.8 76 32.8 C76 30.7 73.5 29.8 72 31.5 Z" fill="#6D071A"/>
-            <text x="60" y="81" text-anchor="middle" fill="#6D071A" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.8">Corner</text>
-          </svg>
-        </div>
-        <div>
-          <div id="footerBrandTitle" class="font-extrabold tracking-wide uppercase text-white">CUTIE CORNER</div>
-          <div class="font-mono text-xs text-brand-pink/80">Départ de Batna (05) • Livraison ZR Express 58 Wilayas</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-3">
-        <a id="footerInstagramLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brand-pink hover:text-brand-maroon flex items-center justify-center transition-colors" aria-label="Instagram">
-          <i class="fa-brands fa-instagram text-lg"></i>
-        </a>
-        <a id="footerTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brand-pink hover:text-brand-maroon flex items-center justify-center transition-colors" aria-label="TikTok">
-          <i class="fa-brands fa-tiktok text-lg"></i>
-        </a>
-        <button onclick="openCartDrawer()" class="px-4 py-2.5 rounded-xl bg-brand-pink text-brand-maroon font-mono text-xs font-bold uppercase hover:bg-white transition-colors">
-          Order Now
-        </button>
-      </div>
-    </div>
-    <div class="max-w-5xl mx-auto mt-8 pt-6 border-t border-white/10 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center text-xs font-mono text-brand-pink/70 gap-2">
-      <button type="button" onclick="openAdminPinModal()" class="hover:text-white transition-colors text-left cursor-pointer">
-        © 2026 Cutie Corner Algeria. All rights reserved.
-      </button>
-      <div class="flex items-center gap-4">
-        <span>Made with ♥ in Algeria 🇩🇿</span>
-        <button type="button" onclick="openAdminPinModal()" title="Admin Dashboard" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-brand-pink/90 hover:text-white transition-colors">
-          <i class="fa-solid fa-lock text-[10px]"></i>
-          <span>Admin</span>
-        </button>
-      </div>
+    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-white/70">
+      <span>© <span id="currentYear">2026</span> Cutie Corner. Tous droits réservés.</span>
+      <span>Paiement à la livraison • 58 Wilayas</span>
     </div>
   </footer>
 
-  <!-- ==================== HAMBURGER NAVIGATION DRAWER ==================== -->
-  <div id="menuBackdrop" class="fixed inset-0 bg-brand-maroonDark/50 backdrop-blur-xs z-50 hidden transition-opacity"></div>
-  <aside id="menuDrawer" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-brand-cream z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col justify-between p-6 border-l border-brand-maroon/15">
+  <!-- ==================== 8. SLIDE-OVER NAVIGATION MENU DRAWER ==================== -->
+  <div id="menuBackdrop" class="fixed inset-0 z-40 hidden bg-brand-maroonDark/50 backdrop-blur-xs"></div>
+  <aside id="menuDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-full bg-brand-cream border-l border-brand-maroon/15 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
     <div>
-      <div class="flex items-center justify-between pb-6 border-b border-brand-maroon/10">
-        <span class="font-logo text-2xl font-bold text-brand-maroon">Cutie Corner</span>
-        <button id="closeMenuBtn" class="w-9 h-9 rounded-full bg-brand-pink/50 text-brand-maroon flex items-center justify-center font-bold">✕</button>
+      <div class="flex items-center justify-between pb-4 border-b border-brand-maroon/12 mb-5">
+        <span class="font-logo text-xl font-bold text-brand-maroon uppercase">Menu</span>
+        <button id="closeMenuBtn" type="button" class="w-9 h-9 rounded-full bg-brand-pink/60 text-brand-maroon flex items-center justify-center font-bold">
+          ✕
+        </button>
       </div>
-      <nav id="mobileDrawerNav" class="mt-6 flex flex-col gap-2.5 font-mono text-sm uppercase font-bold">
-        <!-- Populated dynamically via JS -->
+
+      <nav class="space-y-2">
+        <button type="button" onclick="filterFromMenu('ALL')" class="w-full text-left px-4 py-3 rounded-xl bg-white hover:bg-brand-pink/40 font-mono text-xs font-bold uppercase text-brand-maroon transition-colors">
+          Tous les produits
+        </button>
+        <div id="drawerCategoriesList" class="space-y-1.5 pt-2">
+        </div>
       </nav>
     </div>
-    <div class="pt-6 border-t border-brand-maroon/10 space-y-2.5">
-      <a id="menuInstagramLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase flex items-center justify-center gap-2">
-        <i class="fa-brands fa-instagram"></i> Instagram Page
-      </a>
-      <a id="menuTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl border border-brand-maroon text-brand-maroon font-mono text-xs font-bold uppercase flex items-center justify-center gap-2">
-        <i class="fa-brands fa-tiktok"></i> TikTok Page
-      </a>
+
+    <div class="pt-4 border-t border-brand-maroon/12 font-mono text-[11px] text-brand-maroon/65">
+      Livraison ZR Express • 58 Wilayas
     </div>
   </aside>
 
-  <!-- ==================== SLIDE-OVER CART & ALGERIAN CHECKOUT DRAWER ==================== -->
-  <div id="cartBackdrop" class="fixed inset-0 bg-brand-maroonDark/50 backdrop-blur-xs z-50 hidden"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[440px] bg-brand-cream z-50 transform translate-x-full transition-transform duration-300 shadow-2xl flex flex-col border-l border-brand-maroon/15">
-    
-    <!-- Cart Header -->
-    <div class="px-5 py-4 border-b border-brand-maroon/15 bg-brand-pinkLight flex items-center justify-between shrink-0">
+  <!-- ==================== 9. SHOPPING CART & CHECKOUT DRAWER ==================== -->
+  <div id="cartBackdrop" class="fixed inset-0 z-40 hidden bg-brand-maroonDark/50 backdrop-blur-xs"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[440px] bg-brand-cream border-l border-brand-maroon/15 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-5 py-4 bg-brand-maroon text-white flex items-center justify-between shrink-0">
       <div class="flex items-center gap-2.5">
-        <span class="font-extrabold text-lg text-brand-maroon uppercase tracking-tight">Your Panier</span>
-        <span id="drawerCartCount" class="px-2.5 py-0.5 rounded-full bg-brand-maroon text-white font-mono text-xs font-bold">0</span>
+        <i class="fa-solid fa-bag-shopping text-brand-pink"></i>
+        <h3 class="font-extrabold text-sm sm:text-base">Mon Panier (<span id="drawerCartCount">0</span>)</h3>
       </div>
-      <button id="closeCartBtn" class="w-9 h-9 rounded-full bg-white border border-brand-maroon/15 text-brand-maroon flex items-center justify-center hover:bg-brand-pink transition-colors">
+      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold">
         ✕
       </button>
     </div>
 
-    <!-- Cart Body (Scrollable) -->
-    <div id="cartScrollBody" class="flex-1 overflow-y-auto p-5 space-y-6">
-      
-      <!-- Empty Cart View -->
-      <div id="emptyCartView" class="py-16 text-center">
-        <div class="w-16 h-16 rounded-full bg-brand-pink/60 text-brand-maroon flex items-center justify-center mx-auto mb-4 text-2xl">
-          🛍️
-        </div>
-        <h3 class="font-bold text-lg text-brand-maroon mb-1">Panier raou faregh!</h3>
-        <p class="text-sm text-brand-maroon/70 mb-6">Zide les keychains wella l'cadeaux li 3ejbouk w commandi directement.</p>
-        <button onclick="closeCartDrawer()" class="px-6 py-3 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase">
-          Browse Drops
+    <div class="flex-1 overflow-y-auto p-5">
+      <div id="emptyCartView" class="text-center py-16">
+        <p class="font-mono text-sm font-bold text-brand-maroon mb-2">Ton panier est vide</p>
+        <p class="text-xs text-brand-maroon/70 mb-5">Ajoute des articles pour passer ta commande.</p>
+        <button type="button" onclick="closeCartDrawer()" class="px-5 py-2.5 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase">
+          Découvrir les produits
         </button>
       </div>
 
-      <!-- Populated Cart + Checkout Form -->
       <div id="populatedCartView" class="hidden space-y-6">
-        
-        <!-- Bundle Discount Pill Notification -->
-        <div id="bundleSavingsBanner" class="hidden p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-mono text-xs flex items-center gap-2">
-          <span>🎉</span>
-          <span id="bundleSavingsText">Bundle promo applied! You saved 400 DA!</span>
+        <div id="cartItemsList" class="space-y-3"></div>
+
+        <div id="bundleSavingsBanner" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 font-mono text-xs font-bold text-emerald-800">
+          <span id="bundleSavingsText"></span>
         </div>
 
-        <!-- Cart Items List -->
-        <div id="cartItemsList" class="space-y-3">
-          <!-- Cart items injected via JS -->
-        </div>
+        <form id="checkoutForm" class="space-y-4 bg-white p-4 rounded-2xl border border-brand-maroon/15">
+          <h4 class="font-extrabold text-sm text-brand-maroon">Informations de livraison</h4>
 
-        <!-- Algerian Checkout Form -->
-        <form id="checkoutForm" class="pt-4 border-t border-brand-maroon/15 space-y-4">
-          <div class="flex items-center justify-between">
-            <h4 class="font-extrabold text-base text-brand-maroon uppercase">Infos de Livraison 🇩🇿</h4>
-            <span class="font-mono text-[11px] text-brand-maroon/60">Paiement à la livraison</span>
-          </div>
-
-          <!-- Full Name -->
           <div>
-            <label class="block font-mono text-xs uppercase text-brand-maroon/80 mb-1">Nom & Prénom / الاسم الكامل *</label>
+            <label class="block text-xs font-bold text-brand-maroon mb-1">Nom et prénom *</label>
             <input type="text" id="custName" required placeholder="Ex: Yasmine Benali"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
           </div>
 
-          <!-- Phone Number -->
           <div>
-            <label class="block font-mono text-xs uppercase text-brand-maroon/80 mb-1">Téléphone / رقم الهاتف *</label>
-            <input type="tel" id="custPhone" required placeholder="05 / 06 / 07 XX XX XX XX"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-maroon/20 text-sm text-brand-maroon font-mono focus:outline-none focus:border-brand-maroon">
+            <label class="block text-xs font-bold text-brand-maroon mb-1">Numéro de téléphone *</label>
+            <input type="tel" id="custPhone" required placeholder="0550 00 00 00"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
           </div>
 
-          <!-- Wilaya Selector (All 58 Algerian Wilayas) -->
           <div>
-            <label class="block font-mono text-xs uppercase text-brand-maroon/80 mb-1">Wilaya / الولاية *</label>
+            <label class="block text-xs font-bold text-brand-maroon mb-1">Wilaya (58 Wilayas) *</label>
             <select id="custWilaya" required
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
-              <!-- Populated with all 58 wilayas via JS -->
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
             </select>
           </div>
 
-          <!-- Delivery Type: Stop Desk vs Home (Handles null Stop Desk gracefully!) -->
           <div>
-            <label class="block font-mono text-xs uppercase text-brand-maroon/80 mb-1.5">Type de Livraison (ZR Express)</label>
-            <div class="grid grid-cols-2 gap-2.5">
-              <label id="deskOptionLabel" class="cursor-pointer">
-                <input type="radio" id="deliveryDeskRadio" name="deliveryType" value="desk" checked class="peer sr-only">
-                <div id="deskOptionCard" class="p-3 rounded-xl border border-brand-maroon/20 bg-white peer-checked:bg-brand-pink/60 peer-checked:border-brand-maroon text-center transition-all">
-                  <div class="font-bold text-xs text-brand-maroon">🏢 Stop Desk (مكتب)</div>
-                  <div id="deskPriceLabel" class="font-mono text-[11px] text-brand-maroon/70 mt-0.5">530 DZD</div>
-                </div>
+            <label class="block text-xs font-bold text-brand-maroon mb-1.5">Type de livraison *</label>
+            <div class="grid grid-cols-1 gap-2">
+              <label id="deskOptionLabel" class="flex items-center justify-between p-3 rounded-xl border border-brand-maroon/20 cursor-pointer hover:bg-brand-pinkLight/40 transition-colors">
+                <span class="flex items-center gap-2 text-xs font-bold text-brand-maroon">
+                  <input type="radio" id="deliveryDeskRadio" name="deliveryType" value="desk" checked class="accent-brand-maroon" />
+                  Stop Desk (ZR Express)
+                </span>
+                <span id="deskPriceLabel" class="font-mono text-xs font-bold text-brand-maroon">-- DZD</span>
               </label>
-              <label class="cursor-pointer">
-                <input type="radio" id="deliveryHomeRadio" name="deliveryType" value="home" class="peer sr-only">
-                <div class="p-3 rounded-xl border border-brand-maroon/20 bg-white peer-checked:bg-brand-pink/60 peer-checked:border-brand-maroon text-center transition-all">
-                  <div class="font-bold text-xs text-brand-maroon">🏠 À Domicile (للمنزل)</div>
-                  <div id="homePriceLabel" class="font-mono text-[11px] text-brand-maroon/70 mt-0.5">600 DZD</div>
-                </div>
+
+              <label id="deskOptionCard" class="flex items-center justify-between p-3 rounded-xl border border-brand-maroon/20 cursor-pointer hover:bg-brand-pinkLight/40 transition-colors">
+                <span class="flex items-center gap-2 text-xs font-bold text-brand-maroon">
+                  <input type="radio" id="deliveryHomeRadio" name="deliveryType" value="home" class="accent-brand-maroon" />
+                  À domicile
+                </span>
+                <span id="homePriceLabel" class="font-mono text-xs font-bold text-brand-maroon">-- DZD</span>
               </label>
             </div>
           </div>
 
-          <!-- Optional Instagram / TikTok Handle -->
           <div>
-            <label class="block font-mono text-xs uppercase text-brand-maroon/80 mb-1">Instagram / TikTok (Optionnel)</label>
-            <input type="text" id="custSocial" placeholder="@username"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
+            <label class="block text-xs font-bold text-brand-maroon mb-1">Instagram / TikTok (Optionnel)</label>
+            <input type="text" id="custSocial" placeholder="@ton_compte"
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
           </div>
 
-          <!-- Live Order Totals Box -->
-          <div class="p-4 rounded-2xl bg-brand-pinkLight border border-brand-maroon/15 space-y-2 font-mono text-xs">
-            <div class="flex justify-between text-brand-maroon/80">
-              <span>Sous-total produits:</span>
+          <div class="pt-3 border-t border-brand-maroon/12 space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between text-brand-maroon/75">
+              <span>Sous-total</span>
               <span id="summarySubtotal">0 DZD</span>
             </div>
             <div id="summaryDiscountRow" class="hidden flex justify-between text-emerald-700 font-bold">
-              <span>Réduction Duo / Pack:</span>
+              <span>Réduction Duo</span>
               <span id="summaryDiscount">-0 DZD</span>
             </div>
-            <div class="flex justify-between text-brand-maroon/80">
-              <span>Frais de livraison:</span>
-              <span id="summaryDelivery">400 DZD</span>
+            <div class="flex justify-between text-brand-maroon/75">
+              <span>Livraison</span>
+              <span id="summaryDelivery">0 DZD</span>
             </div>
-            <div class="pt-2 border-t border-brand-maroon/15 flex justify-between text-base font-bold text-brand-maroon">
-              <span>TOTAL À PAYER:</span>
+            <div class="flex justify-between text-sm font-bold text-brand-maroon pt-1.5 border-t border-brand-maroon/12">
+              <span>Total à payer</span>
               <span id="summaryTotal">0 DZD</span>
             </div>
           </div>
 
-          <!-- Submit Button -->
-          <button type="submit" class="w-full py-4 rounded-xl bg-brand-maroon text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-lg hover:bg-brand-maroonDark active:scale-[0.98] transition-all">
-            CONFIRM ORDER / ابعث الطلبية ♥
+          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-mono text-xs font-bold uppercase tracking-wider shadow-sm transition-colors">
+            Valider ma commande
           </button>
         </form>
       </div>
 
-      <!-- Order Confirmation Receipt View -->
-      <div id="orderSuccessView" class="hidden py-6 space-y-5">
-        <div class="text-center">
-          <div class="w-16 h-16 rounded-full bg-brand-pink text-brand-maroon flex items-center justify-center mx-auto mb-3 text-3xl shadow-sm">
-            ♥
+      <!-- Order Confirmation View (No WhatsApp) -->
+      <div id="orderSuccessView" class="hidden space-y-4">
+        <div class="p-4 rounded-2xl bg-brand-pink/45 border border-brand-maroon/15 text-center">
+          <div class="w-11 h-11 rounded-full bg-brand-maroon text-white flex items-center justify-center mx-auto mb-2">
+            <i class="fa-solid fa-check"></i>
           </div>
-          <h3 class="font-logo text-2xl font-bold text-brand-maroon">Merci pour ta commande!</h3>
-          <p class="text-xs sm:text-sm text-brand-maroon/75 mt-1">
-            Envoyez le récapitulatif ci-dessous sur WhatsApp ou Instagram DM pour valider l'expédition immédiatement.
-          </p>
-        </div>
-
-        <!-- Formatted Receipt Box -->
-        <div class="p-4 rounded-2xl bg-white border border-brand-maroon/20 font-mono text-xs text-brand-maroon whitespace-pre-line leading-relaxed shadow-xs" id="receiptTextBox">
-        </div>
-
-        <!-- One-Click Send Buttons -->
-        <div class="space-y-2.5">
-          <a id="whatsappSendBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-4 rounded-xl bg-[#25D366] text-white font-mono text-xs font-bold uppercase flex items-center justify-center gap-2 shadow-sm hover:opacity-95 transition-opacity">
-            <i class="fa-brands fa-whatsapp text-base"></i> Send via WhatsApp
-          </a>
-          <button id="copyOrderBtn" type="button" class="w-full py-3.5 px-4 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase flex items-center justify-center gap-2 hover:bg-brand-maroonDark transition-colors">
-            <i class="fa-regular fa-copy"></i> <span id="copyBtnLabel">Copy Order for Instagram DM</span>
-          </button>
-          <button type="button" onclick="resetAfterOrder()" class="w-full py-2.5 text-center font-mono text-xs text-brand-maroon/70 underline">
-            Continue Shopping
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </aside>
-
-  <!-- ==================== ADMIN PIN LOGIN MODAL ==================== -->
+          <h3 class="font-logo text-2xl font-bold text-brand-maroon">Commande enregistrée</h3>
+          <p id="orderDispatchStatusText" class="text-xs sm:text-sm text-brand-maroon/75 mt-1">
+              <!-- ==================== 10. SECRET ADMIN PIN MODAL (OWNER ONLY) ==================== -->
   <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-maroonDark/60 backdrop-blur-xs">
     <div class="w-full max-w-sm bg-brand-cream rounded-3xl border border-brand-maroon/20 p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
@@ -583,38 +374,38 @@
           <span class="w-8 h-8 rounded-xl bg-brand-pink text-brand-maroon flex items-center justify-center text-sm">
             <i class="fa-solid fa-lock"></i>
           </span>
-          <h3 class="font-extrabold text-brand-maroon text-base">لوحة التحكم • Admin</h3>
+          <h3 class="font-extrabold text-brand-maroon text-base">Accès Propriétaire</h3>
         </div>
         <button type="button" onclick="closeAdminPinModal()" class="w-8 h-8 rounded-full bg-brand-pink/50 text-brand-maroon flex items-center justify-center text-xs font-bold">✕</button>
       </div>
       <p class="text-xs text-brand-maroon/75 mb-4">
-        أدخل الرمز السري لتعديل المنتجات، الصور، والأسعار (الرمز الافتراضي: <strong class="font-mono">1234</strong>)
+        Entrez le code PIN d'administration pour gérer la boutique.
       </p>
       <form id="adminPinForm" class="space-y-3">
         <input type="password" id="adminPinInput" inputmode="numeric" maxlength="10" placeholder="••••" required
-               class="w-full px-4 py-3 rounded-xl bg-white border border-brand-maroon/25 text-center font-mono text-xl tracking-[0.4em] text-brand-maroon focus:outline-none focus:border-brand-maroon">
-        <p id="adminPinError" class="hidden text-xs font-mono text-red-600 text-center">الرمز السري غير صحيح! حاول مرة أخرى.</p>
+               class="w-full px-4 py-3 rounded-xl bg-white border border-brand-maroon/25 text-center font-mono text-xl tracking-[0.4em] text-brand-maroon focus:outline-none focus:border-brand-maroon" />
+        <p id="adminPinError" class="hidden text-xs font-mono text-red-600 text-center">Code PIN incorrect.</p>
         <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-brand-maroonDark transition-colors">
-          دخول / Unlock Dashboard
+          Déverrouiller
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <!-- ==================== 11. OWNER DASHBOARD MODAL ==================== -->
   <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-brand-maroonDark/65 backdrop-blur-xs overflow-y-auto">
     <div class="min-h-screen flex items-start sm:items-center justify-center p-2 sm:p-6">
       <div class="w-full max-w-4xl bg-brand-cream rounded-3xl border border-brand-maroon/20 shadow-2xl overflow-hidden my-4">
-        
-        <!-- Admin Top Header -->
+
+        <!-- Dashboard Header -->
         <div class="bg-brand-maroon text-white px-5 py-4 flex items-center justify-between">
           <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-full bg-brand-pink text-brand-maroon flex items-center justify-center font-logo font-bold text-xs">
               CC
             </div>
             <div>
-              <h2 class="font-extrabold text-sm sm:text-base">Cutie Corner • لوحة التحكم الشاملة</h2>
-              <p class="font-mono text-[11px] text-brand-pink/80">تعديل المنتجات، الأصناف، عبارات الواجهة، وأسعار التوصيل</p>
+              <h2 class="font-extrabold text-sm sm:text-base">Cutie Corner • Gestion Boutique</h2>
+              <p class="font-mono text-[11px] text-brand-pink/80">Commandes, produits, catégories &amp; tarifs ZR Express</p>
             </div>
           </div>
           <button type="button" onclick="closeAdminDashboard()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold transition-colors">
@@ -622,181 +413,180 @@
           </button>
         </div>
 
-        <!-- Admin Navigation Tabs -->
+        <!-- Dashboard Tabs -->
         <div class="flex border-b border-brand-maroon/15 bg-brand-pinkLight px-3 sm:px-5 pt-3 gap-1.5 sm:gap-2 overflow-x-auto">
-          <button type="button" data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-brand-maroon border-t border-x border-brand-maroon/15 whitespace-nowrap">
-            🛍️ المنتجات
+          <button type="button" data-admin-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-brand-maroon border-t border-x border-brand-maroon/15 whitespace-nowrap">
+            Commandes (<span id="adminOrderTabCount">0</span>)
+          </button>
+          <button type="button" data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
+            Produits
           </button>
           <button type="button" data-admin-tab="categories" onclick="switchAdminTab('categories')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            🏷️ الأصناف (Catégories)
+            Catégories
           </button>
           <button type="button" data-admin-tab="content" onclick="switchAdminTab('content')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            ✍️ عبارات الواجهة واللوغو
+            Contenu &amp; Logo
           </button>
           <button type="button" data-admin-tab="shipping" onclick="switchAdminTab('shipping')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            🚚 التوصيل والإعدادات
+            Livraison &amp; Telegram
           </button>
           <button type="button" data-admin-tab="export" onclick="switchAdminTab('export')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            🚀 نشر على Vercel
+            Export HTML
           </button>
         </div>
 
-        <!-- TAB 1: PRODUCTS MANAGEMENT -->
-        <div id="adminTabProducts" class="p-4 sm:p-6 space-y-6">
-          
-          <!-- Add / Edit Product Form Card -->
+        <!-- TAB 0: PRIVATE ORDERS INBOX -->
+        <div id="adminTabOrders" class="p-4 sm:p-6 space-y-4">
+          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-maroon/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-extrabold text-brand-maroon text-sm sm:text-base">Espace Commandes Privé</h3>
+              <p class="text-xs text-brand-maroon/70 mt-0.5">
+                Les commandes envoyées via Telegram arrivent directement sur votre bot privé, et les commandes enregistrées localement s'affichent ci-dessous.
+              </p>
+            </div>
+            <button type="button" onclick="clearAllOrders()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-mono text-xs font-bold transition-colors shrink-0">
+              Vider l'historique
+            </button>
+          </div>
+
+          <div id="adminOrdersList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- TAB 1: PRODUCTS -->
+        <div id="adminTabProducts" class="hidden p-4 sm:p-6 space-y-6">
           <div class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-maroon/15 shadow-xs">
             <div class="flex items-center justify-between mb-4">
               <h3 id="productFormTitle" class="font-extrabold text-brand-maroon text-sm sm:text-base">
-                ➕ إضافة منتج جديد (Add Product)
+                Ajouter un produit
               </h3>
               <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden px-3 py-1 rounded-lg bg-brand-pink/60 text-brand-maroon font-mono text-xs font-bold">
-                إلغاء التعديل ✕
+                Annuler ✕
               </button>
             </div>
 
             <form id="adminProductForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input type="hidden" id="editProductId" value="">
+              <input type="hidden" id="editProductId" value="" />
 
-              <!-- Product Name -->
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">اسم المنتج (Product Name) *</label>
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Nom du produit *</label>
                 <input type="text" id="prodNameInput" required placeholder='Ex: "HELLO KITTY" Keychain'
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
               </div>
 
-              <!-- Dynamic Category Select -->
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">الصنف (Category) *</label>
-                <select id="prodCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
-                  <!-- Populated dynamically from categoriesList -->
-                </select>
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Catégorie *</label>
+                <select id="prodCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon"></select>
               </div>
 
-              <!-- Price -->
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">السعر بالدينار (Price DZD) *</label>
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Prix (DZD) *</label>
                 <input type="number" id="prodPriceInput" required min="50" step="50" placeholder="1200"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
               </div>
 
-              <!-- Badge -->
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">شارة صغيرة (Badge - اختياري)</label>
-                <input type="text" id="prodBadgeInput" placeholder="Ex: NEW ✨ / BESTSELLER ♥"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Badge (Optionnel)</label>
+                <input type="text" id="prodBadgeInput" placeholder="Ex: NEW / BESTSELLER"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
               </div>
 
-              <!-- Duo Offer Price (for 2 items) -->
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">سعر العرض لـ 2 قطع (Duo Price DZD - اختياري)</label>
-                <input type="number" id="prodDuoPriceInput" min="0" step="50" placeholder="Ex: 2000 (اتركه فارغاً إذا لا يوجد عرض)"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Prix Duo pour 2 pièces (Optionnel)</label>
+                <input type="number" id="prodDuoPriceInput" min="0" step="50" placeholder="Ex: 2000"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
               </div>
 
-              <!-- Promo Text -->
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">نص العرض بالدارجة (Promo Text)</label>
-                <input type="text" id="prodPromoTextInput" placeholder="Ex: tdihm fizoj b 2000da !"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Texte promotionnel (Optionnel)</label>
+                <input type="text" id="prodPromoTextInput" placeholder="Ex: 2 pour 2000 DA !"
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
               </div>
 
-              <!-- Description -->
               <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-brand-maroon mb-1">وصف قصير للمنتج (Description)</label>
-                <input type="text" id="prodDescInput" placeholder="وصف خفيف للمنتج..."
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Description</label>
+                <input type="text" id="prodDescInput" placeholder="Description courte..."
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
               </div>
 
-              <!-- Image Upload OR URL + Live Preview -->
               <div class="sm:col-span-2 p-3.5 rounded-2xl bg-brand-pinkLight/60 border border-brand-maroon/15">
-                <label class="block text-xs font-bold text-brand-maroon mb-2">📸 صورة المنتج (اختر صورة من هاتفك أو ضع رابط صورة)</label>
+                <label class="block text-xs font-bold text-brand-maroon mb-2">Image du produit (Fichier ou URL)</label>
                 <div class="flex flex-col sm:flex-row items-center gap-4">
                   <div id="prodImagePreviewBox" class="w-24 h-24 rounded-2xl bg-white border border-brand-maroon/20 overflow-hidden flex items-center justify-center shrink-0">
                     <span class="text-xs font-mono text-brand-maroon/40 text-center px-1">No Image</span>
                   </div>
-
                   <div class="flex-1 w-full space-y-2.5">
                     <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-pink hover:bg-brand-pinkMid text-brand-maroon font-bold text-xs cursor-pointer transition-colors">
                       <i class="fa-solid fa-camera"></i>
-                      <span>رفع صورة من الجاليري / الهاتف (Upload Photo)</span>
-                      <input type="file" id="prodImageFileInput" accept="image/*" class="hidden">
+                      <span>Choisir une image</span>
+                      <input type="file" id="prodImageFileInput" accept="image/*" class="hidden" />
                     </label>
-
-                    <input type="text" id="prodImageUrlInput" placeholder="أو الصق رابط صورة مباشر (https://...)"
-                           class="w-full px-3 py-2 rounded-xl bg-white border border-brand-maroon/20 text-xs font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon">
+                    <input type="text" id="prodImageUrlInput" placeholder="Ou coller un lien image (https://...)"
+                           class="w-full px-3 py-2 rounded-xl bg-white border border-brand-maroon/20 text-xs font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
                   </div>
                 </div>
               </div>
 
-              <!-- Submit Product Button -->
               <div class="sm:col-span-2">
                 <button type="submit" id="saveProductBtn" class="w-full py-3.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm transition-colors">
-                  💾 حفظ المنتج في المتجر (Save Product)
+                  Enregistrer le produit
                 </button>
               </div>
             </form>
           </div>
 
-          <!-- Current Products List -->
           <div>
             <div class="flex items-center justify-between mb-3">
               <h3 class="font-extrabold text-brand-maroon text-sm sm:text-base">
-                📦 المنتجات الحالية (<span id="adminProductCount">0</span>)
+                Produits actuels (<span id="adminProductCount">0</span>)
               </h3>
             </div>
-            <div id="adminProductsList" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
-              <!-- Populated via JS -->
-            </div>
+            <div id="adminProductsList" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
           </div>
         </div>
 
-        <!-- TAB 2: CATEGORIES MANAGEMENT (ADD & REMOVE) -->
+        <!-- TAB 2: CATEGORIES -->
         <div id="adminTabCategories" class="hidden p-4 sm:p-6 space-y-6">
           <div class="bg-white p-5 rounded-2xl border border-brand-maroon/15 space-y-4">
             <div>
-              <h3 class="font-extrabold text-brand-maroon text-base">🏷️ إدارة الأصناف (Categories)</h3>
+              <h3 class="font-extrabold text-brand-maroon text-base">Gestion des catégories</h3>
               <p class="text-xs text-brand-maroon/70 mt-1">
-                زيد أو احذف الأصناف — تتحدث أوتوماتيكياً في أزرار الفلترة، الشريط المتحرك، وقائمة إضافة المنتجات.
+                Ajoutez ou supprimez des catégories pour mettre à jour la boutique.
               </p>
             </div>
 
             <form id="adminAddCategoryForm" class="flex flex-col sm:flex-row gap-2.5">
-              <input type="text" id="newCategoryInput" required placeholder="اسم الصنف الجديد (مثال: STICKERS, ANIME MERCH, RINGS...)"
-                     class="flex-1 px-4 py-3 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
+              <input type="text" id="newCategoryInput" required placeholder="Ex: STICKERS, ANIME MERCH, RINGS..."
+                     class="flex-1 px-4 py-3 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
               <button type="submit" class="px-6 py-3 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors shrink-0">
-                ➕ إضافة صنف
+                Ajouter
               </button>
             </form>
 
             <div class="pt-3 border-t border-brand-maroon/10">
-              <h4 class="font-bold text-xs uppercase font-mono text-brand-maroon/70 mb-3">الأصناف الحالية (<span id="adminCategoryCount">0</span>):</h4>
-              <div id="adminCategoriesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <!-- Populated dynamically via JS -->
-              </div>
+              <h4 class="font-bold text-xs uppercase font-mono text-brand-maroon/70 mb-3">Catégories (<span id="adminCategoryCount">0</span>) :</h4>
+              <div id="adminCategoriesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
             </div>
           </div>
         </div>
 
-        <!-- TAB 3: HERO CONTENT & CUSTOM LOGO -->
+        <!-- TAB 3: CONTENT & LOGO -->
         <div id="adminTabContent" class="hidden p-4 sm:p-6 space-y-5">
           <form id="adminContentForm" class="bg-white p-5 rounded-2xl border border-brand-maroon/15 space-y-4">
-            <h3 class="font-extrabold text-brand-maroon text-base">✍️ تعديل عبارات الواجهة واللوغو</h3>
+            <h3 class="font-extrabold text-brand-maroon text-base">Textes de la page &amp; Logo</h3>
 
-            <!-- Custom Logo Upload Option -->
             <div class="p-4 rounded-2xl bg-brand-pinkLight/60 border border-brand-maroon/15 flex flex-col sm:flex-row items-center gap-4">
               <div id="adminLogoPreviewBox" class="w-16 h-16 rounded-full bg-brand-pink border border-brand-maroon/20 overflow-hidden flex items-center justify-center shrink-0">
                 <span class="font-logo font-bold text-brand-maroon text-xs text-center">Cutie<br>Corner</span>
               </div>
               <div class="flex-1 w-full space-y-2">
-                <div class="text-xs font-bold text-brand-maroon">شعار المتجر (Logo) — الافتراضي مرسوم بدقة ويمكنك رفع صورة خاصة بك:</div>
+                <div class="text-xs font-bold text-brand-maroon">Logo de la boutique :</div>
                 <div class="flex flex-wrap gap-2">
                   <label class="px-4 py-2 rounded-xl bg-brand-maroon text-white font-bold text-xs cursor-pointer hover:bg-brand-maroonDark transition-colors">
-                    <i class="fa-solid fa-upload mr-1"></i> رفع صورة لوغو
-                    <input type="file" id="customLogoFileInput" accept="image/*" class="hidden">
+                    <i class="fa-solid fa-upload mr-1"></i> Charger un logo
+                    <input type="file" id="customLogoFileInput" accept="image/*" class="hidden" />
                   </label>
                   <button type="button" onclick="resetCustomLogo()" class="px-3.5 py-2 rounded-xl bg-white border border-brand-maroon/20 text-brand-maroon font-mono text-xs font-bold hover:bg-brand-pink/40">
-                    استرجاع اللوغو الأصلي
+                    Logo par défaut
                   </button>
                 </div>
               </div>
@@ -804,1627 +594,488 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">اسم المتجر في الشريط العلوي (Brand Name)</label>
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Nom de la boutique</label>
                 <input type="text" id="editBrandNameInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon">
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon" />
               </div>
 
               <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">العبارة الصغيرة فوق العنوان (Top Tagline)</label>
+                <label class="block text-xs font-bold text-brand-maroon mb-1">Tagline Hero</label>
                 <input type="text" id="editHeroTaglineInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
+                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon" />
               </div>
 
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-brand-maroon mb-1">العنوان الرئيسي الكبير (Hero Headline)</label>
-                <input type="text" id="editHeroHeadlineInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-bold text-brand-maroon">
-              </div>
-
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-brand-maroon mb-1">الفقرة التعريفية تحت العنوان (Hero Description)</label>
-                <textarea id="editHeroDescInput" rows="3"
-                          class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon"></textarea>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">نص الزر الأول (Primary Button)</label>
-                <input type="text" id="editPrimaryBtnInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">نص الزر الثاني (Secondary Button)</label>
-                <input type="text" id="editSecondaryBtnInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">عبارة الترحيب (Welcome Subtitle)</label>
-                <input type="text" id="editWelcomeSubInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">شريط العرض الخاص فوق المنتجات (Promo Banner)</label>
-                <input type="text" id="editPromoBannerInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon">
-              </div>
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors">
-              💾 حفظ عبارات الواجهة (Save Content)
-            </button>
-          </form>
-        </div>
-
-        <!-- TAB 4: SHIPPING RATES (ZR EXPRESS) & STORE SETTINGS -->
-        <div id="adminTabShipping" class="hidden p-4 sm:p-6 space-y-6">
-          <form id="adminSettingsForm" class="bg-white p-5 rounded-2xl border border-brand-maroon/15 space-y-4">
-            <h3 class="font-extrabold text-brand-maroon text-base">⚙️ إعدادات التواصل والإحصائيات</h3>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">رقم الواتساب لاستقبال الطلبيات (بدون +)</label>
-                <input type="text" id="setWhatsappInput" placeholder="213550000000"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">تغيير الرمز السري للوحة التحكم (Admin PIN)</label>
-                <input type="text" id="setPinInput" maxlength="10" placeholder="1234"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">رابط الإنستغرام (Instagram URL)</label>
-                <input type="url" id="setInstagramInput" placeholder="https://instagram.com/cutie.corner"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">رابط التيك توك (TikTok URL)</label>
-                <input type="url" id="setTiktokInput" placeholder="https://tiktok.com/@cutie.corner"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">عدد الطلبيات (Orders Delivered)</label>
-                <input type="text" id="setOrdersStatInput" placeholder="500+"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">تقييم الزبائن (Rating)</label>
-                <input type="text" id="setRatingStatInput" placeholder="4.9"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon">
-              </div>
-            </div>
-
-            <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors">
-              💾 حفظ الإعدادات (Save Settings)
-            </button>
-          </form>
-
-          <!-- Editable ZR Express Wilaya Shipping Rates Table -->
-          <div class="bg-white p-5 rounded-2xl border border-brand-maroon/15 space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-extrabold text-brand-maroon text-base">🚚 أسعار التوصيل ZR Express (انطلاقاً من باتنة 05)</h3>
-                <p class="text-xs text-brand-maroon/70">مضبوطة حسب جدول ZR Express الرسمي (ضع 0 في خانة المكتب إذا كان غير متوفر).</p>
-              </div>
-              <input type="text" id="adminWilayaSearch" placeholder="ابحث عن ولاية..."
-                     class="px-3.5 py-2 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-xs text-brand-maroon focus:outline-none">
-            </div>
-
-            <div class="max-h-[320px] overflow-y-auto border border-brand-maroon/10 rounded-xl">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead class="bg-brand-pinkLight sticky top-0 text-brand-maroon font-mono uppercase">
-                  <tr>
-                    <th class="p-2.5 border-b border-brand-maroon/10">الولاية</th>
-                    <th class="p-2.5 border-b border-brand-maroon/10">Stop Desk (DA)</th>
-                    <th class="p-2.5 border-b border-brand-maroon/10">À Domicile (DA)</th>
-                  </tr>
-                </thead>
-                <tbody id="adminShippingTableBody" class="divide-y divide-brand-maroon/10">
-                  <!-- Populated dynamically via JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 5: EXPORT FOR VERCEL / PUBLISH LIVE -->
-        <div id="adminTabExport" class="hidden p-4 sm:p-6 space-y-5">
-          <div class="bg-white p-5 sm:p-6 rounded-2xl border border-brand-maroon/15 space-y-4">
-            <div class="flex items-start gap-3">
-              <span class="w-10 h-10 rounded-xl bg-brand-pink text-brand-maroon flex items-center justify-center text-lg shrink-0">🚀</span>
-              <div>
-                <h3 class="font-extrabold text-brand-maroon text-base">كيف تنشر التعديلات للزبائن على Vercel؟</h3>
-                <p class="text-xs sm:text-sm text-brand-maroon/75 mt-1 leading-relaxed">
-                  أي تعديل في المنتجات، الأصناف، عبارات الواجهة، أو أسعار التوصيل يتسجل فوراً عندك. باش يولي يبان لكامل الزبائن في الرابط الرسمي نتاعك على Vercel:
-                </p>
-              </div>
-            </div>
-
-            <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-brand-maroon/85 bg-brand-pinkLight/60 p-4 rounded-xl border border-brand-maroon/10">
-              <li>اضغط على زر <strong>"تحميل ملف السيت المحدث (Download index.html)"</strong> في الأسفل.</li>
-              <li>راح يتحمل عندك ملف <code class="font-mono bg-white px-1.5 py-0.5 rounded">index.html</code> فيه كامل التعديلات مدمجة داخل الكود.</li>
-              <li>ارفع هذا الملف الجديد في مشروعك على <strong>Vercel</strong> أو <strong>GitHub</strong>، وخلاص السيت يتحدث عند الناس كامل!</li>
-            </ol>
-
-            <button type="button" onclick="downloadUpdatedHtmlFile()" class="w-full py-4 px-5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition-colors">
-              <i class="fa-solid fa-download"></i>
-              <span>تحميل ملف السيت المحدث (Download index.html)</span>
-            </button>
-
-            <div class="pt-4 border-t border-brand-maroon/10 flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span class="text-xs text-brand-maroon/65">حبيت ترجع السيت لحالته الأصلية؟</span>
-              <button type="button" onclick="confirmResetStoreData()" class="px-4 py-2 rounded-xl border border-red-300 text-red-700 hover:bg-red-50 font-mono text-xs font-bold transition-colors">
-                Reset to Default (إرجاع الافتراضي)
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-  <!-- Floating Toast Notification -->
-  <div id="toastNotification" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="px-5 py-3 rounded-full bg-brand-maroon text-white font-mono text-xs font-bold shadow-xl flex items-center gap-2">
-      <span>♥</span>
-      <span id="toastMessage">Added to panier!</span>
-    </div>
-  </div>
-
-  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
-  <script id="store-config-script">
-    // 1. DEFAULT STORE SETTINGS, HERO CONTENT, CATEGORIES, PRODUCTS & ZR EXPRESS RATES (Batna Origin)
-    const DEFAULT_SETTINGS = {
-      pin: '1234',
-      whatsapp: '213550000000',
-      instagram: 'https://instagram.com',
-      tiktok: 'https://tiktok.com',
-      ordersStat: '500+',
-      ratingStat: '4.9',
-      brandName: 'CUTIE CORNER',
-      heroTagline: 'KEYCHAINS • COUPLE SETS • NATIONWIDE DELIVERY 🇩🇿',
-      heroHeadline: 'Cute keychains & matching gifts, delivered anywhere in Algeria.',
-      heroDescription: 'Cutie Corner is your favorite Algerian spot for matching couple keychains, Lego figures, mini helmets & die-cast bikes. Straight from your Pinterest & TikTok feed to your hands.',
-      primaryBtnText: 'VIEW ALL PRODUCTS',
-      secondaryBtnText: 'FOLLOW ON INSTAGRAM',
-      welcomeSubtitle: 'Welcome to our shop !! ♥',
-      promoBannerText: 'OFFRE SPÉCIALE: Achri 2 keychains (1,200 DA) w tdihm fizoj b 2,000 DA automatiquement f panier!',
-      customLogoDataUrl: ''
-    };
-
-    const DEFAULT_CATEGORIES = [
-      'KEYCHAINS',
-      'GIFT SETS',
-      'MODELS',
-      'ACCESSORIES'
-    ];
-
-    const DEFAULT_WILAYAS = [
-      { code: "01", name: "Adrar", desk: 980, home: 1400 },
-      { code: "02", name: "Chlef", desk: 530, home: 800 },
-      { code: "03", name: "Laghouat", desk: 680, home: 950 },
-      { code: "04", name: "Oum El Bouaghi", desk: 530, home: 700 },
-      { code: "05", name: "Batna", desk: 380, home: 500 },
-      { code: "06", name: "Béjaïa", desk: 530, home: 750 },
-      { code: "07", name: "Biskra", desk: 580, home: 800 },
-      { code: "08", name: "Béchar", desk: 730, home: 1100 },
-      { code: "09", name: "Blida", desk: 530, home: 750 },
-      { code: "10", name: "Bouira", desk: 530, home: 750 },
-      { code: "11", name: "Tamanrasset", desk: 1130, home: 1600 },
-      { code: "12", name: "Tébessa", desk: 530, home: 800 },
-      { code: "13", name: "Tlemcen", desk: 630, home: 950 },
-      { code: "14", name: "Tiaret", desk: 530, home: 800 },
-      { code: "15", name: "Tizi Ouzou", desk: 530, home: 800 },
-      { code: "16", name: "Alger", desk: 530, home: 600 },
-      { code: "17", name: "Djelfa", desk: 680, home: 950 },
-      { code: "18", name: "Jijel", desk: 530, home: 800 },
-      { code: "19", name: "Sétif", desk: 530, home: 750 },
-      { code: "20", name: "Saïda", desk: 580, home: 800 },
-      { code: "21", name: "Skikda", desk: 530, home: 750 },
-      { code: "22", name: "Sidi Bel Abbès", desk: 530, home: 800 },
-      { code: "23", name: "Annaba", desk: 530, home: 750 },
-      { code: "24", name: "Guelma", desk: 530, home: 750 },
-      { code: "25", name: "Constantine", desk: 530, home: 750 },
-      { code: "26", name: "Médéa", desk: 530, home: 800 },
-      { code: "27", name: "Mostaganem", desk: 530, home: 800 },
-      { code: "28", name: "M'Sila", desk: 580, home: 800 },
-      { code: "29", name: "Mascara", desk: 530, home: 800 },
-      { code: "30", name: "Ouargla", desk: 680, home: 950 },
-      { code: "31", name: "Oran", desk: 530, home: 800 },
-      { code: "32", name: "El Bayadh", desk: 680, home: 1100 },
-      { code: "33", name: "Illizi", desk: 1130, home: 1600 },
-      { code: "34", name: "Bordj Bou Arréridj", desk: 530, home: 750 },
-      { code: "35", name: "Boumerdès", desk: 530, home: 750 },
-      { code: "36", name: "El Tarf", desk: 530, home: 750 },
-      { code: "37", name: "Tindouf", desk: 1130, home: 1600 },
-      { code: "38", name: "Tissemsilt", desk: 530, home: 800 },
-      { code: "39", name: "El Oued", desk: 680, home: 950 },
-      { code: "40", name: "Khenchela", desk: 530, home: 600 },
-      { code: "41", name: "Souk Ahras", desk: 530, home: 700 },
-      { code: "42", name: "Tipaza", desk: 530, home: 800 },
-      { code: "43", name: "Mila", desk: 530, home: 700 },
-      { code: "44", name: "Aïn Defla", desk: 530, home: 800 },
-      { code: "45", name: "Naâma", desk: 680, home: 1100 },
-      { code: "46", name: "Aïn Témouchent", desk: 530, home: 800 },
-      { code: "47", name: "Ghardaïa", desk: 680, home: 950 },
-      { code: "48", name: "Relizane", desk: 530, home: 800 },
-      { code: "49", name: "Timimoun", desk: 980, home: 1400 },
-      { code: "50", name: "Bordj Badji Mokhtar", desk: null, home: 1600 },
-      { code: "51", name: "Ouled Djellal", desk: 580, home: 950 },
-      { code: "52", name: "Béni Abbès", desk: 980, home: 1200 },
-      { code: "53", name: "In Salah", desk: 1130, home: 1600 },
-      { code: "54", name: "In Guezzam", desk: null, home: 1600 },
-      { code: "55", name: "Touggourt", desk: 680, home: 950 },
-      { code: "56", name: "Djanet", desk: 1130, home: 1600 },
-      { code: "57", name: "El M'Ghair", desk: null, home: 950 },
-      { code: "58", name: "El Menia", desk: 680, home: 1000 }
-    ];
-
-    const DEFAULT_PRODUCTS = [
+              <div class="sm:col-span-2
+                    const DEFAULT_PRODUCTS = [
       {
-        id: 'shark-couple',
-        name: '"SHARK COUPLE" Lego Keychains',
-        category: 'GIFT SETS',
-        price: 1200,
-        duoPrice: 2000,
-        promoText: 'tdihm fizoj b 2000da !',
-        badge: 'BESTSELLER ♥',
-        description: 'Pink & Blue Shark costume Lego minifigures with interlocking heart brick.',
-        artType: 'shark',
-        imageUrl: ''
-      },
-      {
-        id: 'batman-catwoman',
-        name: '"BATMAN & CATWOMAN" Lego Keychains',
-        category: 'GIFT SETS',
-        price: 1200,
-        duoPrice: 2000,
-        promoText: 'tdihm fizoj b 2000da !',
-        badge: 'COUPLE GOAL',
-        description: 'Matching black Batman & Catwoman Lego couple keychains with steel rings.',
-        artType: 'batman',
-        imageUrl: ''
-      },
-      {
-        id: 'kmd-helmet',
-        name: '"KMD VISOR" Mini Helmet Keychain',
-        category: 'MODELS',
-        price: 1100,
-        duoPrice: 1900,
-        promoText: 'achri 2 b 1900da !!',
-        badge: 'TRENDING 🔥',
-        description: 'Glossy black mini motorcycle helmet keychain with iridescent purple-blue flip visor.',
-        artType: 'helmet',
-        imageUrl: ''
-      },
-      {
-        id: 'kawasaki-h2r',
-        name: '"KAWASAKI NINJA H2R" Die-Cast Bike',
-        category: 'MODELS',
-        price: 2400,
-        duoPrice: 0,
-        promoText: 'livraison rapide 58 wilayas 🇩🇿',
-        badge: 'COLLECTOR',
-        description: 'Detailed black & green 1:12 scale sportbike die-cast model with kickstand.',
-        artType: 'bike',
-        imageUrl: ''
-      },
-      {
-        id: 'hello-kitty-blocks',
-        name: '"HELLO KITTY" Mini Blocks Set',
-        category: 'ACCESSORIES',
-        price: 1500,
-        duoPrice: 2700,
-        promoText: 'achri 2 b 2700da !',
-        badge: 'CUTE PICK 🎀',
-        description: 'Cute interlocking micro-blocks figure set — fun to build & display.',
-        artType: 'kitty',
-        imageUrl: ''
-      },
-      {
-        id: 'spider-punk',
-        name: '"SPIDER-PUNK" Lego Keychain',
+        id: 'prod-hello-kitty-keychain',
+        name: '"HELLO KITTY" Keychain',
         category: 'KEYCHAINS',
         price: 1200,
         duoPrice: 2000,
-        promoText: 'achri 2 b 2000da !',
-        badge: 'LIMITED',
-        description: 'Detailed Spider-Punk Lego minifigure keychain with guitar & metal chain.',
-        artType: 'spider',
-        imageUrl: ''
+        promoText: '2 pour 2000 DA !',
+        badge: 'BESTSELLER',
+        description: 'Porte-clés mignon Hello Kitty finition soignée pour sac ou clés.',
+        image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'prod-kuromi-charm',
+        name: '"KUROMI" Charm Keychain',
+        category: 'KEYCHAINS',
+        price: 1200,
+        duoPrice: 2000,
+        promoText: '2 pour 2000 DA !',
+        badge: 'NEW',
+        description: 'Porte-clés style Kuromi léger et résistant au quotidien.',
+        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'prod-couple-duo-set',
+        name: 'Duo Keychain Set',
+        category: 'COUPLE SETS',
+        price: 1800,
+        duoPrice: 0,
+        promoText: '',
+        badge: 'COUPLE',
+        description: 'Ensemble assorti de deux porte-clés à garder ou offrir.',
+        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 'prod-gift-box-mini',
+        name: 'Mini Gift Box',
+        category: 'CADEAUX',
+        price: 2200,
+        duoPrice: 0,
+        promoText: '',
+        badge: 'CADEAU',
+        description: 'Coffret cadeau prêt à offrir avec sélection d’accessoires.',
+        image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80'
       }
     ];
   </script>
 
-  <script>
-    const STORAGE_KEY_PRODUCTS = 'cutie_corner_products_v2';
-    const STORAGE_KEY_SETTINGS = 'cutie_corner_settings_v2';
-    const STORAGE_KEY_CATEGORIES = 'cutie_corner_categories_v2';
-    const STORAGE_KEY_WILAYAS = 'cutie_corner_wilayas_v2';
+  <!-- ==================== STORE APPLICATION LOGIC ==================== -->
+  <script id="store-app-script">
+    const STORAGE_KEYS = {
+      SETTINGS: 'cutie_corner_settings_v1',
+      CATEGORIES: 'cutie_corner_categories_v1',
+      WILAYAS: 'cutie_corner_wilayas_v1',
+      PRODUCTS: 'cutie_corner_products_v1',
+      CART: 'cutie_corner_cart_v1',
+      ORDERS: 'cutie_corner_orders_v1'
+    };
 
-    let storeSettings = loadStoreSettings();
-    let categoriesList = loadStoreCategories();
-    let productsList = loadStoreProducts();
-    let wilayasList = loadStoreWilayas();
-    let pendingUploadDataUrl = '';
-
-    function loadStoreSettings() {
+    function loadJson(key, fallback) {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY_SETTINGS);
-        return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : { ...DEFAULT_SETTINGS };
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : structuredClone(fallback);
       } catch (e) {
-        return { ...DEFAULT_SETTINGS };
+        return structuredClone(fallback);
       }
     }
 
-    function loadStoreCategories() {
+    function saveJson(key, value) {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY_CATEGORIES);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return [...DEFAULT_CATEGORIES];
-    }
-
-    function loadStoreProducts() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_PRODUCTS);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    }
-
-    function loadStoreWilayas() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY_WILAYAS);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length === 58) return parsed;
-        }
-      } catch (e) {}
-      return JSON.parse(JSON.stringify(DEFAULT_WILAYAS));
-    }
-
-    function saveStoreData() {
-      try {
-        localStorage.setItem(STORAGE_KEY_PRODUCTS, JSON.stringify(productsList));
-        localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(storeSettings));
-        localStorage.setItem(STORAGE_KEY_CATEGORIES, JSON.stringify(categoriesList));
-        localStorage.setItem(STORAGE_KEY_WILAYAS, JSON.stringify(wilayasList));
+        localStorage.setItem(key, JSON.stringify(value));
       } catch (e) {
-        showToast('تنبيه: مساحة التخزين ممتلئة، استخدم روابط صور أو صغّر الصور.');
+        console.warn('Storage error:', e);
       }
     }
 
-    function getDefaultLogoSVG() {
-      return `
-        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="58" fill="#FADADD"/>
-          <path d="M12 43 L21 47 M10 55 L20 55 M13 67 L22 63" stroke="#6D071A" stroke-width="4" stroke-linecap="round"/>
-          <path d="M108 43 L99 47 M110 55 L100 55 M107 67 L98 63" stroke="#6D071A" stroke-width="4" stroke-linecap="round"/>
-          <text x="58" y="54" text-anchor="middle" fill="#6D071A" font-family="'Fredoka', sans-serif" font-weight="700" font-size="27" letter-spacing="-0.8">Cutie</text>
-          <path d="M72 31.5 C70.5 29.8 68 30.7 68 32.8 C68 34.8 72 37.5 72 37.5 C72 37.5 76 34.8 76 32.8 C76 30.7 73.5 29.8 72 31.5 Z" fill="#6D071A"/>
-          <text x="60" y="81" text-anchor="middle" fill="#6D071A" font-family="'Fredoka', sans-serif" font-weight="700" font-size="25" letter-spacing="-0.8">Corner</text>
-        </svg>
-      `;
+    let storeSettings = { ...DEFAULT_SETTINGS, ...loadJson(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS) };
+    let categoriesList = loadJson(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
+    let wilayasList = loadJson(STORAGE_KEYS.WILAYAS, DEFAULT_WILAYAS);
+    let productsList = loadJson(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
+    let cartItems = loadJson(STORAGE_KEYS.CART, []);
+    let ordersList = loadJson(STORAGE_KEYS.ORDERS, []);
+
+    let activeCategory = 'ALL';
+    let searchQuery = '';
+    let tempProductImageData = '';
+
+    function formatDzd(amount) {
+      const num = Number(amount) || 0;
+      return `${num.toLocaleString('fr-FR')} DZD`;
     }
 
-    function applyStoreSettingsToDOM() {
-      // Links
-      const heroIg = document.getElementById('heroInstagramBtn');
-      const footerIg = document.getElementById('footerInstagramLink');
-      const menuIg = document.getElementById('menuInstagramLink');
-      const footerTt = document.getElementById('footerTiktokLink');
-      const menuTt = document.getElementById('menuTiktokLink');
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const label = document.getElementById('toastMessage');
+      if (!toast || !label) return;
+      label.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
 
-      if (heroIg) {
-        heroIg.href = storeSettings.instagram || 'https://instagram.com';
-        heroIg.textContent = storeSettings.secondaryBtnText || 'FOLLOW ON INSTAGRAM';
+    function renderBrandingAndTexts() {
+      const logoBadge = document.getElementById('headerLogoBadge');
+      if (logoBadge) {
+        if (storeSettings.customLogoDataUrl) {
+          logoBadge.innerHTML = `<img src="${storeSettings.customLogoDataUrl}" alt="${storeSettings.brandName}" class="w-full h-full object-cover" />`;
+        } else {
+          logoBadge.innerHTML = `<span class="font-logo font-bold text-brand-maroon text-[10px] leading-tight text-center px-1">CC</span>`;
+        }
       }
-      if (footerIg) footerIg.href = storeSettings.instagram || 'https://instagram.com';
-      if (menuIg) menuIg.href = storeSettings.instagram || 'https://instagram.com';
-      if (footerTt) footerTt.href = storeSettings.tiktok || 'https://tiktok.com';
-      if (menuTt) menuTt.href = storeSettings.tiktok || 'https://tiktok.com';
 
-      // Brand & Hero Texts
-      const navBrand = document.getElementById('navBrandTitle');
-      const footerBrand = document.getElementById('footerBrandTitle');
-      const taglineEl = document.getElementById('heroTaglineDisplay');
-      const headlineEl = document.getElementById('heroHeadlineDisplay');
-      const descEl = document.getElementById('heroDescriptionDisplay');
-      const primaryBtnEl = document.getElementById('heroPrimaryBtn');
-      const welcomeSubEl = document.getElementById('welcomeSubtitleDisplay');
-      const promoBannerEl = document.getElementById('promoBannerDisplay');
+      const adminLogoPreview = document.getElementById('adminLogoPreviewBox');
+      if (adminLogoPreview) {
+        if (storeSettings.customLogoDataUrl) {
+          adminLogoPreview.innerHTML = `<img src="${storeSettings.customLogoDataUrl}" alt="Logo" class="w-full h-full object-cover" />`;
+        } else {
+          adminLogoPreview.innerHTML = `<span class="font-logo font-bold text-brand-maroon text-xs text-center">Cutie<br>Corner</span>`;
+        }
+      }
 
-      if (navBrand) navBrand.textContent = storeSettings.brandName || 'CUTIE CORNER';
-      if (footerBrand) footerBrand.textContent = storeSettings.brandName || 'CUTIE CORNER';
-      if (taglineEl) taglineEl.textContent = storeSettings.heroTagline || DEFAULT_SETTINGS.heroTagline;
-      if (headlineEl) headlineEl.textContent = storeSettings.heroHeadline || DEFAULT_SETTINGS.heroHeadline;
-      if (descEl) descEl.textContent = storeSettings.heroDescription || DEFAULT_SETTINGS.heroDescription;
-      if (primaryBtnEl) primaryBtnEl.textContent = storeSettings.primaryBtnText || 'VIEW ALL PRODUCTS';
-      if (welcomeSubEl) welcomeSubEl.textContent = storeSettings.welcomeSubtitle || 'Welcome to our shop !! ♥';
-      if (promoBannerEl) promoBannerEl.textContent = storeSettings.promoBannerText || DEFAULT_SETTINGS.promoBannerText;
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && typeof val === 'string') el.textContent = val;
+      };
 
-      // Custom Logo or Default SVG
-      const navLogo = document.getElementById('navLogoContainer');
-      const footerLogo = document.getElementById('footerLogoContainer');
-      const logoHTML = storeSettings.customLogoDataUrl
-        ? `<img src="${storeSettings.customLogoDataUrl}" alt="Logo" class="w-full h-full object-cover">`
-        : getDefaultLogoSVG();
+      setText('headerBrandName', storeSettings.brandName);
+      setText('footerBrandName', storeSettings.brandName);
+      setText('heroTagline', storeSettings.heroTagline);
+      setText('heroHeadline', storeSettings.heroHeadline);
+      setText('heroDescription', storeSettings.heroDescription);
+      setText('heroPrimaryBtn', storeSettings.primaryBtnText);
+      setText('heroSecondaryBtn', storeSettings.secondaryBtnText);
+      setText('welcomeSubtitle', storeSettings.welcomeSubtitle);
+      setText('statOrdersValue', storeSettings.ordersStat);
+      setText('statRatingValue', storeSettings.ratingStat);
+      setText('currentYear', String(new Date().getFullYear()));
 
-      if (navLogo) navLogo.innerHTML = logoHTML;
-      if (footerLogo) footerLogo.innerHTML = logoHTML;
-
-      // Stats
-      const ordersEl = document.getElementById('statOrdersDisplay');
-      const catsEl = document.getElementById('statCategoriesDisplay');
-      const ratingEl = document.getElementById('statRatingDisplay');
-      if (ordersEl) ordersEl.textContent = storeSettings.ordersStat || '500+';
-      if (catsEl) catsEl.textContent = categoriesList.length;
-      if (ratingEl) ratingEl.innerHTML = `${storeSettings.ratingStat || '4.9'}<span>★</span>`;
+      const igEl = document.getElementById('footerInstagramLink');
+      const ttEl = document.getElementById('footerTiktokLink');
+      if (igEl && storeSettings.instagram) igEl.href = storeSettings.instagram;
+      if (ttEl && storeSettings.tiktok) ttEl.href = storeSettings.tiktok;
     }
 
-    // Dynamic Categories Renderer (Filter Pills, Marquee, Mobile Menu, Admin Dropdown)
     function renderCategoriesUI() {
-      // 1. Filter Pills
-      const filtersContainer = document.getElementById('categoryFilters');
-      if (filtersContainer) {
-        const allBtnClass = selectedCategory === 'ALL'
-          ? 'bg-brand-maroon text-white'
-          : 'bg-brand-pink/50 text-brand-maroon hover:bg-brand-pink';
-
-        let html = `<button data-category="ALL" onclick="setActiveCategory('ALL')" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold uppercase tracking-wider ${allBtnClass} transition-all">All Drops</button>`;
-
-        categoriesList.forEach(cat => {
-          const isActive = selectedCategory === cat;
-          const btnClass = isActive
-            ? 'bg-brand-maroon text-white'
-            : 'bg-brand-pink/50 text-brand-maroon hover:bg-brand-pink';
-          html += `<button data-category="${cat}" onclick="setActiveCategory('${cat.replace(/'/g, "\\'")}')" class="filter-btn px-4 py-2 rounded-xl font-mono text-xs font-bold uppercase tracking-wider ${btnClass} transition-all">${cat}</button>`;
-        });
-        filtersContainer.innerHTML = html;
-      }
-
-      // 2. Marquee Track
-      const marquee = document.getElementById('dynamicMarqueeTrack');
-      if (marquee) {
-        const items = [storeSettings.brandName || 'CUTIE CORNER', ...categoriesList, '58 WILAYAS DELIVERY 🇩🇿'];
-        const singlePass = items.map(item => `<span class="mx-4">✦ ${item}</span>`).join('');
-        marquee.innerHTML = singlePass + singlePass;
-      }
-
-      // 3. Mobile Hamburger Drawer Links
-      const mobileNav = document.getElementById('mobileDrawerNav');
-      if (mobileNav) {
-        let navHtml = `
-          <a href="#" onclick="closeMenuDrawer()" class="py-2.5 px-3 rounded-xl hover:bg-brand-pink/50 text-brand-maroon">Home</a>
-          <a href="#products-section" onclick="filterFromMenu('ALL')" class="py-2.5 px-3 rounded-xl hover:bg-brand-pink/50 text-brand-maroon">All Products</a>
-        `;
-        categoriesList.forEach(cat => {
-          navHtml += `<a href="#products-section" onclick="filterFromMenu('${cat.replace(/'/g, "\\'")}')" class="py-2.5 px-3 rounded-xl hover:bg-brand-pink/50 text-brand-maroon">${cat}</a>`;
-        });
-        navHtml += `<a href="#delivery-info" onclick="closeMenuDrawer()" class="py-2.5 px-3 rounded-xl hover:bg-brand-pink/50 text-brand-maroon">Livraison 58 Wilayas</a>`;
-        mobileNav.innerHTML = navHtml;
-      }
-
-      // 4. Admin Product Form Category Select
+      const filterBar = document.getElementById('categoryFilterBar');
+      const footerCats = document.getElementById('footerCategoriesList');
+      const drawerCats = document.getElementById('drawerCategoriesList');
+      const marqueeTrack = document.getElementById('marqueeCategoriesTrack');
       const prodCatSelect = document.getElementById('prodCategoryInput');
-      if (prodCatSelect) {
-        const currentVal = prodCatSelect.value;
-        prodCatSelect.innerHTML = categoriesList.map(cat =>
-          `<option value="${cat}" ${cat === currentVal ? 'selected' : ''}>${cat}</option>`
+
+      if (filterBar) {
+        const allBtn = `
+          <button type="button" onclick="setCategoryFilter('ALL')"
+            class="px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-colors ${
+              activeCategory === 'ALL'
+                ? 'bg-brand-maroon text-white shadow-xs'
+                : 'bg-white text-brand-maroon border border-brand-maroon/20 hover:bg-brand-pink/50'
+            }">
+            Tous (${productsList.length})
+          </button>`;
+
+        const catBtns = categoriesList.map(cat => {
+          const count = productsList.filter(p => p.category === cat).length;
+          const active = activeCategory === cat;
+          return `
+            <button type="button" onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')"
+              class="px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-colors ${
+                active
+                  ? 'bg-brand-maroon text-white shadow-xs'
+                  : 'bg-white text-brand-maroon border border-brand-maroon/20 hover:bg-brand-pink/50'
+              }">
+              ${cat} (${count})
+            </button>`;
+        }).join('');
+
+        filterBar.innerHTML = allBtn + catBtns;
+      }
+
+      if (footerCats) {
+        footerCats.innerHTML = categoriesList.map(cat =>
+          `<li><a href="#productsSection" onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')" class="hover:text-brand-pink transition-colors">${cat}</a></li>`
         ).join('');
       }
 
-      // 5. Update Categories Stat
-      const catsEl = document.getElementById('statCategoriesDisplay');
-      if (catsEl) catsEl.textContent = categoriesList.length;
-    }
+      if (drawerCats) {
+        drawerCats.innerHTML = categoriesList.map(cat =>
+          `<button type="button" onclick="filterFromMenu('${cat.replace(/'/g, "\\'")}')" class="w-full text-left px-4 py-2.5 rounded-xl bg-white/75 hover:bg-brand-pink/40 font-mono text-xs font-bold uppercase text-brand-maroon transition-colors">${cat}</button>`
+        ).join('');
+      }
 
-    // 3. CUSTOM HIGH-CRAFT SVG VISUALS FOR EACH PRODUCT
-    function getProductArtwork(type) {
-      switch(type) {
-        case 'shark':
-          return `
-            <svg viewBox="0 0 320 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="bgShark" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#FCE7EC"/>
-                  <stop offset="100%" stop-color="#EBF5FF"/>
-                </linearGradient>
-              </defs>
-              <rect width="320" height="260" fill="url(#bgShark)"/>
-              <ellipse cx="160" cy="218" rx="115" ry="12" fill="#6D071A" opacity="0.1"/>
-              <circle cx="95" cy="48" r="14" fill="none" stroke="#8E9AAF" stroke-width="3.5"/>
-              <path d="M95 62 L95 82" stroke="#8E9AAF" stroke-width="3" stroke-dasharray="4 3"/>
-              <circle cx="225" cy="48" r="14" fill="none" stroke="#8E9AAF" stroke-width="3.5"/>
-              <path d="M225 62 L225 82" stroke="#8E9AAF" stroke-width="3" stroke-dasharray="4 3"/>
-              <g transform="translate(62, 78)">
-                <path d="M33 0 L43 18 L23 18 Z" fill="#F48FB1"/>
-                <rect x="13" y="14" width="40" height="38" rx="14" fill="#F8BBD0" stroke="#AD1457" stroke-width="2"/>
-                <rect x="21" y="24" width="24" height="18" rx="6" fill="#FFD54F"/>
-                <path d="M22 24 L26 29 L30 24 L34 29 L38 24 L42 29 L44 24" fill="#FFFFFF"/>
-                <circle cx="28" cy="34" r="2" fill="#212121"/>
-                <circle cx="38" cy="34" r="2" fill="#212121"/>
-                <path d="M29 38 Q33 41 37 38" fill="none" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
-                <rect x="15" y="54" width="36" height="36" rx="6" fill="#F48FB1" stroke="#AD1457" stroke-width="2"/>
-                <path d="M24 58 L42 58 L38 86 L28 86 Z" fill="#FCE4EC"/>
-                <rect x="5" y="58" width="9" height="28" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.5"/>
-                <rect x="52" y="58" width="9" height="28" rx="4" fill="#F8BBD0" stroke="#AD1457" stroke-width="1.5"/>
-                <rect x="17" y="92" width="14" height="32" rx="3" fill="#F48FB1" stroke="#AD1457" stroke-width="2"/>
-                <rect x="35" y="92" width="14" height="32" rx="3" fill="#F48FB1" stroke="#AD1457" stroke-width="2"/>
-              </g>
-              <g transform="translate(192, 78)">
-                <path d="M33 0 L43 18 L23 18 Z" fill="#42A5F5"/>
-                <rect x="13" y="14" width="40" height="38" rx="14" fill="#64B5F6" stroke="#1565C0" stroke-width="2"/>
-                <rect x="21" y="24" width="24" height="18" rx="6" fill="#FFD54F"/>
-                <path d="M22 24 L26 29 L30 24 L34 29 L38 24 L42 29 L44 24" fill="#FFFFFF"/>
-                <circle cx="28" cy="34" r="2" fill="#212121"/>
-                <circle cx="38" cy="34" r="2" fill="#212121"/>
-                <path d="M29 38 Q33 41 37 38" fill="none" stroke="#212121" stroke-width="1.5" stroke-linecap="round"/>
-                <rect x="15" y="54" width="36" height="36" rx="6" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
-                <path d="M24 58 L42 58 L38 86 L28 86 Z" fill="#E3F2FD"/>
-                <rect x="5" y="58" width="9" height="28" rx="4" fill="#64B5F6" stroke="#1565C0" stroke-width="1.5"/>
-                <rect x="52" y="58" width="9" height="28" rx="4" fill="#64B5F6" stroke="#1565C0" stroke-width="1.5"/>
-                <rect x="17" y="92" width="14" height="32" rx="3" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
-                <rect x="35" y="92" width="14" height="32" rx="3" fill="#42A5F5" stroke="#1565C0" stroke-width="2"/>
-              </g>
-              <g transform="translate(136, 155)">
-                <path d="M24 42 C24 42 4 28 4 14 C4 7 10 2 16 2 C20 2 23 4 24 7 C25 4 28 2 32 2 C38 2 44 7 44 14 C44 28 24 42 24 42 Z" fill="#F06292" stroke="#6D071A" stroke-width="2"/>
-                <path d="M24 7 C25 4 28 2 32 2 C38 2 44 7 44 14 C44 28 24 42 24 42 Z" fill="#42A5F5"/>
-                <circle cx="16" cy="14" r="3" fill="#F8BBD0"/>
-                <circle cx="32" cy="14" r="3" fill="#90CAF9"/>
-              </g>
-            </svg>`;
+      if (marqueeTrack) {
+        const items = [...categoriesList, 'LIVRAISON 58 WILAYAS', 'PAIEMENT À LA LIVRAISON'];
+        const repeated = [...items, ...items, ...items, ...items];
+        marqueeTrack.innerHTML = repeated.map(txt =>
+          `<span class="mx-5 inline-flex items-center gap-2"><span>•</span><span>${txt}</span></span>`
+        ).join('');
+      }
 
-        case 'batman':
-          return `
-            <svg viewBox="0 0 320 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="260" fill="#F5F3F4"/>
-              <ellipse cx="160" cy="218" rx="115" ry="12" fill="#111111" opacity="0.12"/>
-              <circle cx="105" cy="46" r="14" fill="none" stroke="#757575" stroke-width="3.5"/>
-              <path d="M105 60 L105 78" stroke="#757575" stroke-width="3" stroke-dasharray="4 3"/>
-              <circle cx="215" cy="46" r="14" fill="none" stroke="#757575" stroke-width="3.5"/>
-              <path d="M215 60 L215 78" stroke="#757575" stroke-width="3" stroke-dasharray="4 3"/>
-              <g transform="translate(72, 74)">
-                <path d="M10 54 L0 115 L66 115 L56 54 Z" fill="#18181B"/>
-                <path d="M17 16 L17 2 L24 14 Z" fill="#27272A"/>
-                <path d="M49 16 L49 2 L42 14 Z" fill="#27272A"/>
-                <rect x="16" y="14" width="34" height="36" rx="8" fill="#27272A"/>
-                <rect x="21" y="25" width="9" height="4" rx="1" fill="#FFFFFF"/>
-                <rect x="36" y="25" width="9" height="4" rx="1" fill="#FFFFFF"/>
-                <rect x="22" y="36" width="22" height="10" rx="3" fill="#FCD34D"/>
-                <rect x="15" y="52" width="36" height="38" rx="5" fill="#27272A"/>
-                <ellipse cx="33" cy="66" rx="10" ry="5" fill="#FACC15"/>
-                <rect x="17" y="84" width="32" height="5" fill="#FACC15"/>
-                <rect x="17" y="92" width="14" height="34" rx="3" fill="#18181B"/>
-                <rect x="35" y="92" width="14" height="34" rx="3" fill="#18181B"/>
-              </g>
-              <g transform="translate(182, 74)">
-                <path d="M18 16 L16 4 L25 14 Z" fill="#18181B"/>
-                <path d="M48 16 L50 4 L41 14 Z" fill="#18181B"/>
-                <rect x="16" y="14" width="34" height="36" rx="9" fill="#FDE68A"/>
-                <rect x="15" y="14" width="36" height="16" rx="6" fill="#27272A"/>
-                <rect x="19" y="18" width="11" height="7" rx="3" fill="#60A5FA" stroke="#9CA3AF" stroke-width="1.5"/>
-                <rect x="36" y="18" width="11" height="7" rx="3" fill="#60A5FA" stroke="#9CA3AF" stroke-width="1.5"/>
-                <path d="M28 41 Q33 45 38 41" fill="none" stroke="#991B1B" stroke-width="2" stroke-linecap="round"/>
-                <rect x="15" y="52" width="36" height="38" rx="5" fill="#27272A"/>
-                <path d="M33 52 L33 88" stroke="#52525B" stroke-width="2"/>
-                <rect x="17" y="92" width="14" height="34" rx="3" fill="#18181B"/>
-                <rect x="35" y="92" width="14" height="34" rx="3" fill="#18181B"/>
-              </g>
-              <text x="160" y="242" text-anchor="middle" fill="#6D071A" font-family="'Space Mono', monospace" font-size="11" font-weight="bold">GOTHAM COUPLE SET ♥</text>
-            </svg>`;
-
-        case 'helmet':
-          return `
-            <svg viewBox="0 0 320 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#EC4899"/>
-                  <stop offset="50%" stop-color="#8B5CF6"/>
-                  <stop offset="100%" stop-color="#06B6D4"/>
-                </linearGradient>
-              </defs>
-              <rect width="320" height="260" fill="#F3F4F6"/>
-              <ellipse cx="155" cy="205" rx="95" ry="12" fill="#111827" opacity="0.14"/>
-              <circle cx="245" cy="145" r="22" fill="none" stroke="#1F2937" stroke-width="5"/>
-              <path d="M195 100 Q230 105 240 125" fill="none" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/>
-              <g transform="translate(75, 65)">
-                <path d="M25 85 C15 35, 55 10, 105 15 C145 20, 165 55, 160 105 C158 122, 140 130, 110 130 L35 130 C20 130, 15 115, 25 85 Z" fill="#18181B"/>
-                <path d="M135 28 L168 32 L156 54 Z" fill="#27272A"/>
-                <path d="M22 65 C45 55, 85 58, 108 72 L95 105 C65 105, 32 98, 20 88 Z" fill="url(#visorGrad)" stroke="#38BDF8" stroke-width="2"/>
-                <path d="M32 68 L65 66" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
-                <text x="58" y="45" fill="#E5E7EB" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="13" letter-spacing="1">KMD</text>
-                <text x="68" y="121" fill="#9CA3AF" font-family="'Space Mono', monospace" font-weight="700" font-size="10" letter-spacing="1.5">HELMET</text>
-              </g>
-            </svg>`;
-
-        case 'bike':
-          return `
-            <svg viewBox="0 0 320 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="260" fill="#F4F4F5"/>
-              <ellipse cx="160" cy="212" rx="125" ry="11" fill="#09090B" opacity="0.15"/>
-              <g transform="translate(32, 55)">
-                <circle cx="52" cy="118" r="36" fill="#18181B"/>
-                <circle cx="52" cy="118" r="24" fill="#3F3F46" stroke="#22C55E" stroke-width="2.5"/>
-                <circle cx="52" cy="118" r="10" fill="#A1A1AA"/>
-                <circle cx="206" cy="118" r="36" fill="#18181B"/>
-                <circle cx="206" cy="118" r="24" fill="#3F3F46" stroke="#22C55E" stroke-width="2.5"/>
-                <circle cx="206" cy="118" r="12" fill="#D4D4D8" stroke="#71717A" stroke-width="2" stroke-dasharray="3 2"/>
-                <path d="M125 115 L112 152" stroke="#18181B" stroke-width="5" stroke-linecap="round"/>
-                <path d="M95 75 L135 65 L155 95 L110 100 Z" fill="none" stroke="#22C55E" stroke-width="4.5" stroke-linejoin="round"/>
-                <path d="M172 45 L206 118" stroke="#A1A1AA" stroke-width="6" stroke-linecap="round"/>
-                <path d="M35 65 L80 68 L112 45 L158 45 L218 68 L185 98 L100 102 L72 78 Z" fill="#18181B"/>
-                <path d="M168 45 L195 28 L212 58 Z" fill="#52525B" opacity="0.85"/>
-                <path d="M115 55 L175 68" stroke="#22C55E" stroke-width="3" stroke-linecap="round"/>
-                <text x="122" y="52" fill="#E4E4E7" font-family="'Space Mono', monospace" font-size="8" font-weight="bold">NINJA H2R</text>
-              </g>
-            </svg>`;
-
-        case 'kitty':
-          return `
-            <svg viewBox="0 0 320 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="260" fill="#FFF0F5"/>
-              <ellipse cx="160" cy="218" rx="90" ry="11" fill="#6D071A" opacity="0.1"/>
-              <g transform="translate(102, 48)">
-                <path d="M18 35 L18 10 L40 28 Z" fill="#FFFFFF" stroke="#6D071A" stroke-width="2.5" stroke-linejoin="round"/>
-                <path d="M98 35 L98 10 L76 28 Z" fill="#FFFFFF" stroke="#6D071A" stroke-width="2.5" stroke-linejoin="round"/>
-                <rect x="14" y="26" width="88" height="64" rx="26" fill="#FFFFFF" stroke="#6D071A" stroke-width="2.5"/>
-                <circle cx="84" cy="26" r="10" fill="#F43F5E" stroke="#6D071A" stroke-width="2"/>
-                <circle cx="100" cy="34" r="10" fill="#F43F5E" stroke="#6D071A" stroke-width="2"/>
-                <circle cx="92" cy="30" r="5" fill="#FDA4AF" stroke="#6D071A" stroke-width="2"/>
-                <ellipse cx="38" cy="60" rx="4" ry="5.5" fill="#18181B"/>
-                <ellipse cx="78" cy="60" rx="4" ry="5.5" fill="#18181B"/>
-                <ellipse cx="58" cy="68" rx="5.5" ry="3.5" fill="#FACC15" stroke="#6D071A" stroke-width="1.5"/>
-                <path d="M8 54 L22 57 M6 64 L21 64 M108 54 L94 57 M110 64 L95 64" stroke="#6D071A" stroke-width="2" stroke-linecap="round"/>
-                <rect x="26" y="92" width="64" height="52" rx="14" fill="#FB7185" stroke="#6D071A" stroke-width="2.5"/>
-                <rect x="36" y="92" width="44" height="16" rx="4" fill="#FFFFFF"/>
-                <circle cx="42" cy="108" r="3" fill="#FACC15"/>
-                <circle cx="74" cy="108" r="3" fill="#FACC15"/>
-                <rect x="28" y="144" width="24" height="16" rx="8" fill="#FFFFFF" stroke="#6D071A" stroke-width="2.5"/>
-                <rect x="64" y="144" width="24" height="16" rx="8" fill="#FFFFFF" stroke="#6D071A" stroke-width="2.5"/>
-              </g>
-            </svg>`;
-
-        case 'spider':
-        default:
-          return `
-            <svg viewBox="0 0 320 260" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
-              <rect width="320" height="260" fill="#FDF2F4"/>
-              <ellipse cx="160" cy="218" rx="85" ry="11" fill="#6D071A" opacity="0.12"/>
-              <circle cx="160" cy="44" r="14" fill="none" stroke="#71717A" stroke-width="3.5"/>
-              <path d="M160 58 L160 76" stroke="#71717A" stroke-width="3" stroke-dasharray="4 3"/>
-              <g transform="translate(127, 74)">
-                <path d="M33 0 L28 14 L38 14 Z M23 4 L22 15 L29 14 Z M43 4 L44 15 L37 14 Z" fill="#38BDF8"/>
-                <rect x="15" y="14" width="36" height="36" rx="10" fill="#DC2626" stroke="#18181B" stroke-width="2"/>
-                <path d="M20 28 L30 33 L21 37 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
-                <path d="M46 28 L36 33 L45 37 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="1.5"/>
-                <rect x="14" y="52" width="38" height="38" rx="5" fill="#DC2626" stroke="#18181B" stroke-width="2"/>
-                <rect x="14" y="52" width="11" height="38" fill="#2563EB"/>
-                <rect x="41" y="52" width="11" height="38" fill="#2563EB"/>
-                <path d="M4 88 L56 64" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="14" cy="86" rx="12" ry="8" transform="rotate(-25 14 86)" fill="#F43F5E" stroke="#18181B" stroke-width="2"/>
-                <rect x="16" y="92" width="15" height="34" rx="3" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
-                <rect x="35" y="92" width="15" height="34" rx="3" fill="#1D4ED8" stroke="#18181B" stroke-width="2"/>
-              </g>
-            </svg>`;
+      if (prodCatSelect) {
+        const currentVal = prodCatSelect.value;
+        prodCatSelect.innerHTML = categoriesList.map(cat =>
+          `<option value="${cat}">${cat}</option>`
+        ).join('');
+        if (currentVal && categoriesList.includes(currentVal)) {
+          prodCatSelect.value = currentVal;
+        }
       }
     }
 
-    function getProductMediaHTML(product) {
-      if (product.imageUrl && product.imageUrl.trim() !== '') {
-        return `<img src="${product.imageUrl}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.onerror=null; this.outerHTML=getProductArtwork('${product.artType || 'spider'}');">`;
-      }
-      return getProductArtwork(product.artType || 'spider');
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      renderCategoriesUI();
+      renderProductsGrid();
     }
 
-    // 4. APPLICATION STATE
-    let cart = [];
-    let selectedCategory = 'ALL';
-    let searchQuery = '';
+    function filterFromMenu(cat) {
+      setCategoryFilter(cat);
+      closeMenuDrawer();
+      const sec = document.getElementById('productsSection');
+      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+    }
 
-    // 5. RENDER PRODUCTS GRID
-    function renderProducts() {
+    function resetFilters() {
+      activeCategory = 'ALL';
+      searchQuery = '';
+      const searchInput = document.getElementById('searchInput');
+      if (searchInput) searchInput.value = '';
+      renderCategoriesUI();
+      renderProductsGrid();
+    }
+
+    function renderProductsGrid() {
       const grid = document.getElementById('productsGrid');
-      const emptyState = document.getElementById('emptyState');
+      const empty = document.getElementById('emptyState');
+      if (!grid) return;
 
       const filtered = productsList.filter(p => {
-        const matchesCat = selectedCategory === 'ALL' || p.category === selectedCategory;
-        const matchesSearch = p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                              p.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                              (p.description || '').toLowerCase().includes(searchQuery.toLowerCase());
+        const matchesCat = activeCategory === 'ALL' || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch = !q ||
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q);
         return matchesCat && matchesSearch;
       });
 
       if (filtered.length === 0) {
         grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        if (empty) empty.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
-      grid.innerHTML = filtered.map(product => `
-        <article class="group bg-white rounded-3xl border border-brand-maroon/12 overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between">
-          <div>
-            <div class="relative aspect-[4/3] w-full overflow-hidden bg-brand-pinkLight">
-              ${getProductMediaHTML(product)}
-              ${product.badge ? `
-              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs border border-brand-maroon/15 font-mono text-[10px] font-bold uppercase tracking-wider text-brand-maroon shadow-xs">
-                ${product.badge}
-              </span>` : ''}
+      if (empty) empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(prod => {
+        const hasDuo = Number(prod.duoPrice) > 0;
+        return `
+          <article class="bg-white rounded-3xl border border-brand-maroon/12 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col">
+            <div class="relative aspect-square bg-brand-pinkLight overflow-hidden">
+              <img src="${prod.image}" alt="${prod.name}" loading="lazy"
+                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
+              ${prod.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-maroon text-white font-mono text-[10px] font-bold uppercase">${prod.badge}</span>` : ''}
+              ${hasDuo ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-brand-pink text-brand-maroon font-mono text-[10px] font-bold">${prod.promoText || `Duo: ${formatDzd(prod.duoPrice)}`}</span>` : ''}
             </div>
 
-            <div class="p-5 sm:p-6">
-              <p class="font-mono text-[11px] tracking-[0.18em] uppercase text-brand-maroon/55 mb-1.5">
-                ${product.category}
-              </p>
-              <h3 class="text-xl font-extrabold text-brand-maroon leading-snug mb-2">
-                ${product.name}
-              </h3>
-              <p class="text-sm text-brand-maroon/70 line-clamp-2 mb-3">
-                ${product.description || ''}
-              </p>
-              <div class="font-mono text-lg font-bold text-brand-maroon">
-                ${Number(product.price).toLocaleString()} DZD
+            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="font-mono text-[10px] uppercase tracking-wider text-brand-maroon/55 mb-1">${prod.category}</div>
+                <h3 class="font-extrabold text-base sm:text-lg text-brand-maroon leading-snug">${prod.name}</h3>
+                ${prod.description ? `<p class="text-xs text-brand-maroon/75 mt-1.5 line-clamp-2">${prod.description}</p>` : ''}
               </div>
-              ${product.promoText ? `
-              <div class="font-mono text-xs font-bold text-emerald-700 mt-1">
-                ${product.promoText}
-              </div>` : ''}
-            </div>
-          </div>
 
-          <div class="px-5 pb-5 sm:px-6 sm:pb-6 pt-0 flex gap-2.5">
-            <button onclick="addToCart('${product.id}', false)" 
-                    class="flex-1 py-3.5 px-4 rounded-xl bg-brand-pink/60 hover:bg-brand-pink text-brand-maroon font-mono text-xs font-bold uppercase tracking-wider transition-colors active:scale-[0.98]">
-              + Panier
-            </button>
-            <button onclick="addToCart('${product.id}', true)" 
-                    class="flex-[1.3] py-3.5 px-4 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-mono text-xs font-bold uppercase tracking-wider transition-colors active:scale-[0.98] shadow-xs">
-              Order Now
-            </button>
-          </div>
-        </article>
-      `).join('');
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-brand-maroon/10">
+                <div>
+                  <div class="font-mono text-base sm:text-lg font-bold text-brand-maroon">${formatDzd(prod.price)}</div>
+                  ${hasDuo ? `<div class="font-mono text-[10px] text-emerald-700 font-bold">2x = ${formatDzd(prod.duoPrice)}</div>` : ''}
+                </div>
+                <button type="button" onclick="addToCart('${prod.id}')"
+                        class="px-4 py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-mono text-xs font-bold uppercase transition-colors">
+                  Ajouter
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }).join('');
     }
 
-    // 6. CART & BUNDLE DISCOUNT LOGIC
-    function addToCart(productId, openDrawerImmediately = false) {
-      const product = productsList.find(p => p.id === productId);
-      if (!product) return;
-
-      const existing = cart.find(item => item.id === productId);
+    function addToCart(productId) {
+      const prod = productsList.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = cartItems.find(item => item.id === productId);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({ ...product, qty: 1 });
+        cartItems.push({
+          id: prod.id,
+          name: prod.name,
+          price: Number(prod.price) || 0,
+          duoPrice: Number(prod.duoPrice) || 0,
+          image: prod.image,
+          qty: 1
+        });
       }
-
+      saveJson(STORAGE_KEYS.CART, cartItems);
       updateCartUI();
-      showToast(`"${product.name}" tzad lel panier ♥`);
-
-      if (openDrawerImmediately) {
-        openCartDrawer();
-      }
+      showToast(`"${prod.name}" ajouté au panier`);
     }
 
-    function updateQty(productId, delta) {
-      const idx = cart.findIndex(item => item.id === productId);
-      if (idx === -1) return;
-
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) {
-        cart.splice(idx, 1);
+    function changeCartQty(productId, delta) {
+      const item = cartItems.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cartItems = cartItems.filter(i => i.id !== productId);
       }
+      saveJson(STORAGE_KEYS.CART, cartItems);
       updateCartUI();
     }
 
-    function calculateTotals() {
+    function removeFromCart(productId) {
+      cartItems = cartItems.filter(i => i.id !== productId);
+      saveJson(STORAGE_KEYS.CART, cartItems);
+      updateCartUI();
+    }
+
+    function calculateCartTotals() {
       let subtotal = 0;
-      let bundleDiscount = 0;
+      let discount = 0;
+      let totalQty = 0;
 
-      cart.forEach(item => {
-        const latestProd = productsList.find(p => p.id === item.id) || item;
-        const unitPrice = Number(latestProd.price) || 0;
-        const duoPrice = Number(latestProd.duoPrice) || 0;
+      cartItems.forEach(item => {
+        const qty = Number(item.qty) || 1;
+        const unitPrice = Number(item.price) || 0;
+        const duoPrice = Number(item.duoPrice) || 0;
+        totalQty += qty;
+        subtotal += unitPrice * qty;
 
-        subtotal += unitPrice * item.qty;
-
-        if (duoPrice > 0 && duoPrice < unitPrice * 2 && item.qty >= 2) {
-          const pairs = Math.floor(item.qty / 2);
-          const savingPerPair = (unitPrice * 2) - duoPrice;
-          bundleDiscount += pairs * savingPerPair;
+        if (duoPrice > 0 && qty >= 2) {
+          const pairs = Math.floor(qty / 2);
+          const normalForPairs = pairs * (unitPrice * 2);
+          const duoCost = pairs * duoPrice;
+          if (normalForPairs > duoCost) {
+            discount += (normalForPairs - duoCost);
+          }
         }
       });
 
-      const wilayaCode = document.getElementById('custWilaya').value;
-      const wilayaObj = wilayasList.find(w => w.code === wilayaCode) || wilayasList[15];
+      const wilayaSelect = document.getElementById('custWilaya');
+      const selectedCode = wilayaSelect ? wilayaSelect.value : '16';
+      const wilaya = wilayasList.find(w => w.code === selectedCode) || wilayasList.find(w => w.code === '16') || { desk: 400, home: 550 };
 
-      // Handle Stop Desk unavailability (null or 0)
-      const deskAvailable = wilayaObj.desk !== null && wilayaObj.desk !== undefined && Number(wilayaObj.desk) > 0;
-      const deskRadio = document.getElementById('deliveryDeskRadio');
-      const homeRadio = document.getElementById('deliveryHomeRadio');
-      const deskCard = document.getElementById('deskOptionCard');
-      const deskLabel = document.getElementById('deskOptionLabel');
+      const deliveryRadio = document.querySelector('input[name="deliveryType"]:checked');
+      const deliveryType = deliveryRadio ? deliveryRadio.value : 'desk';
 
-      if (!deskAvailable) {
-        deskRadio.disabled = true;
-        deskCard.classList.add('opacity-45', 'cursor-not-allowed', 'bg-gray-100');
-        deskLabel.classList.add('cursor-not-allowed');
-        if (deskRadio.checked) {
-          homeRadio.checked = true;
+      let deliveryFee = 0;
+      if (totalQty > 0) {
+        if (deliveryType === 'desk') {
+          deliveryFee = wilaya.desk !== null && wilaya.desk !== undefined ? Number(wilaya.desk) : Number(wilaya.home || 0);
+        } else {
+          deliveryFee = Number(wilaya.home || 0);
         }
-      } else {
-        deskRadio.disabled = false;
-        deskCard.classList.remove('opacity-45', 'cursor-not-allowed', 'bg-gray-100');
-        deskLabel.classList.remove('cursor-not-allowed');
       }
 
-      const deliveryType = document.querySelector('input[name="deliveryType"]:checked')?.value || 'home';
-      const deliveryFee = (deliveryType === 'desk' && deskAvailable) ? Number(wilayaObj.desk) : Number(wilayaObj.home);
-
-      const total = Math.max(0, subtotal - bundleDiscount) + deliveryFee;
-
-      return {
-        subtotal,
-        bundleDiscount,
-        deliveryFee,
-        total,
-        wilayaObj,
-        deliveryType: (deliveryType === 'desk' && deskAvailable) ? 'desk' : 'home',
-        deskAvailable
-      };
+      const total = Math.max(0, subtotal - discount + deliveryFee);
+      return { subtotal, discount, deliveryFee, total, totalQty, wilaya, deliveryType };
     }
 
     function updateCartUI() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('cartBadge').textContent = totalItems;
-      document.getElementById('drawerCartCount').textContent = totalItems;
-
+      const totalQty = cartItems.reduce((acc, i) => acc + (Number(i.qty) || 1), 0);
+      const badge = document.getElementById('cartBadge');
+      const drawerCount = document.getElementById('drawerCartCount');
       const emptyView = document.getElementById('emptyCartView');
       const populatedView = document.getElementById('populatedCartView');
-      const successView = document.getElementById('orderSuccessView');
+      const listEl = document.getElementById('cartItemsList');
 
-      if (!successView.classList.contains('hidden')) return;
+      if (badge) badge.textContent = String(totalQty);
+      if (drawerCount) drawerCount.textContent = String(totalQty);
 
-      if (cart.length === 0) {
-        emptyView.classList.remove('hidden');
-        populatedView.classList.add('hidden');
+      if (totalQty === 0) {
+        if (emptyView) emptyView.classList.remove('hidden');
+        if (populatedView) populatedView.classList.add('hidden');
         return;
       }
 
-      emptyView.classList.add('hidden');
-      populatedView.classList.remove('hidden');
+      if (emptyView) emptyView.classList.add('hidden');
+      if (populatedView) populatedView.classList.remove('hidden');
 
-      const list = document.getElementById('cartItemsList');
-      list.innerHTML = cart.map(item => `
-        <div class="flex items-center gap-3 p-3 rounded-2xl bg-white border border-brand-maroon/12">
-          <div class="w-16 h-16 rounded-xl overflow-hidden bg-brand-pinkLight shrink-0">
-            ${getProductMediaHTML(item)}
-          </div>
-          <div class="flex-1 min-w-0">
-            <h5 class="font-bold text-xs sm:text-sm text-brand-maroon truncate">${item.name}</h5>
-            <div class="font-mono text-xs text-brand-maroon/75 mt-0.5">${Number(item.price).toLocaleString()} DZD</div>
-          </div>
-          <div class="flex items-center gap-1.5 bg-brand-pinkLight rounded-xl p-1 border border-brand-maroon/10">
-            <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white text-brand-maroon font-bold text-sm hover:bg-brand-pink">−</button>
-            <span class="w-6 text-center font-mono text-xs font-bold text-brand-maroon">${item.qty}</span>
-            <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white text-brand-maroon font-bold text-sm hover:bg-brand-pink">+</button>
-          </div>
-        </div>
-      `).join('');
-
-      const totals = calculateTotals();
-      document.getElementById('deskPriceLabel').textContent = totals.deskAvailable
-        ? `${totals.wilayaObj.desk} DZD`
-        : '(غير متوفر)';
-      document.getElementById('homePriceLabel').textContent = `${totals.wilayaObj.home} DZD`;
-
-      document.getElementById('summarySubtotal').textContent = `${totals.subtotal.toLocaleString()} DZD`;
-      document.getElementById('summaryDelivery').textContent = `${totals.deliveryFee.toLocaleString()} DZD`;
-      document.getElementById('summaryTotal').textContent = `${totals.total.toLocaleString()} DZD`;
-
-      const discountRow = document.getElementById('summaryDiscountRow');
-      const bundleBanner = document.getElementById('bundleSavingsBanner');
-      if (totals.bundleDiscount > 0) {
-        discountRow.classList.remove('hidden');
-        document.getElementById('summaryDiscount').textContent = `-${totals.bundleDiscount.toLocaleString()} DZD`;
-        bundleBanner.classList.remove('hidden');
-        document.getElementById('bundleSavingsText').textContent = `Offre Duo appliquée! Rba7t -${totals.bundleDiscount} DZD 🎉`;
-      } else {
-        discountRow.classList.add('hidden');
-        bundleBanner.classList.add('hidden');
-      }
-    }
-
-    // 7. POPULATE 58 WILAYAS DROPDOWN
-    function initWilayas() {
-      const select = document.getElementById('custWilaya');
-      const currentVal = select.value || '16';
-      select.innerHTML = wilayasList.map(w => 
-        `<option value="${w.code}" ${w.code === currentVal ? 'selected' : ''}>${w.code} - ${w.name}</option>`
-      ).join('');
-    }
-
-    document.getElementById('custWilaya').addEventListener('change', updateCartUI);
-    document.querySelectorAll('input[name="deliveryType"]').forEach(radio => {
-      radio.addEventListener('change', updateCartUI);
-    });
-
-    // 8. CHECKOUT SUBMISSION & RECEIPT GENERATION
-    document.getElementById('checkoutForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      if (cart.length === 0) return;
-
-      const name = document.getElementById('custName').value.trim();
-      const phone = document.getElementById('custPhone').value.trim();
-      const social = document.getElementById('custSocial').value.trim();
-      const totals = calculateTotals();
-
-      const itemsLines = cart.map(item => `• ${item.qty}x ${item.name} (${(item.price * item.qty).toLocaleString()} DA)`).join('\n');
-      const deliveryLabel = totals.deliveryType === 'home' ? 'À Domicile (للمنزل)' : 'Stop Desk (مكتب ZR Express)';
-
-      const receiptText = 
-`🎀 NEW ORDER - ${storeSettings.brandName || 'CUTIE CORNER'} 🇩🇿
-━━━━━━━━━━━━━━━━━━━━━━
-👤 Client: ${name}
-📞 Tél: ${phone}
-📍 Wilaya: ${totals.wilayaObj.code} - ${totals.wilayaObj.name}
-🚚 Livraison: ${deliveryLabel}
-${social ? `📱 Social: ${social}\n` : ''}━━━━━━━━━━━━━━━━━━━━━━
-🛍️ Articles:
-${itemsLines}
-━━━━━━━━━━━━━━━━━━━━━━
-💰 Sous-total: ${totals.subtotal.toLocaleString()} DA
-${totals.bundleDiscount > 0 ? `🎁 Réduction Duo: -${totals.bundleDiscount.toLocaleString()} DA\n` : ''}🚚 Livraison ZR: ${totals.deliveryFee.toLocaleString()} DA
-✨ TOTAL: ${totals.total.toLocaleString()} DA`;
-
-      document.getElementById('receiptTextBox').textContent = receiptText;
-
-      const cleanWaNumber = (storeSettings.whatsapp || '213550000000').replace(/[^0-9]/g, '');
-      const encodedMsg = encodeURIComponent(receiptText);
-      document.getElementById('whatsappSendBtn').href = `https://wa.me/${cleanWaNumber}?text=${encodedMsg}`;
-
-      document.getElementById('populatedCartView').classList.add('hidden');
-      document.getElementById('orderSuccessView').classList.remove('hidden');
-    });
-
-    document.getElementById('copyOrderBtn').addEventListener('click', function() {
-      const text = document.getElementById('receiptTextBox').textContent;
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        document.getElementById('copyBtnLabel').textContent = 'Copied! Paste in IG / TikTok DM ♥';
-        showToast('Commande copiée! Ba3thha f DM ♥');
-        setTimeout(() => {
-          document.getElementById('copyBtnLabel').textContent = 'Copy Order for Instagram DM';
-        }, 3000);
-      } catch (err) {
-        showToast('Sélectionnez le texte et copiez-le.');
-      }
-      document.body.removeChild(textarea);
-    });
-
-    function resetAfterOrder() {
-      cart = [];
-      document.getElementById('orderSuccessView').classList.add('hidden');
-      updateCartUI();
-      closeCartDrawer();
-    }
-
-    // 9. UI INTERACTIONS
-    function openCartDrawer() {
-      document.getElementById('cartBackdrop').classList.remove('hidden');
-      document.getElementById('cartDrawer').classList.remove('translate-x-full');
-    }
-    function closeCartDrawer() {
-      document.getElementById('cartBackdrop').classList.add('hidden');
-      document.getElementById('cartDrawer').classList.add('translate-x-full');
-    }
-
-    function openMenuDrawer() {
-      document.getElementById('menuBackdrop').classList.remove('hidden');
-      document.getElementById('menuDrawer').classList.remove('translate-x-full');
-    }
-    function closeMenuDrawer() {
-      document.getElementById('menuBackdrop').classList.add('hidden');
-      document.getElementById('menuDrawer').classList.add('translate-x-full');
-    }
-
-    function filterFromMenu(category) {
-      closeMenuDrawer();
-      setActiveCategory(category);
-    }
-
-    function setActiveCategory(category) {
-      selectedCategory = category;
-      renderCategoriesUI();
-      renderProducts();
-    }
-
-    function resetFilters() {
-      searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      setActiveCategory('ALL');
-    }
-
-    let toastTimeout;
-    function showToast(msg) {
-      const toast = document.getElementById('toastNotification');
-      document.getElementById('toastMessage').textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2400);
-    }
-
-    document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
-    document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
-    document.getElementById('cartBackdrop').addEventListener('click', closeCartDrawer);
-
-    document.getElementById('openMenuBtn').addEventListener('click', openMenuDrawer);
-    document.getElementById('closeMenuBtn').addEventListener('click', closeMenuDrawer);
-    document.getElementById('menuBackdrop').addEventListener('click', closeMenuDrawer);
-
-    document.getElementById('searchToggleBtn').addEventListener('click', () => {
-      const bar = document.getElementById('searchBarContainer');
-      bar.classList.toggle('hidden');
-      if (!bar.classList.contains('hidden')) {
-        document.getElementById('searchInput').focus();
-      }
-    });
-
-    document.getElementById('searchInput').addEventListener('input', (e) => {
-      searchQuery = e.target.value;
-      renderProducts();
-    });
-
-    document.getElementById('clearSearchBtn').addEventListener('click', () => {
-      searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      renderProducts();
-    });
-
-    // ==================== 10. ADMIN DASHBOARD LOGIC ====================
-    function openAdminPinModal() {
-      const modal = document.getElementById('adminPinModal');
-      document.getElementById('adminPinInput').value = '';
-      document.getElementById('adminPinError').classList.add('hidden');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
-    }
-
-    function closeAdminPinModal() {
-      const modal = document.getElementById('adminPinModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('adminPinForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const entered = document.getElementById('adminPinInput').value.trim();
-      if (entered === String(storeSettings.pin)) {
-        closeAdminPinModal();
-        openAdminDashboard();
-      } else {
-        document.getElementById('adminPinError').classList.remove('hidden');
-      }
-    });
-
-    function openAdminDashboard() {
-      renderAdminProductsList();
-      renderAdminCategoriesList();
-      populateAdminContentForm();
-      populateAdminSettingsForm();
-      renderAdminShippingTable('');
-      switchAdminTab('products');
-      document.getElementById('adminDashboardModal').classList.remove('hidden');
-    }
-
-    function closeAdminDashboard() {
-      document.getElementById('adminDashboardModal').classList.add('hidden');
-      resetProductForm();
-    }
-
-    function switchAdminTab(tabName) {
-      const tabs = {
-        products: document.getElementById('adminTabProducts'),
-        categories: document.getElementById('adminTabCategories'),
-        content: document.getElementById('adminTabContent'),
-        shipping: document.getElementById('adminTabShipping'),
-        export: document.getElementById('adminTabExport')
-      };
-
-      Object.keys(tabs).forEach(key => {
-        if (tabs[key]) {
-          if (key === tabName) {
-            tabs[key].classList.remove('hidden');
-          } else {
-            tabs[key].classList.add('hidden');
-          }
-        }
-      });
-
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        if (btn.dataset.adminTab === tabName) {
-          btn.classList.add('bg-white', 'text-brand-maroon', 'border-t', 'border-x', 'border-brand-maroon/15');
-          btn.classList.remove('text-brand-maroon/70');
-        } else {
-          btn.classList.remove('bg-white', 'text-brand-maroon', 'border-t', 'border-x', 'border-brand-maroon/15');
-          btn.classList.add('text-brand-maroon/70');
-        }
-      });
-    }
-
-    // --- TAB 1: PRODUCTS ---
-    document.getElementById('prodImageFileInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(event) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const MAX_WIDTH = 640;
-          let width = img.width;
-          let height = img.height;
-
-          if (width > MAX_WIDTH) {
-            height = Math.round((height * MAX_WIDTH) / width);
-            width = MAX_WIDTH;
-          }
-
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
-          pendingUploadDataUrl = compressedDataUrl;
-          document.getElementById('prodImageUrlInput').value = '';
-          updateAdminImagePreview(compressedDataUrl);
-          showToast('تم تجهيز الصورة بنجاح 📸');
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('prodImageUrlInput').addEventListener('input', function(e) {
-      const url = e.target.value.trim();
-      if (url) {
-        pendingUploadDataUrl = '';
-        updateAdminImagePreview(url);
-      }
-    });
-
-    function updateAdminImagePreview(src) {
-      const box = document.getElementById('prodImagePreviewBox');
-      if (src) {
-        box.innerHTML = `<img src="${src}" alt="Preview" class="w-full h-full object-cover">`;
-      } else {
-        box.innerHTML = `<span class="text-xs font-mono text-brand-maroon/40 text-center px-1">No Image</span>`;
-      }
-    }
-
-    document.getElementById('adminProductForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const editId = document.getElementById('editProductId').value;
-      const name = document.getElementById('prodNameInput').value.trim();
-      const category = document.getElementById('prodCategoryInput').value;
-      const price = Number(document.getElementById('prodPriceInput').value) || 0;
-      const duoPrice = Number(document.getElementById('prodDuoPriceInput').value) || 0;
-      const promoText = document.getElementById('prodPromoTextInput').value.trim();
-      const badge = document.getElementById('prodBadgeInput').value.trim();
-      const description = document.getElementById('prodDescInput').value.trim();
-      const urlInput = document.getElementById('prodImageUrlInput').value.trim();
-
-      if (editId) {
-        const idx = productsList.findIndex(p => p.id === editId);
-        if (idx !== -1) {
-          const finalImage = pendingUploadDataUrl || urlInput || productsList[idx].imageUrl || '';
-          productsList[idx] = {
-            ...productsList[idx],
-            name,
-            category,
-            price,
-            duoPrice,
-            promoText,
-            badge,
-            description,
-            imageUrl: finalImage
-          };
-          showToast('تم تحديث المنتج بنجاح ✓');
-        }
-      } else {
-        const newProduct = {
-          id: 'prod-' + Date.now(),
-          name,
-          category,
-          price,
-          duoPrice,
-          promoText: promoText || (duoPrice > 0 ? `achri 2 b ${duoPrice}da !` : ''),
-          badge: badge || 'NEW ♥',
-          description,
-          artType: 'spider',
-          imageUrl: pendingUploadDataUrl || urlInput || ''
-        };
-        productsList.unshift(newProduct);
-        showToast('تمت إضافة المنتج الجديد للمتجر 🎉');
-      }
-
-      saveStoreData();
-      renderProducts();
-      renderAdminProductsList();
-      updateCartUI();
-      resetProductForm();
-    });
-
-    function editAdminProduct(id) {
-      const prod = productsList.find(p => p.id === id);
-      if (!prod) return;
-
-      document.getElementById('editProductId').value = prod.id;
-      document.getElementById('prodNameInput').value = prod.name;
-      document.getElementById('prodCategoryInput').value = prod.category;
-      document.getElementById('prodPriceInput').value = prod.price;
-      document.getElementById('prodDuoPriceInput').value = prod.duoPrice || '';
-      document.getElementById('prodPromoTextInput').value = prod.promoText || '';
-      document.getElementById('prodBadgeInput').value = prod.badge || '';
-      document.getElementById('prodDescInput').value = prod.description || '';
-      document.getElementById('prodImageUrlInput').value = (prod.imageUrl && !prod.imageUrl.startsWith('data:')) ? prod.imageUrl : '';
-      pendingUploadDataUrl = (prod.imageUrl && prod.imageUrl.startsWith('data:')) ? prod.imageUrl : '';
-
-      updateAdminImagePreview(prod.imageUrl || '');
-
-      document.getElementById('productFormTitle').textContent = `✏️ تعديل: ${prod.name}`;
-      document.getElementById('saveProductBtn').textContent = '💾 حفظ التعديلات (Update Product)';
-      document.getElementById('cancelEditBtn').classList.remove('hidden');
-
-      document.getElementById('adminDashboardModal').scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function deleteAdminProduct(id) {
-      if (productsList.length <= 1) {
-        showToast('لا يمكن حذف آخر منتج في المتجر!');
-        return;
-      }
-      productsList = productsList.filter(p => p.id !== id);
-      saveStoreData();
-      renderProducts();
-      renderAdminProductsList();
-      updateCartUI();
-      showToast('تم حذف المنتج 🗑️');
-    }
-
-    function resetProductForm() {
-      document.getElementById('adminProductForm').reset();
-      document.getElementById('editProductId').value = '';
-      pendingUploadDataUrl = '';
-      updateAdminImagePreview('');
-      document.getElementById('productFormTitle').textContent = '➕ إضافة منتج جديد (Add Product)';
-      document.getElementById('saveProductBtn').textContent = '💾 حفظ المنتج في المتجر (Save Product)';
-      document.getElementById('cancelEditBtn').classList.add('hidden');
-    }
-
-    function renderAdminProductsList() {
-      const container = document.getElementById('adminProductsList');
-      document.getElementById('adminProductCount').textContent = productsList.length;
-
-      container.innerHTML = productsList.map(prod => `
-        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-white border border-brand-maroon/12">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-14 h-14 rounded-xl overflow-hidden bg-brand-pinkLight shrink-0">
-              ${getProductMediaHTML(prod)}
-            </div>
-            <div class="min-w-0">
-              <div class="font-bold text-xs sm:text-sm text-brand-maroon truncate">${prod.name}</div>
-              <div class="font-mono text-xs text-brand-maroon/75">
-                ${Number(prod.price).toLocaleString()} DZD • <span class="uppercase text-[10px]">${prod.category}</span>
+      if (listEl) {
+        listEl.innerHTML = cartItems.map(item => `
+          <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-brand-maroon/12">
+            <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-brand-pinkLight" />
+            <div class="flex-1 min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-brand-maroon truncate">${item.name}</div>
+              <div class="font-mono text-xs text-brand-maroon/75">${formatDzd(item.price)}</div>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button type="button" onclick="changeCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-brand-pink/60 text-brand-maroon font-bold text-xs">-</button>
+                <span class="font-mono text-xs font-bold px-1">${item.qty}</span>
+                <button type="button" onclick="changeCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-brand-pink/60 text-brand-maroon font-bold text-xs">+</button>
+                <button type="button" onclick="removeFromCart('${item.id}')" class="ml-auto text-[11px] font-mono text-red-600 hover:underline">Supprimer</button>
               </div>
-              ${prod.promoText ? `<div class="font-mono text-[10px] text-emerald-700 truncate">${prod.promoText}</div>` : ''}
             </div>
           </div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="editAdminProduct('${prod.id}')" class="px-3 py-2 rounded-xl bg-brand-pink/60 hover:bg-brand-pink text-brand-maroon font-mono text-xs font-bold transition-colors">
-              تعديل
-            </button>
-            <button type="button" onclick="deleteAdminProduct('${prod.id}')" class="px-2.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-mono text-xs font-bold transition-colors">
-              🗑️
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    // --- TAB 2: CATEGORIES MANAGEMENT ---
-    document.getElementById('adminAddCategoryForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const input = document.getElementById('newCategoryInput');
-      const newCat = input.value.trim().toUpperCase();
-      if (!newCat) return;
-
-      if (categoriesList.includes(newCat)) {
-        showToast('هذا الصنف موجود مسبقاً!');
-        return;
+        `).join('');
       }
 
-      categoriesList.push(newCat);
-      input.value = '';
-      saveStoreData();
-      renderCategoriesUI();
-      renderAdminCategoriesList();
-      showToast(`تمت إضافة الصنف "${newCat}" ✓`);
-    });
+      updateWilayaDeliveryLabels();
+      const { subtotal, discount, deliveryFee, total } = calculateCartTotals();
 
-    function deleteAdminCategory(catName) {
-      if (categoriesList.length <= 1) {
-        showToast('يجب أن يبقى صنف واحد على الأقل!');
-        return;
-      }
-      categoriesList = categoriesList.filter(c => c !== catName);
-      if (selectedCategory === catName) {
-        selectedCategory = 'ALL';
-      }
-      saveStoreData();
-      renderCategoriesUI();
-      renderAdminCategoriesList();
-      renderProducts();
-      showToast(`تم حذف الصنف "${catName}" 🗑️`);
-    }
+      const savingsBanner = document.getElementById('bundleSavingsBanner');
+      const savingsText = document.getElementById('bundleSavingsText');
+      const discountRow = document.getElementById('summaryDiscountRow');
 
-    function renderAdminCategoriesList() {
-      const container = document.getElementById('adminCategoriesList');
-      document.getElementById('adminCategoryCount').textContent = categoriesList.length;
-
-      container.innerHTML = categoriesList.map(cat => `
-        <div class="flex items-center justify-between p-3 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/15">
-          <span class="font-mono text-xs font-bold text-brand-maroon">${cat}</span>
-          <button type="button" onclick="deleteAdminCategory('${cat.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-mono text-xs font-bold transition-colors">
-            حذف ✕
-          </button>
-        </div>
-      `).join('');
-    }
-
-    // --- TAB 3: HERO CONTENT & CUSTOM LOGO ---
-    function populateAdminContentForm() {
-      document.getElementById('editBrandNameInput').value = storeSettings.brandName || 'CUTIE CORNER';
-      document.getElementById('editHeroTaglineInput').value = storeSettings.heroTagline || '';
-      document.getElementById('editHeroHeadlineInput').value = storeSettings.heroHeadline || '';
-      document.getElementById('editHeroDescInput').value = storeSettings.heroDescription || '';
-      document.getElementById('editPrimaryBtnInput').value = storeSettings.primaryBtnText || '';
-      document.getElementById('editSecondaryBtnInput').value = storeSettings.secondaryBtnText || '';
-      document.getElementById('editWelcomeSubInput').value = storeSettings.welcomeSubtitle || '';
-      document.getElementById('editPromoBannerInput').value = storeSettings.promoBannerText || '';
-
-      const logoPreview = document.getElementById('adminLogoPreviewBox');
-      if (logoPreview) {
-        logoPreview.innerHTML = storeSettings.customLogoDataUrl
-          ? `<img src="${storeSettings.customLogoDataUrl}" alt="Custom Logo" class="w-full h-full object-cover">`
-          : getDefaultLogoSVG();
-      }
-    }
-
-    document.getElementById('customLogoFileInput').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = function(event) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement('canvas');
-          const SIZE = 240;
-          canvas.width = SIZE;
-          canvas.height = SIZE;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, SIZE, SIZE);
-
-          const logoDataUrl = canvas.toDataURL('image/png', 0.9);
-          storeSettings.customLogoDataUrl = logoDataUrl;
-          saveStoreData();
-          applyStoreSettingsToDOM();
-          populateAdminContentForm();
-          showToast('تم تحديث شعار المتجر بنجاح ♥');
-        };
-        img.src = event.target.result;
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function resetCustomLogo() {
-      storeSettings.customLogoDataUrl = '';
-      saveStoreData();
-      applyStoreSettingsToDOM();
-      populateAdminContentForm();
-      showToast('تم استرجاع اللوغو الأصلي لـ Cutie Corner ♥');
-    }
-
-    document.getElementById('adminContentForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      storeSettings.brandName = document.getElementById('editBrandNameInput').value.trim() || 'CUTIE CORNER';
-      storeSettings.heroTagline = document.getElementById('editHeroTaglineInput').value.trim();
-      storeSettings.heroHeadline = document.getElementById('editHeroHeadlineInput').value.trim();
-      storeSettings.heroDescription = document.getElementById('editHeroDescInput').value.trim();
-      storeSettings.primaryBtnText = document.getElementById('editPrimaryBtnInput').value.trim() || 'VIEW ALL PRODUCTS';
-      storeSettings.secondaryBtnText = document.getElementById('editSecondaryBtnInput').value.trim() || 'FOLLOW ON INSTAGRAM';
-      storeSettings.welcomeSubtitle = document.getElementById('editWelcomeSubInput').value.trim();
-      storeSettings.promoBannerText = document.getElementById('editPromoBannerInput').value.trim();
-
-      saveStoreData();
-      applyStoreSettingsToDOM();
-      renderCategoriesUI();
-      showToast('تم حفظ عبارات الواجهة بنجاح ✓');
-    });
-
-    // --- TAB 4: SETTINGS & ZR EXPRESS SHIPPING TABLE ---
-    function populateAdminSettingsForm() {
-      document.getElementById('setWhatsappInput').value = storeSettings.whatsapp || '';
-      document.getElementById('setPinInput').value = storeSettings.pin || '1234';
-      document.getElementById('setInstagramInput').value = storeSettings.instagram || '';
-      document.getElementById('setTiktokInput').value = storeSettings.tiktok || '';
-      document.getElementById('setOrdersStatInput').value = storeSettings.ordersStat || '500+';
-      document.getElementById('setRatingStatInput').value = storeSettings.ratingStat || '4.9';
-    }
-
-    document.getElementById('adminSettingsForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      storeSettings.whatsapp = document.getElementById('setWhatsappInput').value.trim() || '213550000000';
-      storeSettings.pin = document.getElementById('setPinInput').value.trim() || '1234';
-      storeSettings.instagram = document.getElementById('setInstagramInput').value.trim() || 'https://instagram.com';
-      storeSettings.tiktok = document.getElementById('setTiktokInput').value.trim() || 'https://tiktok.com';
-      storeSettings.ordersStat = document.getElementById('setOrdersStatInput').value.trim() || '500+';
-      storeSettings.ratingStat = document.getElementById('setRatingStatInput').value.trim() || '4.9';
-
-      saveStoreData();
-      applyStoreSettingsToDOM();
-      showToast('تم حفظ إعدادات المتجر بنجاح ✓');
-    });
-
-    function renderAdminShippingTable(filterText = '') {
-      const tbody = document.getElementById('adminShippingTableBody');
-      const filtered = wilayasList.filter(w =>
-        w.name.toLowerCase().includes(filterText.toLowerCase()) ||
-        w.code.includes(filterText)
-      );
-
-      tbody.innerHTML = filtered.map(w => `
-        <tr class="hover:bg-brand-pinkLight/30">
-          <td class="p-2.5 font-bold text-brand-maroon">${w.code} - ${w.name}</td>
-          <td class="p-2">
-            <input type="number" min="0" step="10" value="${w.desk === null ? 0 : w.desk}"
-                   onchange="updateWilayaShippingRate('${w.code}', 'desk', this.value)"
-                   class="w-20 px-2 py-1 rounded-lg border border-brand-maroon/20 font-mono text-xs text-brand-maroon bg-white">
-          </td>
-          <td class="p-2">
-            <input type="number" min="0" step="10" value="${w.home}"
-                   onchange="updateWilayaShippingRate('${w.code}', 'home', this.value)"
-                   class="w-20 px-2 py-1 rounded-lg border border-brand-maroon/20 font-mono text-xs text-brand-maroon bg-white">
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    document.getElementById('adminWilayaSearch').addEventListener('input', function(e) {
-      renderAdminShippingTable(e.target.value);
-    });
-
-    function updateWilayaShippingRate(code, field, rawVal) {
-      const idx = wilayasList.findIndex(w => w.code === code);
-      if (idx === -1) return;
-
-      const numVal = Number(rawVal);
-      if (field === 'desk') {
-        wilayasList[idx].desk = numVal <= 0 ? null : numVal;
+      if (discount > 0) {
+        if (savingsBanner) savingsBanner.classList.remove('hidden');
+        if (savingsText) savingsText.textContent = `Économie Duo appliquée : -${formatDzd(discount)}`;
+        if (discountRow) discountRow.classList.remove('hidden');
       } else {
-        wilayasList[idx].home = numVal > 0 ? numVal : 500;
+        if (savingsBanner) savingsBanner.classList.add('hidden');
+        if (discountRow) discountRow.classList.add('hidden');
       }
 
-      saveStoreData();
-      initWilayas();
-      updateCartUI();
-      showToast(`تم تحديث سعر التوصيل لولاية ${wilayasList[idx].name} ✓`);
+      const setText = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setText('summarySubtotal', formatDzd(subtotal));
+      setText('summaryDiscount', `-${formatDzd(discount)}`);
+      setText('summaryDelivery', formatDzd(deliveryFee));
+      setText('summaryTotal', formatDzd(total));
     }
 
-    // --- TAB 5: EXPORT STANDALONE UPDATED HTML FOR VERCEL ---
-    function downloadUpdatedHtmlFile() {
-      const clonedDoc = document.documentElement.cloneNode(true);
+    function populateWilayasSelect() {
+      const sel = document.getElementById('custWilaya');
+      if (!sel) return;
+      const prev = sel.value || '16';
+      sel.innerHTML = wilayasList.map(w =>
+        `<option value="${w.code}">${w.code} — ${w.name}</option>`
+      ).join('');
+      sel.value = wilayasList.some(w => w.code === prev) ? prev : '16';
+      updateWilayaDeliveryLabels();
+    }
 
-      const pinModal = clonedDoc.querySelector('#adminPinModal');
-      const dashModal = clonedDoc.querySelector('#adminDashboardModal');
-      const cartDrawer = clonedDoc.querySelector('#cartDrawer');
-      const cartBackdrop = clonedDoc.querySelector('#cartBackdrop');
-      if (pinModal) { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); }
-      if (dashModal) dashModal.classList.add('hidden');
-      if (cartDrawer) cartDrawer.classList.add('translate-x-full');
-      if (cartBackdrop) cartBackdrop.classList.add('hidden');
+    function updateWilayaDeliveryLabels() {
+      const sel = document.getElementById('custWilaya');
+      const code = sel ? sel.value : '16';
+      const w = wilayasList.find(item => item.code === code) || wilayasList[0];
+      const deskLabel = document.getElementById('deskPriceLabel');
+      const homeLabel = document.getElementById('homePriceLabel');
+      const deskRadio = document.getElementById('deliveryDeskRadio');
+      const homeRadio = document.getElementById('deliveryHomeRadio');
 
-      const configScript = clonedDoc.querySelector('#store-config-script');
-      if (configScript) {
-        configScript.textContent = `
-    // 1. BAKED STORE SETTINGS, CATEGORIES, PRODUCTS & ZR EXPRESS RATES (Updated via Cutie Corner Admin)
-    const DEFAULT_SETTINGS = ${JSON.stringify(storeSettings, null, 4)};
+      if (!w) return;
 
-    const DEFAULT_CATEGORIES = ${JSON.stringify(categoriesList, null, 4)};
-
-    const DEFAULT_WILAYAS = ${JSON.stringify(wilayasList, null, 4)};
-
-    const DEFAULT_PRODUCTS = ${JSON.stringify(productsList, null, 4)};
-        `;
+      if (w.desk === null || w.desk === undefined) {
+        if (deskLabel) deskLabel.textContent = 'Non dispo';
+        if (deskRadio && deskRadio.checked && homeRadio) homeRadio.checked = true;
+      } else {
+        if (deskLabel) deskLabel.textContent = formatDzd(w.desk);
       }
 
-      const finalHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
-      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      showToast('تم تحميل index.html المحدث! ارفعه على Vercel 🚀');
+      if (homeLabel) homeLabel.textContent = formatDzd(w.home);
     }
 
-    function confirmResetStoreData() {
-      localStorage.removeItem(STORAGE_KEY_PRODUCTS);
-      localStorage.removeItem(STORAGE_KEY_SETTINGS);
-      localStorage.removeItem(STORAGE_KEY_CATEGORIES);
-      localStorage.removeItem(STORAGE_KEY_WILAYAS);
-
-      productsList = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-      storeSettings = { ...DEFAULT_SETTINGS };
-      categoriesList = [...DEFAULT_CATEGORIES];
-      wilayasList = JSON.parse(JSON.stringify(DEFAULT_WILAYAS));
-
-      applyStoreSettingsToDOM();
-      renderCategoriesUI();
-      initWilayas();
-      renderProducts();
-      renderAdminProductsList();
-      renderAdminCategoriesList();
-      populateAdminContentForm();
-      populateAdminSettingsForm();
-      renderAdminShippingTable('');
-      updateCartUI();
-      showToast('تمت استعادة البيانات الافتراضية للمتجر ✓');
-    }
-
-    // Initialize App on Load
-    window.addEventListener('DOMContentLoaded', () => {
-      applyStoreSettingsToDOM();
-      renderCategoriesUI();
-      initWilayas();
-      renderProducts();
-      updateCartUI();
-    });
-  </script>
-</body>
-</html>
+    function buildOrderSummaryText(order) {
+      const itemsLines = order.items.map(i => `• ${i.name} x${i.qty} (${formatDzd(i.price * i.qty)})`).join('\n');
+      return [
+        `NOUVELL
