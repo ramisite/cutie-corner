@@ -2605,5 +2605,326 @@
   setTimeout(checkHash, 150);
 })();
 </script>
+  <script>
+(function () {
+  const PIN = '1234';
+  const STORE_KEY = 'cc_store_state_v1';
+  const ORDERS_KEY = 'cc_local_orders_v1';
+
+  const DEF_PRODUCTS = [
+    { id: 'p1', name: 'Porte-Clé Casque KMD Helmet', category: 'Keychains', price: 950, desc: 'Porte-clés casque moto miniature KMD finition mate et visière irisée.' },
+    { id: 'p2', name: 'Miniature Moto Kanasaki Ninja H2R', category: 'Miniatures', price: 2400, desc: 'Modèle réduit détaillé moto sport noire et verte avec béquille.' },
+    { id: 'p3', name: 'Duo Porte-Clés Requin Rose & Bleu', category: 'Couple Sets', price: 1400, desc: 'Coffret duo porte-clés requin rose et bleu avec plaque brick assortie.' },
+    { id: 'p4', name: 'Bricks Hello Kitty W2601', category: 'Bricks', price: 1600, desc: 'Figurine mini-briques à assembler Hello Kitty avec boîte.' },
+    { id: 'p5', name: 'Duo Porte-Clés Batman & Catwoman', category: 'Couple Sets', price: 1450, desc: 'Paire de porte-clés figurines Batman et Catwoman pour duo.' }
+  ];
+
+  const DEF_SHIPPING = [
+    { wilaya: '01 - Adrar', domicile: 1400, stopdesk: 980 },
+    { wilaya: '02 - Chlef', domicile: 800, stopdesk: 530 },
+    { wilaya: '03 - Laghouat', domicile: 950, stopdesk: 680 },
+    { wilaya: '04 - Oum El Bouaghi', domicile: 700, stopdesk: 530 },
+    { wilaya: '05 - Batna', domicile: 500, stopdesk: 380 },
+    { wilaya: '06 - Bejaia', domicile: 750, stopdesk: 530 },
+    { wilaya: '07 - Biskra', domicile: 800, stopdesk: 580 },
+    { wilaya: '08 - Bechar', domicile: 1100, stopdesk: 730 },
+    { wilaya: '09 - Blida', domicile: 750, stopdesk: 530 },
+    { wilaya: '10 - Bouira', domicile: 750, stopdesk: 530 },
+    { wilaya: '11 - Tamanrasset', domicile: 1600, stopdesk: 1130 },
+    { wilaya: '12 - Tebessa', domicile: 800, stopdesk: 530 },
+    { wilaya: '13 - Tlemcen', domicile: 950, stopdesk: 630 },
+    { wilaya: '14 - Tiaret', domicile: 800, stopdesk: 530 },
+    { wilaya: '15 - Tizi Ouzou', domicile: 800, stopdesk: 530 },
+    { wilaya: '16 - Alger', domicile: 600, stopdesk: 530 },
+    { wilaya: '17 - Djelfa', domicile: 950, stopdesk: 680 },
+    { wilaya: '18 - Jijel', domicile: 800, stopdesk: 530 },
+    { wilaya: '19 - Setif', domicile: 750, stopdesk: 530 },
+    { wilaya: '20 - Saida', domicile: 800, stopdesk: 580 },
+    { wilaya: '21 - Skikda', domicile: 750, stopdesk: 530 },
+    { wilaya: '22 - Sidi Bel Abbes', domicile: 800, stopdesk: 530 },
+    { wilaya: '23 - Annaba', domicile: 750, stopdesk: 530 },
+    { wilaya: '24 - Guelma', domicile: 750, stopdesk: 530 },
+    { wilaya: '25 - Constantine', domicile: 750, stopdesk: 530 },
+    { wilaya: '26 - Medea', domicile: 800, stopdesk: 530 },
+    { wilaya: '27 - Mostaganem', domicile: 800, stopdesk: 530 },
+    { wilaya: '28 - M\'Sila', domicile: 800, stopdesk: 580 },
+    { wilaya: '29 - Mascara', domicile: 800, stopdesk: 530 },
+    { wilaya: '30 - Ouargla', domicile: 950, stopdesk: 680 },
+    { wilaya: '31 - Oran', domicile: 800, stopdesk: 530 },
+    { wilaya: '32 - El Bayadh', domicile: 1100, stopdesk: 680 },
+    { wilaya: '34 - Bordj Bou Arreridj', domicile: 750, stopdesk: 530 },
+    { wilaya: '35 - Boumerdes', domicile: 750, stopdesk: 530 },
+    { wilaya: '36 - El Tarf', domicile: 750, stopdesk: 530 },
+    { wilaya: '38 - Tissemsilt', domicile: 800, stopdesk: 530 },
+    { wilaya: '39 - El Oued', domicile: 950, stopdesk: 680 },
+    { wilaya: '40 - Khenchela', domicile: 600, stopdesk: 530 },
+    { wilaya: '41 - Souk Ahras', domicile: 700, stopdesk: 530 },
+    { wilaya: '42 - Tipaza', domicile: 800, stopdesk: 530 },
+    { wilaya: '43 - Mila', domicile: 700, stopdesk: 530 },
+    { wilaya: '44 - Ain Defla', domicile: 800, stopdesk: 530 },
+    { wilaya: '45 - Naama', domicile: 1100, stopdesk: 680 },
+    { wilaya: '46 - Ain Temouchent', domicile: 800, stopdesk: 530 },
+    { wilaya: '47 - Ghardaia', domicile: 950, stopdesk: 680 },
+    { wilaya: '48 - Relizane', domicile: 800, stopdesk: 530 },
+    { wilaya: '49 - Timimoun', domicile: 1400, stopdesk: 980 },
+    { wilaya: '51 - Ouled Djellal', domicile: 950, stopdesk: 580 },
+    { wilaya: '52 - Beni Abbes', domicile: 1200, stopdesk: 980 },
+    { wilaya: '53 - In Salah', domicile: 1600, stopdesk: 1130 },
+    { wilaya: '54 - In Guezzan', domicile: 1600, stopdesk: null },
+    { wilaya: '55 - Touggourt', domicile: 950, stopdesk: 680 },
+    { wilaya: '57 - El Meghaier', domicile: 950, stopdesk: null },
+    { wilaya: '58 - El Menia', domicile: 1000, stopdesk: 680 }
+  ];
+
+  const DEF_COPY = {
+    banner: 'LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿',
+    heroTitle: 'Des petits détails qui font toute la différence.',
+    heroSubtitle: 'Porte-clés couple, figurines bricks, casques miniatures et motos collectors livrés avec ZR Express.',
+    collectionTitle: 'Notre Collection',
+    collectionSub: 'Choisis tes articles préférés et valide ta commande en quelques secondes.',
+    footerDesc: 'Boutique d\'accessoires, porte-clés couple, bricks et miniatures avec livraison ZR Express.'
+  };
+
+  function loadState() {
+    try {
+      const p = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (p) {
+        return {
+          products: Array.isArray(p.products) && p.products.length ? p.products : DEF_PRODUCTS.map(x => ({ ...x })),
+          shipping: Array.isArray(p.shipping) && p.shipping.length ? p.shipping : DEF_SHIPPING.map(x => ({ ...x })),
+          copy: Object.assign({}, DEF_COPY, p.copy || {})
+        };
+      }
+    } catch (_) {}
+    return { products: DEF_PRODUCTS.map(x => ({ ...x })), shipping: DEF_SHIPPING.map(x => ({ ...x })), copy: Object.assign({}, DEF_COPY) };
+  }
+
+  let st = loadState();
+  let cart = [];
+
+  function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (_) {} }
+  function loadOrders() { try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch (_) { return []; } }
+  function saveOrders(o) { try { localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); } catch (_) {} }
+        function ensureUI() {
+    document.querySelectorAll('[id*="Heart"],[class*="heart" i]').forEach(el => {
+      if (el.id !== 'ccFloatingHeartFix') el.style.display = 'none';
+    });
+
+    if (!document.getElementById('ccFixStyle')) {
+      const s = document.createElement('style');
+      s.id = 'ccFixStyle';
+      s.textContent = `
+        @keyframes ccPulseH { 0%,100%{transform:translateY(0) scale(.96)} 50%{transform:translateY(-6px) scale(1.06)} }
+        #ccFloatingHeartFix{position:fixed;right:18px;bottom:20px;z-index:999990;width:52px;height:52px;border-radius:999px;background:#ffe4e6;border:1.5px solid #be123c;box-shadow:0 10px 24px rgba(190,18,60,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:ccPulseH 2.5s ease-in-out infinite;}
+        #ccFloatingHeartFix svg{width:24px;height:24px;fill:#be123c;}
+        #ccShopBox{max-width:1120px;margin:24px auto;padding:16px;font-family:system-ui,-apple-system,sans-serif;}
+        .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
+        .cc-card{background:#fff;border:1px solid #fecdd3;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.04);display:flex;flex-direction:column;justify-content:space-between;}
+        .cc-btn{background:#881337;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;}
+      `;
+      document.head.appendChild(s);
+    }
+
+    if (!document.getElementById('ccFloatingHeartFix')) {
+      const h = document.createElement('button');
+      h.id = 'ccFloatingHeartFix';
+      h.type = 'button';
+      h.ariaLabel = 'Heart';
+      h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
+      h.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.body.appendChild(h);
+    }
+
+    if (!document.getElementById('ccShopBox')) {
+      const wrap = document.createElement('section');
+      wrap.id = 'ccShopBox';
+      wrap.innerHTML = `
+        <div id="ccBannerFix" style="background:#881337;color:#fff;text-align:center;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:700;margin-bottom:16px;"></div>
+        <div style="text-align:center;margin-bottom:18px;">
+          <h1 id="ccTitleFix" style="margin:0;font-size:26px;font-weight:800;color:#111;"></h1>
+          <p id="ccSubFix" style="margin:6px auto 0;max-width:680px;color:#555;font-size:14px;"></p>
+        </div>
+        <div id="ccGridFix" class="cc-grid"></div>
+        <div id="ccCheckoutFix" style="margin-top:24px;background:#fff;border:1px solid #fecdd3;border-radius:16px;padding:16px;">
+          <h3 style="margin:0 0 12px;font-size:17px;color:#881337;">Panier & Commande ZR Express</h3>
+          <div id="ccCartListFix" style="font-size:13px;margin-bottom:12px;"></div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
+            <input id="ccNameFix" placeholder="Nom complet" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;" />
+            <input id="ccPhoneFix" placeholder="Téléphone" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;" />
+            <select id="ccWilayaFix" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;background:#fff;"></select>
+            <select id="ccTypeFix" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;background:#fff;">
+              <option value="domicile">À domicile</option>
+              <option value="stopdesk">Stop Desk</option>
+            </select>
+          </div>
+          <input id="ccAddrFix" placeholder="Adresse / Commune / Stop Desk" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;margin-bottom:10px;" />
+          <div id="ccTotalFix" style="font-weight:800;color:#881337;margin-bottom:10px;font-size:14px;"></div>
+          <button id="ccSendOrderFix" type="button" class="cc-btn" style="padding:10px 18px;">Confirmer la commande</button>
+          <div id="ccOrderMsgFix" style="margin-top:8px;color:#065f46;font-weight:700;font-size:13px;"></div>
+        </div>
+        <footer style="margin-top:20px;background:#4c0519;color:#ffe4e6;border-radius:16px;padding:14px;font-size:12px;">
+          <strong style="color:#fff;">CUTIE CORNER</strong> — <span id="ccFootFix"></span>
+        </footer>
+      `;
+      document.body.insertBefore(wrap, document.getElementById('ccFloatingHeartFix'));
+
+      document.getElementById('ccWilayaFix').onchange = renderCart;
+      document.getElementById('ccTypeFix').onchange = renderCart;
+      document.getElementById('ccSendOrderFix').onclick = () => {
+        if (!cart.length) return alert('Ajoutez un produit.');
+        const name = document.getElementById('ccNameFix').value.trim();
+        const phone = document.getElementById('ccPhoneFix').value.trim();
+        if (!name || !phone) return alert('Nom et téléphone obligatoires.');
+        const idx = Number(document.getElementById('ccWilayaFix').value || 0);
+        const w = st.shipping[idx] || st.shipping[0];
+        const t = document.getElementById('ccTypeFix').value;
+        const ship = t === 'stopdesk' ? Number(w.stopdesk ?? w.domicile ?? 0) : Number(w.domicile ?? 0);
+        const sub = cart.reduce((a, b) => a + b.price * b.qty, 0);
+        const orders = loadOrders();
+        orders.unshift({
+          id: 'CMD-' + Date.now().toString().slice(-5),
+          date: new Date().toLocaleString('fr-DZ'),
+          name, phone, wilaya: w.wilaya,
+          type: t === 'stopdesk' ? 'Stop Desk' : 'À domicile',
+          addr: document.getElementById('ccAddrFix').value.trim(),
+          items: cart.map(x => ({ ...x })),
+          total: sub + ship
+        });
+        saveOrders(orders);
+        cart = [];
+        renderCart();
+        document.getElementById('ccOrderMsgFix').textContent = 'Commande enregistrée !';
+      };
+    }
+
+    renderAll();
+  }
+
+  function shipCost() {
+    if (!cart.length) return 0;
+    const idx = Number(document.getElementById('ccWilayaFix')?.value || 0);
+    const w = st.shipping[idx] || st.shipping[0];
+    const t = document.getElementById('ccTypeFix')?.value || 'domicile';
+    return t === 'stopdesk' ? Number(w?.stopdesk ?? w?.domicile ?? 0) : Number(w?.domicile ?? 0);
+  }
+
+  function renderCart() {
+    const box = document.getElementById('ccCartListFix');
+    const tot = document.getElementById('ccTotalFix');
+    if (!box || !tot) return;
+    const sub = cart.reduce((a, b) => a + b.price * b.qty, 0);
+    const sh = shipCost();
+    box.innerHTML = cart.length
+      ? cart.map((it, i) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f3f4f6;"><span>${it.name} ×${it.qty}</span><span><b>${it.price * it.qty} DA</b> <button type="button" onclick="window.__ccRm(${i})" style="color:#b91c1c;background:none;border:none;cursor:pointer;font-weight:700;">✕</button></span></div>`).join('')
+      : '<span style="color:#777;">Panier vide</span>';
+    tot.textContent = `Articles: ${sub} DA | Livraison: ${sh} DA | Total: ${sub + sh} DA`;
+  }
+
+  window.__ccRm = (i) => { cart.splice(i, 1); renderCart(); };
+
+  function renderAll() {
+    document.getElementById('ccBannerFix').textContent = st.copy.banner;
+    document.getElementById('ccTitleFix').textContent = st.copy.heroTitle;
+    document.getElementById('ccSubFix').textContent = st.copy.heroSubtitle;
+    document.getElementById('ccFootFix').textContent = st.copy.footerDesc;
+
+    const sel = document.getElementById('ccWilayaFix');
+    const cur = sel.value;
+    sel.innerHTML = st.shipping.map((s, i) => `<option value="${i}">${s.wilaya} (Dom: ${s.domicile ?? '—'} | Desk: ${s.stopdesk ?? '—'})</option>`).join('');
+    if (cur && st.shipping[cur]) sel.value = cur;
+
+    const grid = document.getElementById('ccGridFix');
+    grid.innerHTML = st.products.map(p => `
+      <div class="cc-card">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#9f1239;background:#fff1f2;display:inline-block;padding:2px 8px;border-radius:99px;margin-bottom:8px;">${p.category || 'Accessoire'}</div>
+          <div style="font-weight:800;font-size:15px;color:#111;">${p.name}</div>
+          <div style="font-size:12px;color:#666;margin-top:4px;">${p.desc || ''}</div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #ffe4e6;">
+          <strong style="color:#881337;">${Number(p.price || 0)} DA</strong>
+          <button type="button" class="cc-btn" onclick="window.__ccAdd('${p.id}')">Ajouter</button>
+        </div>
+      </div>
+    `).join('');
+
+    renderCart();
+  }
+
+  window.__ccAdd = (id) => {
+    const p = st.products.find(x => x.id === id);
+    if (!p) return;
+    const f = cart.find(x => x.id === id);
+    if (f) f.qty += 1;
+    else cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1 });
+    renderCart();
+  };
+
+  function openOwner() {
+    if (prompt('Code PIN (#owner):') !== PIN) return alert('PIN incorrect');
+    let m = document.getElementById('ccOwnerFixModal');
+    if (!m) {
+      m = document.createElement('div');
+      m.id = 'ccOwnerFixModal';
+      m.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px;font-family:system-ui,-apple-system,sans-serif;';
+      document.body.appendChild(m);
+    }
+    m.style.display = 'flex';
+    m.innerHTML = `
+      <div style="background:#fff;width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:16px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:12px;">
+          <b style="color:#881337;">Gestion Cutie Corner (#owner)</b>
+          <button type="button" onclick="document.getElementById('ccOwnerFixModal').style.display='none'" style="border:none;background:#eee;border-radius:8px;padding:4px 10px;cursor:pointer;">✕</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="cc-btn" onclick="window.__ccTab('orders')">Commandes</button>
+          <button type="button" class="cc-btn" onclick="window.__ccTab('prod')">Produits</button>
+          <button type="button" class="cc-btn" onclick="window.__ccTab('ship')">Livraison</button>
+          <button type="button" class="cc-btn" onclick="window.__ccTab('txt')">Textes</button>
+        </div>
+        <div id="ccOwnerBodyFix"></div>
+      </div>
+    `;
+    window.__ccTab('orders');
+  }
+
+  window.__ccTab = (t) => {
+    const b = document.getElementById('ccOwnerBodyFix');
+    if (t === 'orders') {
+      const ord = loadOrders();
+      b.innerHTML = `<button type="button" onclick="localStorage.setItem('${ORDERS_KEY}','[]');window.__ccTab('orders')" style="margin-bottom:8px;background:#fee2e2;color:#991b1b;border:none;padding:5px 10px;border-radius:8px;cursor:pointer;">Vider</button>` +
+        (ord.length ? ord.map(o => `<div style="border:1px solid #e5e7eb;border-radius:10px;padding:8px;margin-bottom:6px;font-size:12px;"><b>${o.id}</b> — ${o.name} (${o.phone}) — <b>${o.total} DA</b><br>${o.wilaya} • ${o.type} ${o.addr ? '• ' + o.addr : ''}<br>${o.items.map(i => i.name + ' x' + i.qty).join(', ')}</div>`).join('') : 'Aucune commande.');
+    } else if (t === 'prod') {
+      b.innerHTML = `
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+          <input id="ccNPName" placeholder="Nom produit" style="padding:6px;border:1px solid #ccc;border-radius:8px;" />
+          <input id="ccNPPrice" type="number" placeholder="Prix DA" style="width:90px;padding:6px;border:1px solid #ccc;border-radius:8px;" />
+          <button type="button" class="cc-btn" onclick="const n=document.getElementById('ccNPName').value.trim(),pr=Number(document.getElementById('ccNPPrice').value||0);if(n){st.products.push({id:'p'+Date.now(),name:n,category:'Accessoire',price:pr,desc:''});saveState();renderAll();window.__ccTab('prod');}">+ Ajouter</button>
+        </div>
+        ${st.products.map((p, i) => `<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;"><input id="ccPN${i}" value="${p.name}" style="flex:1;padding:6px;border:1px solid #ccc;border-radius:8px;" /><input id="ccPP${i}" type="number" value="${p.price}" style="width:90px;padding:6px;border:1px solid #ccc;border-radius:8px;" /><button type="button" onclick="st.products.splice(${i},1);saveState();renderAll();window.__ccTab('prod');" style="background:#fee2e2;color:#991b1b;border:none;padding:6px 8px;border-radius:8px;cursor:pointer;">✕</button></div>`).join('')}
+        <button type="button" class="cc-btn" style="background:#065f46;margin-top:6px;" onclick="st.products.forEach((p,i)=>{p.name=document.getElementById('ccPN'+i).value;p.price=Number(document.getElementById('ccPP'+i).value||0);});saveState();renderAll();alert('Enregistré');">Sauvegarder</button>
+      `;
+    } else if (t === 'ship') {
+      b.innerHTML = `<div style="max-height:260px;overflow:auto;">` +
+        st.shipping.map((s, i) => `<div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:6px;font-size:12px;margin-bottom:4px;"><span>${s.wilaya}</span><input id="ccSD${i}" type="number" value="${s.domicile ?? ''}" placeholder="Dom" style="width:70px;padding:3px;" /><input id="ccSK${i}" type="number" value="${s.stopdesk ?? ''}" placeholder="Desk" style="width:70px;padding:3px;" /></div>`).join('') +
+        `</div><button type="button" class="cc-btn" style="background:#065f46;margin-top:8px;" onclick="st.shipping.forEach((s,i)=>{const d=document.getElementById('ccSD'+i).value.trim(),k=document.getElementById('ccSK'+i).value.trim();s.domicile=d===''?null:Number(d);s.stopdesk=k===''?null:Number(k);});saveState();renderAll();alert('Tarifs mis à jour');">Sauvegarder</button>`;
+    } else {
+      b.innerHTML = `
+        <input id="ccTB" value="${st.copy.banner}" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:8px;margin-bottom:6px;" />
+        <input id="ccTH" value="${st.copy.heroTitle}" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:8px;margin-bottom:6px;" />
+        <textarea id="ccTS" rows="2" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:8px;margin-bottom:6px;">${st.copy.heroSubtitle}</textarea>
+        <button type="button" class="cc-btn" style="background:#065f46;" onclick="st.copy.banner=document.getElementById('ccTB').value;st.copy.heroTitle=document.getElementById('ccTH').value;st.copy.heroSubtitle=document.getElementById('ccTS').value;saveState();renderAll();alert('Textes mis à jour');">Sauvegarder</button>
+      `;
+    }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureUI);
+  else ensureUI();
+  setTimeout(ensureUI, 200);
+  if ((location.hash || '').toLowerCase() === '#owner') setTimeout(openOwner, 250);
+  window.addEventListener('hashchange', () => { if ((location.hash || '').toLowerCase() === '#owner') openOwner(); });
+})();
+</script>
+  
 </body>
 </html>
