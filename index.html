@@ -1545,3 +1545,119 @@
         const name = (document.getElementById('prodNameInput')?.value || '').trim();
         const category = document.getElementById('prodCategoryInput')?.value || categoriesList[0] || 'KEYCHAINS';
         const price = Number
+) || 0;
+        const badge = (document.getElementById('prodBadgeInput')?.value || '').trim();
+        const duoPrice = Number(document.getElementById('prodDuoPriceInput')?.value) || 0;
+        const promoText = (document.getElementById('prodPromoTextInput')?.value || '').trim();
+        const description = (document.getElementById('prodDescInput')?.value || '').trim();
+        const urlVal = (document.getElementById('prodImageUrlInput')?.value || '').trim();
+        const image = tempProductImageData || urlVal || 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80';
+
+        if (!name || price <= 0) return;
+
+        if (editId) {
+          const idx = productsList.findIndex(p => p.id === editId);
+          if (idx !== -1) {
+            productsList[idx] = { ...productsList[idx], name, category, price, badge, duoPrice, promoText, description, image };
+          }
+          showToast('Produit modifié');
+        } else {
+          productsList.unshift({
+            id: 'prod-' + Date.now(),
+            name,
+            category,
+            price,
+            badge,
+            duoPrice,
+            promoText,
+            description,
+            image
+          });
+          showToast('Produit ajouté');
+        }
+
+        saveJson(STORAGE_KEYS.PRODUCTS, productsList);
+        resetProductForm();
+        renderCategoriesUI();
+        renderProductsGrid();
+        renderAdminProductsList();
+      });
+
+      document.getElementById('prodImageFileInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          tempProductImageData = String(reader.result || '');
+          updateProductImagePreview(tempProductImageData);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('prodImageUrlInput')?.addEventListener('input', (e) => {
+        const val = e.target.value.trim();
+        if (val) {
+          tempProductImageData = val;
+          updateProductImagePreview(val);
+        }
+      });
+
+      document.getElementById('adminAddCategoryForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const inp = document.getElementById('newCategoryInput');
+        const val = (inp?.value || '').trim().toUpperCase();
+        if (!val) return;
+        if (!categoriesList.includes(val)) {
+          categoriesList.push(val);
+          saveJson(STORAGE_KEYS.CATEGORIES, categoriesList);
+          renderCategoriesUI();
+          renderAdminCategoriesList();
+          showToast('Catégorie ajoutée');
+        }
+        if (inp) inp.value = '';
+      });
+
+      document.getElementById('adminContentForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        storeSettings.brandName = (document.getElementById('editBrandNameInput')?.value || '').trim() || DEFAULT_SETTINGS.brandName;
+        storeSettings.heroTagline = (document.getElementById('editHeroTaglineInput')?.value || '').trim();
+        storeSettings.heroHeadline = (document.getElementById('editHeroHeadlineInput')?.value || '').trim();
+        storeSettings.heroDescription = (document.getElementById('editHeroDescInput')?.value || '').trim();
+        storeSettings.primaryBtnText = (document.getElementById('editPrimaryBtnInput')?.value || '').trim();
+        storeSettings.secondaryBtnText = (document.getElementById('editSecondaryBtnInput')?.value || '').trim();
+        storeSettings.welcomeSubtitle = (document.getElementById('editWelcomeSubInput')?.value || '').trim();
+        saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
+        renderBrandingAndTexts();
+        showToast('Contenu enregistré');
+      });
+
+      document.getElementById('customLogoFileInput')?.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          storeSettings.customLogoDataUrl = String(reader.result || '');
+          saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
+          renderBrandingAndTexts();
+          showToast('Logo mis à jour');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('adminSettingsForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        storeSettings.pin = (document.getElementById('setPinInput')?.value || '').trim() || '1234';
+        storeSettings.instagram = (document.getElementById('setInstagramInput')?.value || '').trim();
+        storeSettings.tiktok = (document.getElementById('setTiktokInput')?.value || '').trim();
+        storeSettings.ordersStat = (document.getElementById('setOrdersStatInput')?.value || '').trim();
+        storeSettings.ratingStat = (document.getElementById('setRatingStatInput')?.value || '').trim();
+        saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
+        renderBrandingAndTexts();
+        showToast('Paramètres enregistrés');
+      });
+
+      document.getElementById('adminWilayaSearch')?.addEventListener('input', renderAdminShippingTable);
+    });
+  </script>
+</body>
+</html>             
