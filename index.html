@@ -1821,3 +1821,26 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const KEY = "cc_saved_owner_ui_v1";
+  const forceLogo = (src) => {
+    if (!src) return;
+    document.querySelectorAll("img").forEach(img => {
+      const info = ((img.alt || "") + " " + (img.id || "") + " " + (img.className || "")).toLowerCase();
+      if (info.includes("logo") || info.includes("brand") || info.includes("cutie") || img.closest("header, nav, .header, .navbar")) {
+        img.src = src;
+        img.srcset = "";
+      }
+    });
+  };
+  const sync = () => {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (d && d.logo) forceLogo(d.logo);
+    } catch (e) {}
+  };
+  document.getElementById("ccSaveUiBtn")?.addEventListener("click", () => setTimeout(sync, 120));
+  sync();
+});
+</script>
