@@ -1,2930 +1,1334 @@
 <!DOCTYPE html>
-<html lang="fr" dir="ltr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CUTIE CORNER — Keychains, Accessoires &amp; Cadeaux Mignons</title>
-
+  <title>Cutie Corner — Keychains, Couple Sets & Accessories</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-
-  <style type="text/tailwindcss">
-    @theme {
-      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      --font-logo: "Fredoka", system-ui, sans-serif;
-      --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
-
-      --color-brand-pink: #F6C8D0;
-      --color-brand-pinkLight: #FDF2F4;
-      --color-brand-pinkMid: #FADCE2;
-      --color-brand-maroon: #6D071A;
-      --color-brand-maroonDark: #4A0411;
-      --color-brand-cream: #FFF8F9;
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #fdf7f8;
+      --surface-alt: #f8eef0;
+      --ink: #6d071a;
+      --ink-soft: #8d3b4b;
+      --pink: #fadadd;
+      --pink-deep: #f4bcc2;
+      --burgundy: #6d071a;
+      --burgundy-hover: #520413;
+      --border: #f0d6dc;
+      --border-strong: #6d071a;
+      --success: #166534;
+      --danger: #991b1b;
     }
 
-    @layer base {
-      html {
-        scroll-behavior: smooth;
-      }
-      body {
-        font-family: var(--font-sans);
-        background-color: var(--color-brand-cream);
-        color: var(--color-brand-maroon);
-        overflow-x: hidden;
-      }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+        .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      text-align: left;
+    }
+
+    .brand-logo-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pink);
+      border: 1.5px solid var(--burgundy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      line-height: 1.1;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--burgundy);
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-alt);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--burgundy);
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-bar-panel {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 10px 16px;
+      display: none;
+    }
+
+    .search-bar-panel.open {
+      display: block;
+    }
+
+    .search-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 12px;
+    }
+
+    .search-bar-inner input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 0.92rem;
+      background: transparent;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7f8 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-blob {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(560px, 96vw);
+      height: 440px;
+      background: radial-gradient(circle at 50% 42%, rgba(250, 218, 221, 0.58) 0%, rgba(250, 218, 221, 0.16) 68%, transparent 78%);
+      border-radius: 46% 54% 48% 52% / 44% 46% 54% 56%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart-doodle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.42;
+      color: var(--pink-deep);
+    }
+
+    .heart-doodle.top-heart {
+      top: 52px;
+      left: calc(50% - 108px);
+      width: 78px;
+      height: 70px;
+      transform: rotate(-10deg);
+    }
+
+    .heart-doodle.mid-heart {
+      top: 170px;
+      right: -18px;
+      width: 150px;
+      height: 138px;
+      transform: rotate(12deg);
+      opacity: 0.28;
+    }
+
+    .heart-doodle.bottom-heart {
+      bottom: 22px;
+      right: 18px;
+      width: 84px;
+      height: 76px;
+      transform: rotate(14deg);
+      opacity: 0.55;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 36px 20px 44px;
+    }
+
+    .hero-kicker {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(2.25rem, 8.2vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: var(--burgundy);
+      margin-bottom: 18px;
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      line-height: 1.62;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 390px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 6px;
+      background: var(--burgundy);
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+            gap: 8px;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--burgundy-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-outline {
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--burgundy);
+      border: 1.5px solid var(--burgundy);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: center;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--surface);
+    }
+
+    .scroll-hint {
+      margin-top: 26px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      opacity: 0.75;
+    }
+        .stats-section {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 34px 20px 22px;
+    }
+
+    .stats-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .stats-heading {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 18px;
+      margin-bottom: 24px;
+    }
+
+    .stat-num {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--burgundy);
+    }
+
+    .stat-label {
+      margin-top: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .promo-strip {
+      background: var(--pink);
+      border: 1px solid var(--pink-deep);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .marquee-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      overflow: hidden;
+      padding: 13px 0;
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      padding: 0 18px;
     }
 
     @keyframes marqueeScroll {
-      0% { transform: translateX(0%); }
+      0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
+        .catalog-wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px 20px 44px;
+    }
 
-    .animate-marquee {
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .filter-row {
       display: flex;
-      width: max-content;
-      animation: marqueeScroll 26s linear infinite;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
     }
 
-    .animate-marquee:hover {
-      animation-play-state: paused;
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FDF2F4;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #6D071A40;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #6D071A70;
-    }
-  </style>
-</head>
-<body class="bg-brand-cream text-brand-maroon antialiased selection:bg-brand-pink selection:text-brand-maroon">
-
-  <!-- ==================== 1. TOP ANNOUNCEMENT BAR ==================== -->
-  <div class="bg-brand-maroon text-white py-2 px-4 text-center font-mono text-[11px] sm:text-xs tracking-wider uppercase">
-    LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿
-  </div>
-
-  <!-- ==================== 2. STICKY HEADER BAR ==================== -->
-  <header class="sticky top-0 z-40 bg-brand-cream/95 backdrop-blur-md border-b border-brand-maroon/12">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
-
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="openMenuBtn" type="button" aria-label="Ouvrir le menu" class="w-10 h-10 rounded-full hover:bg-brand-pink/50 text-brand-maroon flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-bars text-base"></i>
-        </button>
-        <button id="searchToggleBtn" type="button" aria-label="Rechercher un produit" class="w-10 h-10 rounded-full hover:bg-brand-pink/50 text-brand-maroon flex items-center justify-center transition-colors">
-          <i class="fa-solid fa-magnifying-glass text-base"></i>
-        </button>
-      </div>
-
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div id="headerLogoBadge" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-pink border border-brand-maroon/15 overflow-hidden flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
-        </div>
-        <span id="headerBrandName" class="font-logo text-lg sm:text-xl font-bold tracking-tight text-brand-maroon uppercase">
-          CUTIE CORNER
-        </span>
-      </a>
-
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="openCartBtn" type="button" aria-label="Ouvrir le panier" class="relative h-10 px-3.5 rounded-full bg-brand-pink hover:bg-brand-pinkMid text-brand-maroon font-mono text-xs font-bold flex items-center gap-2 transition-colors shadow-xs">
-          <i class="fa-solid fa-bag-shopping text-sm"></i>
-          <span>Panier</span>
-          <span id="cartBadge" class="min-w-5 h-5 px-1.5 rounded-full bg-brand-maroon text-white text-[11px] font-bold flex items-center justify-center">
-            0
-          </span>
-        </button>
-      </div>
-    </div>
-
-    <div id="searchBarContainer" class="hidden border-t border-brand-maroon/10 bg-brand-pinkLight/70 px-4 sm:px-6 py-3">
-      <div class="max-w-2xl mx-auto flex items-center gap-2">
-        <div class="relative flex-1">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-brand-maroon/50 text-xs"></i>
-          <input type="text" id="searchInput" placeholder="Rechercher un keychain, accessoire, cadeau..."
-                 class="w-full pl-9 pr-4 py-2.5 rounded-xl bg-white border border-brand-maroon/20 text-sm text-brand-maroon placeholder:text-brand-maroon/45 focus:outline-none focus:border-brand-maroon" />
-        </div>
-        <button id="clearSearchBtn" type="button" class="px-3.5 py-2.5 rounded-xl bg-white border border-brand-maroon/20 font-mono text-xs font-bold text-brand-maroon hover:bg-brand-pink/40 transition-colors">
-          Effacer
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- ==================== 3. HERO SECTION ==================== -->
-  <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 px-4 sm:px-6 overflow-hidden">
-    <div class="max-w-4xl mx-auto text-center relative z-10">
-      <p id="heroTagline" class="font-mono text-xs sm:text-sm tracking-[0.22em] uppercase text-brand-maroon/70 mb-3">
-        KEYCHAINS • ACCESSOIRES • CADEAUX MIGNONS
-      </p>
-      <h1 id="heroHeadline" class="text-4xl sm:text-6xl font-extrabold tracking-tight text-brand-maroon leading-[1.08] mb-5">
-        Des petits détails qui font toute la différence.
-      </h1>
-      <p id="heroDescription" class="max-w-2xl mx-auto text-sm sm:text-base text-brand-maroon/80 leading-relaxed mb-7">
-        Découvrez notre sélection de porte-clés adorables, accessoires tendance et idées cadeaux soignées. Commande simple en quelques clics avec livraison vers les 58 wilayas.
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-3">
-        <a id="heroPrimaryBtn" href="#productsSection" class="px-6 py-3.5 rounded-2xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-wider shadow-sm transition-colors">
-          VOIR TOUS LES PRODUITS
-        </a>
-        <a id="heroSecondaryBtn" href="#footerSection" class="px-6 py-3.5 rounded-2xl bg-brand-pink hover:bg-brand-pinkMid text-brand-maroon font-mono text-xs sm:text-sm font-bold uppercase tracking-wider border border-brand-maroon/15 transition-colors">
-          NOUS CONTACTER
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 4. STATS BAR ==================== -->
-  <section class="max-w-5xl mx-auto px-4 sm:px-6 mb-10">
-    <div class="grid grid-cols-3 gap-3 sm:gap-6 bg-white rounded-3xl border border-brand-maroon/12 p-4 sm:p-6 shadow-xs text-center">
-      <div>
-        <div id="statOrdersValue" class="font-mono text-xl sm:text-3xl font-bold text-brand-maroon">500+</div>
-        <div class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-brand-maroon/65 mt-1">Commandes livrées</div>
-      </div>
-      <div class="border-x border-brand-maroon/12">
-        <div class="font-mono text-xl sm:text-3xl font-bold text-brand-maroon">58</div>
-        <div class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-brand-maroon/65 mt-1">Wilayas couvertes</div>
-      </div>
-      <div>
-        <div id="statRatingValue" class="font-mono text-xl sm:text-3xl font-bold text-brand-maroon">4.9</div>
-        <div class="font-mono text-[10px] sm:text-xs uppercase tracking-wider text-brand-maroon/65 mt-1">Avis clients ★</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== 5. MARQUEE CATEGORIES RIBBON ==================== -->
-  <div class="bg-brand-pink/65 border-y border-brand-maroon/12 py-3 mb-10 overflow-hidden">
-    <div id="marqueeCategoriesTrack" class="animate-marquee font-mono text-xs font-bold uppercase tracking-[0.2em] text-brand-maroon">
-    </div>
-  </div>
-
-  <!-- ==================== 6. PRODUCTS CATALOG & FILTER BAR ==================== -->
-  <main id="productsSection" class="max-w-6xl mx-auto px-4 sm:px-6 pb-16">
-    <div class="text-center max-w-2xl mx-auto mb-8">
-      <h2 class="text-2xl sm:text-4xl font-extrabold text-brand-maroon mb-2">Notre Collection</h2>
-      <p id="welcomeSubtitle" class="text-sm sm:text-base text-brand-maroon/75">
-        Choisis tes articles préférés et valide ta commande en quelques secondes.
-      </p>
-    </div>
-
-    <div id="categoryFilterBar" class="flex items-center justify-center flex-wrap gap-2 mb-10">
-    </div>
-
-    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-7">
-    </div>
-
-    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-3xl border border-brand-maroon/12 mt-6">
-      <p class="font-mono text-sm font-bold text-brand-maroon mb-2">Aucun produit trouvé</p>
-      <p class="text-xs sm:text-sm text-brand-maroon/70 mb-4">Essaie un autre mot-clé ou réinitialise les filtres.</p>
-      <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase">
-        Réinitialiser
-      </button>
-    </div>
-  </main>
-
-  <!-- ==================== 7. FOOTER ==================== -->
-  <footer id="footerSection" class="bg-brand-maroon text-white pt-12 pb-8 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/15">
-      <div>
-        <div id="footerBrandName" class="font-logo text-2xl font-bold tracking-tight uppercase mb-2">
-          CUTIE CORNER
-        </div>
-        <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-          Boutique d'accessoires, porte-clés et petites attentions avec livraison ZR Express sur les 58 wilayas.
-        </p>
-      </div>
-
-      <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-brand-pink mb-3">Navigation</h4>
-        <ul id="footerCategoriesList" class="space-y-2 text-xs sm:text-sm text-white/85">
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="font-mono text-xs font-bold uppercase tracking-widest text-brand-pink mb-3">Réseaux sociaux</h4>
-        <div class="flex items-center gap-3">
-          <a id="footerInstagramLink" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors">
-            <i class="fa-brands fa-instagram text-base"></i>
-          </a>
-          <a id="footerTiktokLink" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-white transition-colors">
-            <i class="fa-brands fa-tiktok text-base"></i>
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <div class="max-w-6xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 font-mono text-[11px] text-white/70">
-      <span>© <span id="currentYear">2026</span> Cutie Corner. Tous droits réservés.</span>
-      <span>Paiement à la livraison • 58 Wilayas</span>
-    </div>
-  </footer>
-
-  <!-- ==================== 8. SLIDE-OVER NAVIGATION MENU DRAWER ==================== -->
-  <div id="menuBackdrop" class="fixed inset-0 z-40 hidden bg-brand-maroonDark/50 backdrop-blur-xs"></div>
-  <aside id="menuDrawer" class="fixed top-0 right-0 z-50 h-full w-80 max-w-full bg-brand-cream border-l border-brand-maroon/15 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
-    <div>
-      <div class="flex items-center justify-between pb-4 border-b border-brand-maroon/12 mb-5">
-        <span class="font-logo text-xl font-bold text-brand-maroon uppercase">Menu</span>
-        <button id="closeMenuBtn" type="button" class="w-9 h-9 rounded-full bg-brand-pink/60 text-brand-maroon flex items-center justify-center font-bold">
-          ✕
-        </button>
-      </div>
-
-      <nav class="space-y-2">
-        <button type="button" onclick="filterFromMenu('ALL')" class="w-full text-left px-4 py-3 rounded-xl bg-white hover:bg-brand-pink/40 font-mono text-xs font-bold uppercase text-brand-maroon transition-colors">
-          Tous les produits
-        </button>
-        <div id="drawerCategoriesList" class="space-y-1.5 pt-2">
-        </div>
-      </nav>
-    </div>
-
-    <div class="pt-4 border-t border-brand-maroon/12 font-mono text-[11px] text-brand-maroon/65">
-      Livraison ZR Express • 58 Wilayas
-    </div>
-  </aside>
-
-  <!-- ==================== 9. SHOPPING CART & CHECKOUT DRAWER ==================== -->
-  <div id="cartBackdrop" class="fixed inset-0 z-40 hidden bg-brand-maroonDark/50 backdrop-blur-xs"></div>
-  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full sm:w-[440px] bg-brand-cream border-l border-brand-maroon/15 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
-    <div class="px-5 py-4 bg-brand-maroon text-white flex items-center justify-between shrink-0">
-      <div class="flex items-center gap-2.5">
-        <i class="fa-solid fa-bag-shopping text-brand-pink"></i>
-        <h3 class="font-extrabold text-sm sm:text-base">Mon Panier (<span id="drawerCartCount">0</span>)</h3>
-      </div>
-      <button id="closeCartBtn" type="button" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold">
-        ✕
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto p-5">
-      <div id="emptyCartView" class="text-center py-16">
-        <p class="font-mono text-sm font-bold text-brand-maroon mb-2">Ton panier est vide</p>
-        <p class="text-xs text-brand-maroon/70 mb-5">Ajoute des articles pour passer ta commande.</p>
-        <button type="button" onclick="closeCartDrawer()" class="px-5 py-2.5 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase">
-          Découvrir les produits
-        </button>
-      </div>
-
-      <div id="populatedCartView" class="hidden space-y-6">
-        <div id="cartItemsList" class="space-y-3"></div>
-
-        <div id="bundleSavingsBanner" class="hidden p-3 rounded-2xl bg-emerald-50 border border-emerald-200 font-mono text-xs font-bold text-emerald-800">
-          <span id="bundleSavingsText"></span>
-        </div>
-
-        <form id="checkoutForm" class="space-y-4 bg-white p-4 rounded-2xl border border-brand-maroon/15">
-          <h4 class="font-extrabold text-sm text-brand-maroon">Informations de livraison</h4>
-
-          <div>
-            <label class="block text-xs font-bold text-brand-maroon mb-1">Nom et prénom *</label>
-            <input type="text" id="custName" required placeholder="Ex: Yasmine Benali"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-brand-maroon mb-1">Numéro de téléphone *</label>
-            <input type="tel" id="custPhone" required placeholder="0550 00 00 00"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-brand-maroon mb-1">Wilaya (58 Wilayas) *</label>
-            <select id="custWilaya" required
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon">
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-brand-maroon mb-1.5">Type de livraison *</label>
-            <div class="grid grid-cols-1 gap-2">
-              <label id="deskOptionLabel" class="flex items-center justify-between p-3 rounded-xl border border-brand-maroon/20 cursor-pointer hover:bg-brand-pinkLight/40 transition-colors">
-                <span class="flex items-center gap-2 text-xs font-bold text-brand-maroon">
-                  <input type="radio" id="deliveryDeskRadio" name="deliveryType" value="desk" checked class="accent-brand-maroon" />
-                  Stop Desk (ZR Express)
-                </span>
-                <span id="deskPriceLabel" class="font-mono text-xs font-bold text-brand-maroon">-- DZD</span>
-              </label>
-
-              <label id="deskOptionCard" class="flex items-center justify-between p-3 rounded-xl border border-brand-maroon/20 cursor-pointer hover:bg-brand-pinkLight/40 transition-colors">
-                <span class="flex items-center gap-2 text-xs font-bold text-brand-maroon">
-                  <input type="radio" id="deliveryHomeRadio" name="deliveryType" value="home" class="accent-brand-maroon" />
-                  À domicile
-                </span>
-                <span id="homePriceLabel" class="font-mono text-xs font-bold text-brand-maroon">-- DZD</span>
-              </label>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-brand-maroon mb-1">Instagram / TikTok (Optionnel)</label>
-            <input type="text" id="custSocial" placeholder="@ton_compte"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-          </div>
-
-          <div class="pt-3 border-t border-brand-maroon/12 space-y-1.5 font-mono text-xs">
-            <div class="flex justify-between text-brand-maroon/75">
-              <span>Sous-total</span>
-              <span id="summarySubtotal">0 DZD</span>
-            </div>
-            <div id="summaryDiscountRow" class="hidden flex justify-between text-emerald-700 font-bold">
-              <span>Réduction Duo</span>
-              <span id="summaryDiscount">-0 DZD</span>
-            </div>
-            <div class="flex justify-between text-brand-maroon/75">
-              <span>Livraison</span>
-              <span id="summaryDelivery">0 DZD</span>
-            </div>
-            <div class="flex justify-between text-sm font-bold text-brand-maroon pt-1.5 border-t border-brand-maroon/12">
-              <span>Total à payer</span>
-              <span id="summaryTotal">0 DZD</span>
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-mono text-xs font-bold uppercase tracking-wider shadow-sm transition-colors">
-            Valider ma commande
-          </button>
-        </form>
-      </div>
-
-      <!-- Order Confirmation View (No WhatsApp) -->
-      <div id="orderSuccessView" class="hidden space-y-4">
-        <div class="p-4 rounded-2xl bg-brand-pink/45 border border-brand-maroon/15 text-center">
-          <div class="w-11 h-11 rounded-full bg-brand-maroon text-white flex items-center justify-center mx-auto mb-2">
-            <i class="fa-solid fa-check"></i>
-          </div>
-          <h3 class="font-logo text-2xl font-bold text-brand-maroon">Commande enregistrée</h3>
-          <p id="orderDispatchStatusText" class="text-xs sm:text-sm text-brand-maroon/75 mt-1">
-              <!-- ==================== 10. SECRET ADMIN PIN MODAL (OWNER ONLY) ==================== -->
-  <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-maroonDark/60 backdrop-blur-xs">
-    <div class="w-full max-w-sm bg-brand-cream rounded-3xl border border-brand-maroon/20 p-6 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2">
-          <span class="w-8 h-8 rounded-xl bg-brand-pink text-brand-maroon flex items-center justify-center text-sm">
-            <i class="fa-solid fa-lock"></i>
-          </span>
-          <h3 class="font-extrabold text-brand-maroon text-base">Accès Propriétaire</h3>
-        </div>
-        <button type="button" onclick="closeAdminPinModal()" class="w-8 h-8 rounded-full bg-brand-pink/50 text-brand-maroon flex items-center justify-center text-xs font-bold">✕</button>
-      </div>
-      <p class="text-xs text-brand-maroon/75 mb-4">
-        Entrez le code PIN d'administration pour gérer la boutique.
-      </p>
-      <form id="adminPinForm" class="space-y-3">
-        <input type="password" id="adminPinInput" inputmode="numeric" maxlength="10" placeholder="••••" required
-               class="w-full px-4 py-3 rounded-xl bg-white border border-brand-maroon/25 text-center font-mono text-xl tracking-[0.4em] text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-        <p id="adminPinError" class="hidden text-xs font-mono text-red-600 text-center">Code PIN incorrect.</p>
-        <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-maroon text-white font-mono text-xs font-bold uppercase tracking-wider hover:bg-brand-maroonDark transition-colors">
-          Déverrouiller
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== 11. OWNER DASHBOARD MODAL ==================== -->
-  <div id="adminDashboardModal" class="fixed inset-0 z-50 hidden bg-brand-maroonDark/65 backdrop-blur-xs overflow-y-auto">
-    <div class="min-h-screen flex items-start sm:items-center justify-center p-2 sm:p-6">
-      <div class="w-full max-w-4xl bg-brand-cream rounded-3xl border border-brand-maroon/20 shadow-2xl overflow-hidden my-4">
-
-        <!-- Dashboard Header -->
-        <div class="bg-brand-maroon text-white px-5 py-4 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-full bg-brand-pink text-brand-maroon flex items-center justify-center font-logo font-bold text-xs">
-              CC
-            </div>
-            <div>
-              <h2 class="font-extrabold text-sm sm:text-base">Cutie Corner • Gestion Boutique</h2>
-              <p class="font-mono text-[11px] text-brand-pink/80">Commandes, produits, catégories &amp; tarifs ZR Express</p>
-            </div>
-          </div>
-          <button type="button" onclick="closeAdminDashboard()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center font-bold transition-colors">
-            ✕
-          </button>
-        </div>
-
-        <!-- Dashboard Tabs -->
-        <div class="flex border-b border-brand-maroon/15 bg-brand-pinkLight px-3 sm:px-5 pt-3 gap-1.5 sm:gap-2 overflow-x-auto">
-          <button type="button" data-admin-tab="orders" onclick="switchAdminTab('orders')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-brand-maroon border-t border-x border-brand-maroon/15 whitespace-nowrap">
-            Commandes (<span id="adminOrderTabCount">0</span>)
-          </button>
-          <button type="button" data-admin-tab="products" onclick="switchAdminTab('products')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            Produits
-          </button>
-          <button type="button" data-admin-tab="categories" onclick="switchAdminTab('categories')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            Catégories
-          </button>
-          <button type="button" data-admin-tab="content" onclick="switchAdminTab('content')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            Contenu &amp; Logo
-          </button>
-          <button type="button" data-admin-tab="shipping" onclick="switchAdminTab('shipping')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            Livraison &amp; Telegram
-          </button>
-          <button type="button" data-admin-tab="export" onclick="switchAdminTab('export')" class="admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap">
-            Export HTML
-          </button>
-        </div>
-
-        <!-- TAB 0: PRIVATE ORDERS INBOX -->
-        <div id="adminTabOrders" class="p-4 sm:p-6 space-y-4">
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-maroon/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="font-extrabold text-brand-maroon text-sm sm:text-base">Espace Commandes Privé</h3>
-              <p class="text-xs text-brand-maroon/70 mt-0.5">
-                Les commandes envoyées via Telegram arrivent directement sur votre bot privé, et les commandes enregistrées localement s'affichent ci-dessous.
-              </p>
-            </div>
-            <button type="button" onclick="clearAllOrders()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 font-mono text-xs font-bold transition-colors shrink-0">
-              Vider l'historique
-            </button>
-          </div>
-
-          <div id="adminOrdersList" class="space-y-3 max-h-[420px] overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- TAB 1: PRODUCTS -->
-        <div id="adminTabProducts" class="hidden p-4 sm:p-6 space-y-6">
-          <div class="bg-white p-4 sm:p-5 rounded-2xl border border-brand-maroon/15 shadow-xs">
-            <div class="flex items-center justify-between mb-4">
-              <h3 id="productFormTitle" class="font-extrabold text-brand-maroon text-sm sm:text-base">
-                Ajouter un produit
-              </h3>
-              <button type="button" id="cancelEditBtn" onclick="resetProductForm()" class="hidden px-3 py-1 rounded-lg bg-brand-pink/60 text-brand-maroon font-mono text-xs font-bold">
-                Annuler ✕
-              </button>
-            </div>
-
-            <form id="adminProductForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <input type="hidden" id="editProductId" value="" />
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Nom du produit *</label>
-                <input type="text" id="prodNameInput" required placeholder='Ex: "HELLO KITTY" Keychain'
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Catégorie *</label>
-                <select id="prodCategoryInput" class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon"></select>
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Prix (DZD) *</label>
-                <input type="number" id="prodPriceInput" required min="50" step="50" placeholder="1200"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Badge (Optionnel)</label>
-                <input type="text" id="prodBadgeInput" placeholder="Ex: NEW / BESTSELLER"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Prix Duo pour 2 pièces (Optionnel)</label>
-                <input type="number" id="prodDuoPriceInput" min="0" step="50" placeholder="Ex: 2000"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Texte promotionnel (Optionnel)</label>
-                <input type="text" id="prodPromoTextInput" placeholder="Ex: 2 pour 2000 DA !"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-              </div>
-
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Description</label>
-                <input type="text" id="prodDescInput" placeholder="Description courte..."
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-              </div>
-
-              <div class="sm:col-span-2 p-3.5 rounded-2xl bg-brand-pinkLight/60 border border-brand-maroon/15">
-                <label class="block text-xs font-bold text-brand-maroon mb-2">Image du produit (Fichier ou URL)</label>
-                <div class="flex flex-col sm:flex-row items-center gap-4">
-                  <div id="prodImagePreviewBox" class="w-24 h-24 rounded-2xl bg-white border border-brand-maroon/20 overflow-hidden flex items-center justify-center shrink-0">
-                    <span class="text-xs font-mono text-brand-maroon/40 text-center px-1">No Image</span>
-                  </div>
-                  <div class="flex-1 w-full space-y-2.5">
-                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-brand-pink hover:bg-brand-pinkMid text-brand-maroon font-bold text-xs cursor-pointer transition-colors">
-                      <i class="fa-solid fa-camera"></i>
-                      <span>Choisir une image</span>
-                      <input type="file" id="prodImageFileInput" accept="image/*" class="hidden" />
-                    </label>
-                    <input type="text" id="prodImageUrlInput" placeholder="Ou coller un lien image (https://...)"
-                           class="w-full px-3 py-2 rounded-xl bg-white border border-brand-maroon/20 text-xs font-mono text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="sm:col-span-2">
-                <button type="submit" id="saveProductBtn" class="w-full py-3.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider shadow-sm transition-colors">
-                  Enregistrer le produit
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <div>
-            <div class="flex items-center justify-between mb-3">
-              <h3 class="font-extrabold text-brand-maroon text-sm sm:text-base">
-                Produits actuels (<span id="adminProductCount">0</span>)
-              </h3>
-            </div>
-            <div id="adminProductsList" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1"></div>
-          </div>
-        </div>
-
-        <!-- TAB 2: CATEGORIES -->
-        <div id="adminTabCategories" class="hidden p-4 sm:p-6 space-y-6">
-          <div class="bg-white p-5 rounded-2xl border border-brand-maroon/15 space-y-4">
-            <div>
-              <h3 class="font-extrabold text-brand-maroon text-base">Gestion des catégories</h3>
-              <p class="text-xs text-brand-maroon/70 mt-1">
-                Ajoutez ou supprimez des catégories pour mettre à jour la boutique.
-              </p>
-            </div>
-
-            <form id="adminAddCategoryForm" class="flex flex-col sm:flex-row gap-2.5">
-              <input type="text" id="newCategoryInput" required placeholder="Ex: STICKERS, ANIME MERCH, RINGS..."
-                     class="flex-1 px-4 py-3 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon focus:outline-none focus:border-brand-maroon" />
-              <button type="submit" class="px-6 py-3 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors shrink-0">
-                Ajouter
-              </button>
-            </form>
-
-            <div class="pt-3 border-t border-brand-maroon/10">
-              <h4 class="font-bold text-xs uppercase font-mono text-brand-maroon/70 mb-3">Catégories (<span id="adminCategoryCount">0</span>) :</h4>
-              <div id="adminCategoriesList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 3: CONTENT & LOGO -->
-        <div id="adminTabContent" class="hidden p-4 sm:p-6 space-y-5">
-          <form id="adminContentForm" class="bg-white p-5 rounded-2xl border border-brand-maroon/15 space-y-4">
-            <h3 class="font-extrabold text-brand-maroon text-base">Textes de la page &amp; Logo</h3>
-
-            <div class="p-4 rounded-2xl bg-brand-pinkLight/60 border border-brand-maroon/15 flex flex-col sm:flex-row items-center gap-4">
-              <div id="adminLogoPreviewBox" class="w-16 h-16 rounded-full bg-brand-pink border border-brand-maroon/20 overflow-hidden flex items-center justify-center shrink-0">
-                <span class="font-logo font-bold text-brand-maroon text-xs text-center">Cutie<br>Corner</span>
-              </div>
-              <div class="flex-1 w-full space-y-2">
-                <div class="text-xs font-bold text-brand-maroon">Logo de la boutique :</div>
-                <div class="flex flex-wrap gap-2">
-                  <label class="px-4 py-2 rounded-xl bg-brand-maroon text-white font-bold text-xs cursor-pointer hover:bg-brand-maroonDark transition-colors">
-                    <i class="fa-solid fa-upload mr-1"></i> Charger un logo
-                    <input type="file" id="customLogoFileInput" accept="image/*" class="hidden" />
-                  </label>
-                  <button type="button" onclick="resetCustomLogo()" class="px-3.5 py-2 rounded-xl bg-white border border-brand-maroon/20 text-brand-maroon font-mono text-xs font-bold hover:bg-brand-pink/40">
-                    Logo par défaut
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Nom de la boutique</label>
-                <input type="text" id="editBrandNameInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm text-brand-maroon" />
-              </div>
-
-              <div>
-                <label class="block text-xs font-bold text-brand-maroon mb-1">Tagline Hero</label>
-                <input type="text" id="editHeroTaglineInput"
-                       class="w-full px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/40 border border-brand-maroon/20 text-sm font-mono text-brand-maroon" />
-              </div>
-
-              <div class="sm:col-span-2
-                    const DEFAULT_PRODUCTS = [
-      {
-        id: 'prod-hello-kitty-keychain',
-        name: '"HELLO KITTY" Keychain',
-        category: 'KEYCHAINS',
-        price: 1200,
-        duoPrice: 2000,
-        promoText: '2 pour 2000 DA !',
-        badge: 'BESTSELLER',
-        description: 'Porte-clés mignon Hello Kitty finition soignée pour sac ou clés.',
-        image: 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 'prod-kuromi-charm',
-        name: '"KUROMI" Charm Keychain',
-        category: 'KEYCHAINS',
-        price: 1200,
-        duoPrice: 2000,
-        promoText: '2 pour 2000 DA !',
-        badge: 'NEW',
-        description: 'Porte-clés style Kuromi léger et résistant au quotidien.',
-        image: 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 'prod-couple-duo-set',
-        name: 'Duo Keychain Set',
-        category: 'COUPLE SETS',
-        price: 1800,
-        duoPrice: 0,
-        promoText: '',
-        badge: 'COUPLE',
-        description: 'Ensemble assorti de deux porte-clés à garder ou offrir.',
-        image: 'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 'prod-gift-box-mini',
-        name: 'Mini Gift Box',
-        category: 'CADEAUX',
-        price: 2200,
-        duoPrice: 0,
-        promoText: '',
-        badge: 'CADEAU',
-        description: 'Coffret cadeau prêt à offrir avec sélection d’accessoires.',
-        image: 'https://images.unsplash.com/photo-1513885535751-8b9238bd345a?auto=format&fit=crop&w=800&q=80'
-      }
-    ];
-  </script>
-
-  <!-- ==================== STORE APPLICATION LOGIC ==================== -->
-  <script id="store-app-script">
-    const STORAGE_KEYS = {
-      SETTINGS: 'cutie_corner_settings_v1',
-      CATEGORIES: 'cutie_corner_categories_v1',
-      WILAYAS: 'cutie_corner_wilayas_v1',
-      PRODUCTS: 'cutie_corner_products_v1',
-      CART: 'cutie_corner_cart_v1',
-      ORDERS: 'cutie_corner_orders_v1'
-    };
-
-    function loadJson(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : structuredClone(fallback);
-      } catch (e) {
-        return structuredClone(fallback);
-      }
-    }
-
-    function saveJson(key, value) {
-      try {
-        localStorage.setItem(key, JSON.stringify(value));
-      } catch (e) {
-        console.warn('Storage error:', e);
-      }
-    }
-
-    let storeSettings = { ...DEFAULT_SETTINGS, ...loadJson(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS) };
-    let categoriesList = loadJson(STORAGE_KEYS.CATEGORIES, DEFAULT_CATEGORIES);
-    let wilayasList = loadJson(STORAGE_KEYS.WILAYAS, DEFAULT_WILAYAS);
-    let productsList = loadJson(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
-    let cartItems = loadJson(STORAGE_KEYS.CART, []);
-    let ordersList = loadJson(STORAGE_KEYS.ORDERS, []);
-
-    let activeCategory = 'ALL';
-    let searchQuery = '';
-    let tempProductImageData = '';
-
-    function formatDzd(amount) {
-      const num = Number(amount) || 0;
-      return `${num.toLocaleString('fr-FR')} DZD`;
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toastNotification');
-      const label = document.getElementById('toastMessage');
-      if (!toast || !label) return;
-      label.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2400);
-    }
-
-    function renderBrandingAndTexts() {
-      const logoBadge = document.getElementById('headerLogoBadge');
-      if (logoBadge) {
-        if (storeSettings.customLogoDataUrl) {
-          logoBadge.innerHTML = `<img src="${storeSettings.customLogoDataUrl}" alt="${storeSettings.brandName}" class="w-full h-full object-cover" />`;
-        } else {
-          logoBadge.innerHTML = `<span class="font-logo font-bold text-brand-maroon text-[10px] leading-tight text-center px-1">CC</span>`;
-        }
-      }
-
-      const adminLogoPreview = document.getElementById('adminLogoPreviewBox');
-      if (adminLogoPreview) {
-        if (storeSettings.customLogoDataUrl) {
-          adminLogoPreview.innerHTML = `<img src="${storeSettings.customLogoDataUrl}" alt="Logo" class="w-full h-full object-cover" />`;
-        } else {
-          adminLogoPreview.innerHTML = `<span class="font-logo font-bold text-brand-maroon text-xs text-center">Cutie<br>Corner</span>`;
-        }
-      }
-
-      const setText = (id, val) => {
-        const el = document.getElementById(id);
-        if (el && typeof val === 'string') el.textContent = val;
-      };
-
-      setText('headerBrandName', storeSettings.brandName);
-      setText('footerBrandName', storeSettings.brandName);
-      setText('heroTagline', storeSettings.heroTagline);
-      setText('heroHeadline', storeSettings.heroHeadline);
-      setText('heroDescription', storeSettings.heroDescription);
-      setText('heroPrimaryBtn', storeSettings.primaryBtnText);
-      setText('heroSecondaryBtn', storeSettings.secondaryBtnText);
-      setText('welcomeSubtitle', storeSettings.welcomeSubtitle);
-      setText('statOrdersValue', storeSettings.ordersStat);
-      setText('statRatingValue', storeSettings.ratingStat);
-      setText('currentYear', String(new Date().getFullYear()));
-
-      const igEl = document.getElementById('footerInstagramLink');
-      const ttEl = document.getElementById('footerTiktokLink');
-      if (igEl && storeSettings.instagram) igEl.href = storeSettings.instagram;
-      if (ttEl && storeSettings.tiktok) ttEl.href = storeSettings.tiktok;
-    }
-
-    function renderCategoriesUI() {
-      const filterBar = document.getElementById('categoryFilterBar');
-      const footerCats = document.getElementById('footerCategoriesList');
-      const drawerCats = document.getElementById('drawerCategoriesList');
-      const marqueeTrack = document.getElementById('marqueeCategoriesTrack');
-      const prodCatSelect = document.getElementById('prodCategoryInput');
-
-      if (filterBar) {
-        const allBtn = `
-          <button type="button" onclick="setCategoryFilter('ALL')"
-            class="px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-colors ${
-              activeCategory === 'ALL'
-                ? 'bg-brand-maroon text-white shadow-xs'
-                : 'bg-white text-brand-maroon border border-brand-maroon/20 hover:bg-brand-pink/50'
-            }">
-            Tous (${productsList.length})
-          </button>`;
-
-        const catBtns = categoriesList.map(cat => {
-          const count = productsList.filter(p => p.category === cat).length;
-          const active = activeCategory === cat;
-          return `
-            <button type="button" onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')"
-              class="px-4 py-2 rounded-full font-mono text-xs font-bold uppercase transition-colors ${
-                active
-                  ? 'bg-brand-maroon text-white shadow-xs'
-                  : 'bg-white text-brand-maroon border border-brand-maroon/20 hover:bg-brand-pink/50'
-              }">
-              ${cat} (${count})
-            </button>`;
-        }).join('');
-
-        filterBar.innerHTML = allBtn + catBtns;
-      }
-
-      if (footerCats) {
-        footerCats.innerHTML = categoriesList.map(cat =>
-          `<li><a href="#productsSection" onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')" class="hover:text-brand-pink transition-colors">${cat}</a></li>`
-        ).join('');
-      }
-
-      if (drawerCats) {
-        drawerCats.innerHTML = categoriesList.map(cat =>
-          `<button type="button" onclick="filterFromMenu('${cat.replace(/'/g, "\\'")}')" class="w-full text-left px-4 py-2.5 rounded-xl bg-white/75 hover:bg-brand-pink/40 font-mono text-xs font-bold uppercase text-brand-maroon transition-colors">${cat}</button>`
-        ).join('');
-      }
-
-      if (marqueeTrack) {
-        const items = [...categoriesList, 'LIVRAISON 58 WILAYAS', 'PAIEMENT À LA LIVRAISON'];
-        const repeated = [...items, ...items, ...items, ...items];
-        marqueeTrack.innerHTML = repeated.map(txt =>
-          `<span class="mx-5 inline-flex items-center gap-2"><span>•</span><span>${txt}</span></span>`
-        ).join('');
-      }
-
-      if (prodCatSelect) {
-        const currentVal = prodCatSelect.value;
-        prodCatSelect.innerHTML = categoriesList.map(cat =>
-          `<option value="${cat}">${cat}</option>`
-        ).join('');
-        if (currentVal && categoriesList.includes(currentVal)) {
-          prodCatSelect.value = currentVal;
-        }
-      }
-    }
-
-    function setCategoryFilter(cat) {
-      activeCategory = cat;
-      renderCategoriesUI();
-      renderProductsGrid();
-    }
-
-    function filterFromMenu(cat) {
-      setCategoryFilter(cat);
-      closeMenuDrawer();
-      const sec = document.getElementById('productsSection');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    function resetFilters() {
-      activeCategory = 'ALL';
-      searchQuery = '';
-      const searchInput = document.getElementById('searchInput');
-      if (searchInput) searchInput.value = '';
-      renderCategoriesUI();
-      renderProductsGrid();
-    }
-
-    function renderProductsGrid() {
-      const grid = document.getElementById('productsGrid');
-      const empty = document.getElementById('emptyState');
-      if (!grid) return;
-
-      const filtered = productsList.filter(p => {
-        const matchesCat = activeCategory === 'ALL' || p.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch = !q ||
-          (p.name || '').toLowerCase().includes(q) ||
-          (p.description || '').toLowerCase().includes(q) ||
-          (p.category || '').toLowerCase().includes(q);
-        return matchesCat && matchesSearch;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        if (empty) empty.classList.remove('hidden');
-        return;
-      }
-
-      if (empty) empty.classList.add('hidden');
-
-      grid.innerHTML = filtered.map(prod => {
-        const hasDuo = Number(prod.duoPrice) > 0;
-        return `
-          <article class="bg-white rounded-3xl border border-brand-maroon/12 overflow-hidden shadow-xs hover:shadow-md transition-shadow flex flex-col">
-            <div class="relative aspect-square bg-brand-pinkLight overflow-hidden">
-              <img src="${prod.image}" alt="${prod.name}" loading="lazy"
-                   class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" />
-              ${prod.badge ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-maroon text-white font-mono text-[10px] font-bold uppercase">${prod.badge}</span>` : ''}
-              ${hasDuo ? `<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-brand-pink text-brand-maroon font-mono text-[10px] font-bold">${prod.promoText || `Duo: ${formatDzd(prod.duoPrice)}`}</span>` : ''}
-            </div>
-
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-4">
-              <div>
-                <div class="font-mono text-[10px] uppercase tracking-wider text-brand-maroon/55 mb-1">${prod.category}</div>
-                <h3 class="font-extrabold text-base sm:text-lg text-brand-maroon leading-snug">${prod.name}</h3>
-                ${prod.description ? `<p class="text-xs text-brand-maroon/75 mt-1.5 line-clamp-2">${prod.description}</p>` : ''}
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-2 border-t border-brand-maroon/10">
-                <div>
-                  <div class="font-mono text-base sm:text-lg font-bold text-brand-maroon">${formatDzd(prod.price)}</div>
-                  ${hasDuo ? `<div class="font-mono text-[10px] text-emerald-700 font-bold">2x = ${formatDzd(prod.duoPrice)}</div>` : ''}
-                </div>
-                <button type="button" onclick="addToCart('${prod.id}')"
-                        class="px-4 py-2.5 rounded-xl bg-brand-maroon hover:bg-brand-maroonDark text-white font-mono text-xs font-bold uppercase transition-colors">
-                  Ajouter
-                </button>
-              </div>
-            </div>
-          </article>`;
-      }).join('');
-    }
-
-    function addToCart(productId) {
-      const prod = productsList.find(p => p.id === productId);
-      if (!prod) return;
-      const existing = cartItems.find(item => item.id === productId);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cartItems.push({
-          id: prod.id,
-          name: prod.name,
-          price: Number(prod.price) || 0,
-          duoPrice: Number(prod.duoPrice) || 0,
-          image: prod.image,
-          qty: 1
-        });
-      }
-      saveJson(STORAGE_KEYS.CART, cartItems);
-      updateCartUI();
-      showToast(`"${prod.name}" ajouté au panier`);
-    }
-
-    function changeCartQty(productId, delta) {
-      const item = cartItems.find(i => i.id === productId);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cartItems = cartItems.filter(i => i.id !== productId);
-      }
-      saveJson(STORAGE_KEYS.CART, cartItems);
-      updateCartUI();
-    }
-
-    function removeFromCart(productId) {
-      cartItems = cartItems.filter(i => i.id !== productId);
-      saveJson(STORAGE_KEYS.CART, cartItems);
-      updateCartUI();
-    }
-
-    function calculateCartTotals() {
-      let subtotal = 0;
-      let discount = 0;
-      let totalQty = 0;
-
-      cartItems.forEach(item => {
-        const qty = Number(item.qty) || 1;
-        const unitPrice = Number(item.price) || 0;
-        const duoPrice = Number(item.duoPrice) || 0;
-        totalQty += qty;
-        subtotal += unitPrice * qty;
-
-        if (duoPrice > 0 && qty >= 2) {
-          const pairs = Math.floor(qty / 2);
-          const normalForPairs = pairs * (unitPrice * 2);
-          const duoCost = pairs * duoPrice;
-          if (normalForPairs > duoCost) {
-            discount += (normalForPairs - duoCost);
-          }
-        }
-      });
-
-      const wilayaSelect = document.getElementById('custWilaya');
-      const selectedCode = wilayaSelect ? wilayaSelect.value : '16';
-      const wilaya = wilayasList.find(w => w.code === selectedCode) || wilayasList.find(w => w.code === '16') || { desk: 400, home: 550 };
-
-      const deliveryRadio = document.querySelector('input[name="deliveryType"]:checked');
-      const deliveryType = deliveryRadio ? deliveryRadio.value : 'desk';
-
-      let deliveryFee = 0;
-      if (totalQty > 0) {
-        if (deliveryType === 'desk') {
-          deliveryFee = wilaya.desk !== null && wilaya.desk !== undefined ? Number(wilaya.desk) : Number(wilaya.home || 0);
-        } else {
-          deliveryFee = Number(wilaya.home || 0);
-        }
-      }
-
-      const total = Math.max(0, subtotal - discount + deliveryFee);
-      return { subtotal, discount, deliveryFee, total, totalQty, wilaya, deliveryType };
-    }
-
-    function updateCartUI() {
-      const totalQty = cartItems.reduce((acc, i) => acc + (Number(i.qty) || 1), 0);
-      const badge = document.getElementById('cartBadge');
-      const drawerCount = document.getElementById('drawerCartCount');
-      const emptyView = document.getElementById('emptyCartView');
-      const populatedView = document.getElementById('populatedCartView');
-      const listEl = document.getElementById('cartItemsList');
-
-      if (badge) badge.textContent = String(totalQty);
-      if (drawerCount) drawerCount.textContent = String(totalQty);
-
-      if (totalQty === 0) {
-        if (emptyView) emptyView.classList.remove('hidden');
-        if (populatedView) populatedView.classList.add('hidden');
-        return;
-      }
-
-      if (emptyView) emptyView.classList.add('hidden');
-      if (populatedView) populatedView.classList.remove('hidden');
-
-      if (listEl) {
-        listEl.innerHTML = cartItems.map(item => `
-          <div class="flex items-center gap-3 bg-white p-3 rounded-2xl border border-brand-maroon/12">
-            <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-brand-pinkLight" />
-            <div class="flex-1 min-w-0">
-              <div class="font-bold text-xs sm:text-sm text-brand-maroon truncate">${item.name}</div>
-              <div class="font-mono text-xs text-brand-maroon/75">${formatDzd(item.price)}</div>
-              <div class="flex items-center gap-2 mt-1.5">
-                <button type="button" onclick="changeCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg bg-brand-pink/60 text-brand-maroon font-bold text-xs">-</button>
-                <span class="font-mono text-xs font-bold px-1">${item.qty}</span>
-                <button type="button" onclick="changeCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg bg-brand-pink/60 text-brand-maroon font-bold text-xs">+</button>
-                <button type="button" onclick="removeFromCart('${item.id}')" class="ml-auto text-[11px] font-mono text-red-600 hover:underline">Supprimer</button>
-              </div>
-            </div>
-          </div>
-        `).join('');
-      }
-
-      updateWilayaDeliveryLabels();
-      const { subtotal, discount, deliveryFee, total } = calculateCartTotals();
-
-      const savingsBanner = document.getElementById('bundleSavingsBanner');
-      const savingsText = document.getElementById('bundleSavingsText');
-      const discountRow = document.getElementById('summaryDiscountRow');
-
-      if (discount > 0) {
-        if (savingsBanner) savingsBanner.classList.remove('hidden');
-        if (savingsText) savingsText.textContent = `Économie Duo appliquée : -${formatDzd(discount)}`;
-        if (discountRow) discountRow.classList.remove('hidden');
-      } else {
-        if (savingsBanner) savingsBanner.classList.add('hidden');
-        if (discountRow) discountRow.classList.add('hidden');
-      }
-
-      const setText = (id, txt) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = txt;
-      };
-
-      setText('summarySubtotal', formatDzd(subtotal));
-      setText('summaryDiscount', `-${formatDzd(discount)}`);
-      setText('summaryDelivery', formatDzd(deliveryFee));
-      setText('summaryTotal', formatDzd(total));
-    }
-
-    function populateWilayasSelect() {
-      const sel = document.getElementById('custWilaya');
-      if (!sel) return;
-      const prev = sel.value || '16';
-      sel.innerHTML = wilayasList.map(w =>
-        `<option value="${w.code}">${w.code} — ${w.name}</option>`
-      ).join('');
-      sel.value = wilayasList.some(w => w.code === prev) ? prev : '16';
-      updateWilayaDeliveryLabels();
-    }
-
-    function updateWilayaDeliveryLabels() {
-      const sel = document.getElementById('custWilaya');
-      const code = sel ? sel.value : '16';
-      const w = wilayasList.find(item => item.code === code) || wilayasList[0];
-      const deskLabel = document.getElementById('deskPriceLabel');
-      const homeLabel = document.getElementById('homePriceLabel');
-      const deskRadio = document.getElementById('deliveryDeskRadio');
-      const homeRadio = document.getElementById('deliveryHomeRadio');
-
-      if (!w) return;
-
-      if (w.desk === null || w.desk === undefined) {
-        if (deskLabel) deskLabel.textContent = 'Non dispo';
-        if (deskRadio && deskRadio.checked && homeRadio) homeRadio.checked = true;
-      } else {
-        if (deskLabel) deskLabel.textContent = formatDzd(w.desk);
-      }
-
-      if (homeLabel) homeLabel.textContent = formatDzd(w.home);
-    }
-
-    function buildOrderSummaryText(order) {
-      const itemsLines = order.items.map(i => `• ${i.name} x${i.qty} (${formatDzd(i.price * i.qty)})`).join('\n');
-      return [
-        `NOUVELL
-`NOUVELLE COMMANDE — ${order.id}`,
-        `Date: ${order.createdAt}`,
-        `Client: ${order.customerName}`,
-        `Téléphone: ${order.customerPhone}`,
-        `Wilaya: ${order.wilayaLabel}`,
-        `Livraison: ${order.deliveryLabel} (${formatDzd(order.deliveryFee)})`,
-        order.customerSocial ? `Réseau: ${order.customerSocial}` : '',
-        `--- Articles ---`,
-        itemsLines,
-        order.discount > 0 ? `Réduction Duo: -${formatDzd(order.discount)}` : '',
-        `TOTAL À PAYER: ${formatDzd(order.total)}`
-      ].filter(Boolean).join('\n');
-    }
-
-    function handleCheckoutSubmit(e) {
-      e.preventDefault();
-      if (cartItems.length === 0) return;
-
-      const name = (document.getElementById('custName')?.value || '').trim();
-      const phone = (document.getElementById('custPhone')?.value || '').trim();
-      const social = (document.getElementById('custSocial')?.value || '').trim();
-      const { subtotal, discount, deliveryFee, total, wilaya, deliveryType } = calculateCartTotals();
-
-      if (!name || !phone) {
-        showToast('Veuillez remplir le nom et le téléphone');
-        return;
-      }
-
-      const order = {
-        id: 'CMD-' + Date.now().toString().slice(-6),
-        createdAt: new Date().toLocaleString('fr-DZ'),
-        customerName: name,
-        customerPhone: phone,
-        customerSocial: social,
-        wilayaLabel: `${wilaya.code} - ${wilaya.name}`,
-        deliveryType,
-        deliveryLabel: deliveryType === 'desk' ? 'Stop Desk' : 'À domicile',
-        deliveryFee,
-        subtotal,
-        discount,
-        total,
-        status: 'Nouvelle',
-        items: structuredClone(cartItems)
-      };
-
-      ordersList.unshift(order);
-      saveJson(STORAGE_KEYS.ORDERS, ordersList);
-      renderAdminOrders();
-
-      const receiptText = buildOrderSummaryText(order);
-      const statusEl = document.getElementById('orderDispatchStatusText');
-      const receiptBox = document.getElementById('receiptTextBox');
-
-      if (receiptBox) receiptBox.textContent = receiptText;
-      if (statusEl) {
-        statusEl.textContent = 'Commande enregistrée localement dans votre espace privé.';
-      }
-
-      cartItems = [];
-      saveJson(STORAGE_KEYS.CART, cartItems);
-      updateCartUI();
-
-      document.getElementById('populatedCartView')?.classList.add('hidden');
-      document.getElementById('orderSuccessView')?.classList.remove('hidden');
-      showToast('Commande enregistrée localement');
-    }
-
-    function resetAfterOrder() {
-      document.getElementById('orderSuccessView')?.classList.add('hidden');
-      document.getElementById('checkoutForm')?.reset();
-      updateCartUI();
-      closeCartDrawer();
-    }
-
-    function openMenuDrawer() {
-      document.getElementById('menuBackdrop')?.classList.remove('hidden');
-      document.getElementById('menuDrawer')?.classList.remove('translate-x-full');
-    }
-
-    function closeMenuDrawer() {
-      document.getElementById('menuBackdrop')?.classList.add('hidden');
-      document.getElementById('menuDrawer')?.classList.add('translate-x-full');
-    }
-
-    function openCartDrawer() {
-      document.getElementById('cartBackdrop')?.classList.remove('hidden');
-      document.getElementById('cartDrawer')?.classList.remove('translate-x-full');
-      updateCartUI();
-    }
-
-    function closeCartDrawer() {
-      document.getElementById('cartBackdrop')?.classList.add('hidden');
-      document.getElementById('cartDrawer')?.classList.add('translate-x-full');
-    }
-
-    function openAdminPinModal() {
-      const modal = document.getElementById('adminPinModal');
-      const input = document.getElementById('adminPinInput');
-      const err = document.getElementById('adminPinError');
-      if (err) err.classList.add('hidden');
-      if (input) input.value = '';
-      if (modal) {
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        setTimeout(() => input?.focus(), 60);
-      }
-    }
-
-    function closeAdminPinModal() {
-      const modal = document.getElementById('adminPinModal');
-      if (modal) {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-      }
-    }
-
-    function openAdminDashboard() {
-      const dash = document.getElementById('adminDashboardModal');
-      if (dash) dash.classList.remove('hidden');
-      populateAdminForms();
-      renderAdminOrders();
-      renderAdminProductsList();
-      renderAdminCategoriesList();
-      renderAdminShippingTable();
-      switchAdminTab('orders');
-    }
-
-    function closeAdminDashboard() {
-      const dash = document.getElementById('adminDashboardModal');
-      if (dash) dash.classList.add('hidden');
-    }
-
-    function switchAdminTab(tabName) {
-      const tabs = ['orders', 'products', 'categories', 'content', 'shipping', 'export'];
-      tabs.forEach(t => {
-        const panel = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
-        if (panel) panel.classList.toggle('hidden', t !== tabName);
-      });
-
-      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
-        const isActive = btn.getAttribute('data-admin-tab') === tabName;
-        btn.className = isActive
-          ? 'admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-brand-maroon border-t border-x border-brand-maroon/15 whitespace-nowrap'
-          : 'admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap';
-      });
-    }
-
-    function renderAdminOrders() {
-      const list = document.getElementById('adminOrdersList');
-      const countEl = document.getElementById('adminOrderTabCount');
-      if (countEl) countEl.textContent = String(ordersList.length);
-      if (!list) return;
-
-      if (ordersList.length === 0) {
-        list.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-brand-maroon/12 text-center text-xs text-brand-maroon/65">Aucune commande enregistrée pour le moment.</div>`;
-        return;
-      }
-
-      list.innerHTML = ordersList.map(ord => `
-        <div class="bg-white p-4 rounded-2xl border border-brand-maroon/15 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-mono text-xs font-bold text-brand-maroon">${ord.id} • ${ord.createdAt}</span>
-            <div class="flex items-center gap-2">
-              <select onchange="updateOrderStatus('${ord.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-brand-pinkLight border border-brand-maroon/20 font-mono text-[11px] font-bold text-brand-maroon">
-                <option value="Nouvelle" ${ord.status === 'Nouvelle' ? 'selected' : ''}>Nouvelle</option>
-                <option value="Confirmée" ${ord.status === 'Confirmée' ? 'selected' : ''}>Confirmée</option>
-                <option value="Livrée" ${ord.status === 'Livrée' ? 'selected' : ''}>Livrée</option>
-                <option value="Annulée" ${ord.status === 'Annulée' ? 'selected' : ''}>Annulée</option>
-              </select>
-              <button type="button" onclick="deleteOrder('${ord.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-mono text-[11px] font-bold">✕</button>
-            </div>
-          </div>
-          <div class="text-xs font-bold text-brand-maroon">${ord.customerName} — <span class="font-mono">${ord.customerPhone}</span></div>
-          <div class="font-mono text-[11px] text-brand-maroon/75">${ord.wilayaLabel} • ${ord.deliveryLabel} (${formatDzd(ord.deliveryFee)})</div>
-          <div class="text-xs text-brand-maroon/85 bg-brand-pinkLight/50 p-2.5 rounded-xl font-mono">
-            ${ord.items.map(i => `${i.name} ×${i.qty}`).join(' | ')}
-          </div>
-          <div class="flex justify-between items-center pt-1 font-mono text-xs font-bold text-brand-maroon">
-            <span>Total</span>
-            <span>${formatDzd(ord.total)}</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function updateOrderStatus(orderId, status) {
-      const ord = ordersList.find(o => o.id === orderId);
-      if (!ord) return;
-      ord.status = status;
-      saveJson(STORAGE_KEYS.ORDERS, ordersList);
-      showToast('Statut mis à jour');
-    }
-
-    function deleteOrder(orderId) {
-      ordersList = ordersList.filter(o => o.id !== orderId);
-      saveJson(STORAGE_KEYS.ORDERS, ordersList);
-      renderAdminOrders();
-      showToast('Commande supprimée');
-    }
-
-    function clearAllOrders() {
-      ordersList = [];
-      saveJson(STORAGE_KEYS.ORDERS, ordersList);
-      renderAdminOrders();
-      showToast('Historique vidé');
-    }
-
-    function populateAdminForms() {
-      const setVal = (id, v) => {
-        const el = document.getElementById(id);
-        if (el) el.value = v || '';
-      };
-      setVal('editBrandNameInput', storeSettings.brandName);
-      setVal('editHeroTaglineInput', storeSettings.heroTagline);
-      setVal('editHeroHeadlineInput', storeSettings.heroHeadline);
-      setVal('editHeroDescInput', storeSettings.heroDescription);
-      setVal('editPrimaryBtnInput', storeSettings.primaryBtnText);
-      setVal('editSecondaryBtnInput', storeSettings.secondaryBtnText);
-      setVal('editWelcomeSubInput', storeSettings.welcomeSubtitle);
-
-      setVal('setPinInput', storeSettings.pin);
-      setVal('setInstagramInput', storeSettings.instagram);
-      setVal('setTiktokInput', storeSettings.tiktok);
-      setVal('setOrdersStatInput', storeSettings.ordersStat);
-      setVal('setRatingStatInput', storeSettings.ratingStat);
-    }
-
-    function resetProductForm() {
-      document.getElementById('adminProductForm')?.reset();
-      document.getElementById('editProductId').value = '';
-      document.getElementById('productFormTitle').textContent = 'Ajouter un produit';
-      document.getElementById('cancelEditBtn')?.classList.add('hidden');
-      tempProductImageData = '';
-      updateProductImagePreview('');
-    }
-
-    function updateProductImagePreview(src) {
-      const box = document.getElementById('prodImagePreviewBox');
-      if (!box) return;
-      if (src) {
-        box.innerHTML = `<img src="${src}" alt="Preview" class="w-full h-full object-cover" />`;
-      } else {
-        box.innerHTML = `<span class="text-xs font-mono text-brand-maroon/40 text-center px-1">No Image</span>`;
-      }
-    }
-
-    function startEditProduct(prodId) {
-      const prod = productsList.find(p => p.id === prodId);
-      if (!prod) return;
-      document.getElementById('editProductId').value = prod.id;
-      document.getElementById('prodNameInput').value = prod.name;
-      document.getElementById('prodCategoryInput').value = prod.category;
-      document.getElementById('prodPriceInput').value = prod.price;
-      document.getElementById('prodBadgeInput').value = prod.badge || '';
-      document.getElementById('prodDuoPriceInput').value = prod.duoPrice || '';
-      document.getElementById('prodPromoTextInput').value = prod.promoText || '';
-      document.getElementById('prodDescInput').value = prod.description || '';
-      document.getElementById('prodImageUrlInput').value = prod.image || '';
-      tempProductImageData = prod.image || '';
-      updateProductImagePreview(prod.image || '');
-      document.getElementById('productFormTitle').textContent = 'Modifier le produit';
-      document.getElementById('cancelEditBtn')?.classList.remove('hidden');
-    }
-
-    function deleteProduct(prodId) {
-      productsList = productsList.filter(p => p.id !== prodId);
-      saveJson(STORAGE_KEYS.PRODUCTS, productsList);
-      renderProductsGrid();
-      renderCategoriesUI();
-      renderAdminProductsList();
-      showToast('Produit supprimé');
-    }
-
-    function renderAdminProductsList() {
-      const list = document.getElementById('adminProductsList');
-      const countEl = document.getElementById('adminProductCount');
-      if (countEl) countEl.textContent = String(productsList.length);
-      if (!list) return;
-
-      list.innerHTML = productsList.map(p => `
-        <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-brand-maroon/12">
-          <div class="flex items-center gap-3 min-w-0">
-            <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-brand-pinkLight" />
-            <div class="min-w-0">
-              <div class="font-bold text-xs sm:text-sm text-brand-maroon truncate">${p.name}</div>
-              <div class="font-mono text-[11px] text-brand-maroon/70">${p.category} • ${formatDzd(p.price)}</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" onclick="startEditProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brand-pink/60 text-brand-maroon font-mono text-xs font-bold">Éditer</button>
-            <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 font-mono text-xs font-bold">✕</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function renderAdminCategoriesList() {
-      const list = document.getElementById('adminCategoriesList');
-      const countEl = document.getElementById('adminCategoryCount');
-      if (countEl) countEl.textContent = String(categoriesList.length);
-      if (!list) return;
-
-      list.innerHTML = categoriesList.map(cat => `
-        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/12">
-          <span class="font-mono text-xs font-bold text-brand-maroon">${cat}</span>
-          <button type="button" onclick="deleteCategory('${cat.replace(/'/g, "\\'")}')" class="text-xs font-mono font-bold text-red-600 hover:underline">Supprimer</button>
-        </div>
-      `).join('');
-    }
-
-    function deleteCategory(catName) {
-      categoriesList = categoriesList.filter(c => c !== catName);
-      if (activeCategory === catName) activeCategory = 'ALL';
-      saveJson(STORAGE_KEYS.CATEGORIES, categoriesList);
-      renderCategoriesUI();
-      renderProductsGrid();
-      renderAdminCategoriesList();
-      showToast('Catégorie supprimée');
-    }
-
-    function renderAdminShippingTable() {
-      const tbody = document.getElementById('adminShippingTableBody');
-      const q = (document.getElementById('adminWilayaSearch')?.value || '').trim().toLowerCase();
-      if (!tbody) return;
-
-      const filtered = wilayasList.filter(w =>
-        !q || w.name.toLowerCase().includes(q) || w.code.toLowerCase().includes(q)
-      );
-
-      tbody.innerHTML = filtered.map(w => `
-        <tr>
-          <td class="p-2.5 font-bold text-brand-maroon">${w.code} — ${w.name}</td>
-          <td class="p-2.5">
-            <input type="number" min="0" step="50" value="${w.desk ?? ''}" placeholder="—"
-                   onchange="updateWilayaRate('${w.code}', 'desk', this.value)"
-                   class="w-24 px-2 py-1 rounded-lg border border-brand-maroon/20 bg-brand-pinkLight/30 text-xs font-mono" />
-          </td>
-          <td class="p-2.5">
-            <input type="number" min="0" step="50" value="${w.home ?? ''}"
-                   onchange="updateWilayaRate('${w.code}', 'home', this.value)"
-                   class="w-24 px-2 py-1 rounded-lg border border-brand-maroon/20 bg-brand-pinkLight/30 text-xs font-mono" />
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function updateWilayaRate(code, field, val) {
-      const w = wilayasList.find(item => item.code === code);
-      if (!w) return;
-      if (field === 'desk') {
-        w.desk = val === '' ? null : Math.max(0, Number(val) || 0);
-      } else {
-        w.home = Math.max(0, Number(val) || 0);
-      }
-      saveJson(STORAGE_KEYS.WILAYAS, wilayasList);
-      updateWilayaDeliveryLabels();
-      updateCartUI();
-      showToast('Tarif mis à jour');
-    }
-
-    function resetCustomLogo() {
-      storeSettings.customLogoDataUrl = '';
-      saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
-      renderBrandingAndTexts();
-      showToast('Logo réinitialisé');
-    }
-
-    function downloadUpdatedHtmlFile() {
-      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('index.html téléchargé');
-    }
-
-    function confirmResetStoreData() {
-      Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
-      location.reload();
-    }
-
-    function checkOwnerHash() {
-      if (window.location.hash === '#owner') {
-        openAdminPinModal();
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      renderBrandingAndTexts();
-      populateWilayasSelect();
-      renderCategoriesUI();
-      renderProductsGrid();
-      updateCartUI();
-      renderAdminOrders();
-      checkOwnerHash();
-      window.addEventListener('hashchange', checkOwnerHash);
-
-      document.getElementById('openMenuBtn')?.addEventListener('click', openMenuDrawer);
-      document.getElementById('closeMenuBtn')?.addEventListener('click', closeMenuDrawer);
-      document.getElementById('menuBackdrop')?.addEventListener('click', closeMenuDrawer);
-
-      document.getElementById('openCartBtn')?.addEventListener('click', openCartDrawer);
-      document.getElementById('closeCartBtn')?.addEventListener('click', closeCartDrawer);
-      document.getElementById('cartBackdrop')?.addEventListener('click', closeCartDrawer);
-
-      document.getElementById('searchToggleBtn')?.addEventListener('click', () => {
-        const bar = document.getElementById('searchBarContainer');
-        bar?.classList.toggle('hidden');
-        if (!bar?.classList.contains('hidden')) {
-          document.getElementById('searchInput')?.focus();
-        }
-      });
-
-      document.getElementById('searchInput')?.addEventListener('input', (e) => {
-        searchQuery = e.target.value || '';
-        renderProductsGrid();
-      });
-
-      document.getElementById('clearSearchBtn')?.addEventListener('click', () => {
-        searchQuery = '';
-        const inp = document.getElementById('searchInput');
-        if (inp) inp.value = '';
-        renderProductsGrid();
-      });
-
-      document.getElementById('custWilaya')?.addEventListener('change', () => {
-        updateWilayaDeliveryLabels();
-        updateCartUI();
-      });
-
-      document.querySelectorAll('input[name="deliveryType"]').forEach(r => {
-        r.addEventListener('change', updateCartUI);
-      });
-
-      document.getElementById('checkoutForm')?.addEventListener('submit', handleCheckoutSubmit);
-
-      document.getElementById('copyOrderBtn')?.addEventListener('click', () => {
-        const txt = document.getElementById('receiptTextBox')?.textContent || '';
-        if (navigator.clipboard && txt) {
-          navigator.clipboard.writeText(txt).then(() => showToast('Récapitulatif copié'));
-        }
-      });
-
-      document.getElementById('adminPinForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const entered = (document.getElementById('adminPinInput')?.value || '').trim();
-        const expected = String(storeSettings.pin || '1234').trim();
-        if (entered === expected) {
-          closeAdminPinModal();
-          openAdminDashboard();
-        } else {
-          document.getElementById('adminPinError')?.classList.remove('hidden');
-        }
-      });
-
-      document.getElementById('adminProductForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const editId = document.getElementById('editProductId')?.value || '';
-        const name = (document.getElementById('prodNameInput')?.value || '').trim();
-        const category = document.getElementById('prodCategoryInput')?.value || categoriesList[0] || 'KEYCHAINS';
-        const price = Number
-) || 0;
-        const badge = (document.getElementById('prodBadgeInput')?.value || '').trim();
-        const duoPrice = Number(document.getElementById('prodDuoPriceInput')?.value) || 0;
-        const promoText = (document.getElementById('prodPromoTextInput')?.value || '').trim();
-        const description = (document.getElementById('prodDescInput')?.value || '').trim();
-        const urlVal = (document.getElementById('prodImageUrlInput')?.value || '').trim();
-        const image = tempProductImageData || urlVal || 'https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=800&q=80';
-
-        if (!name || price <= 0) return;
-
-        if (editId) {
-          const idx = productsList.findIndex(p => p.id === editId);
-          if (idx !== -1) {
-            productsList[idx] = { ...productsList[idx], name, category, price, badge, duoPrice, promoText, description, image };
-          }
-          showToast('Produit modifié');
-        } else {
-          productsList.unshift({
-            id: 'prod-' + Date.now(),
-            name,
-            category,
-            price,
-            badge,
-            duoPrice,
-            promoText,
-            description,
-            image
-          });
-          showToast('Produit ajouté');
-        }
-
-        saveJson(STORAGE_KEYS.PRODUCTS, productsList);
-        resetProductForm();
-        renderCategoriesUI();
-        renderProductsGrid();
-        renderAdminProductsList();
-      });
-
-      document.getElementById('prodImageFileInput')?.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          tempProductImageData = String(reader.result || '');
-          updateProductImagePreview(tempProductImageData);
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('prodImageUrlInput')?.addEventListener('input', (e) => {
-        const val = e.target.value.trim();
-        if (val) {
-          tempProductImageData = val;
-          updateProductImagePreview(val);
-        }
-      });
-
-      document.getElementById('adminAddCategoryForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const inp = document.getElementById('newCategoryInput');
-        const val = (inp?.value || '').trim().toUpperCase();
-        if (!val) return;
-        if (!categoriesList.includes(val)) {
-          categoriesList.push(val);
-          saveJson(STORAGE_KEYS.CATEGORIES, categoriesList);
-          renderCategoriesUI();
-          renderAdminCategoriesList();
-          showToast('Catégorie ajoutée');
-        }
-        if (inp) inp.value = '';
-      });
-
-      document.getElementById('adminContentForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        storeSettings.brandName = (document.getElementById('editBrandNameInput')?.value || '').trim() || DEFAULT_SETTINGS.brandName;
-        storeSettings.heroTagline = (document.getElementById('editHeroTaglineInput')?.value || '').trim();
-        storeSettings.heroHeadline = (document.getElementById('editHeroHeadlineInput')?.value || '').trim();
-        storeSettings.heroDescription = (document.getElementById('editHeroDescInput')?.value || '').trim();
-        storeSettings.primaryBtnText = (document.getElementById('editPrimaryBtnInput')?.value || '').trim();
-        storeSettings.secondaryBtnText = (document.getElementById('editSecondaryBtnInput')?.value || '').trim();
-        storeSettings.welcomeSubtitle = (document.getElementById('editWelcomeSubInput')?.value || '').trim();
-        saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
-        renderBrandingAndTexts();
-        showToast('Contenu enregistré');
-      });
-
-      document.getElementById('customLogoFileInput')?.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          storeSettings.customLogoDataUrl = String(reader.result || '');
-          saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
-          renderBrandingAndTexts();
-          showToast('Logo mis à jour');
-        };
-        reader.readAsDataURL(file);
-      });
-
-      document.getElementById('adminSettingsForm')?.addEventListener('submit', (e) => {
-        e.preventDefault();
-        storeSettings.pin = (document.getElementById('setPinInput')?.value || '').trim() || '1234';
-        storeSettings.instagram = (document.getElementById('setInstagramInput')?.value || '').trim();
-        storeSettings.tiktok = (document.getElementById('setTiktokInput')?.value || '').trim();
-        storeSettings.ordersStat = (document.getElementById('setOrdersStatInput')?.value || '').trim();
-        storeSettings.ratingStat = (document.getElementById('setRatingStatInput')?.value || '').trim();
-        saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
-        renderBrandingAndTexts();
-        showToast('Paramètres enregistrés');
-      });
-
-      document.getElementById('adminWilayaSearch')?.addEventListener('input', renderAdminShippingTable);
-    });
-  </script>
-</body>
-</html>             
-<script>
-(function () {
-  const OWNER_PIN = '1234';
-  const ORDERS_KEYS = ['cutie_corner_orders', 'orders', 'commandes', 'rh_orders'];
-
-  function readLocalOrders() {
-    for (const k of ORDERS_KEYS) {
-      try {
-        const raw = localStorage.getItem(k);
-        if (!raw) continue;
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed)) return { key: k, list: parsed };
-        if (parsed && Array.isArray(parsed.orders)) return { key: k, list: parsed.orders };
-      } catch (_) {}
-    }
-    const found = [];
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key) continue;
-      try {
-        const val = JSON.parse(localStorage.getItem(key) || 'null');
-        if (Array.isArray(val) && val.some(item => item && (item.items || item.total || item.client || item.customer || item.wilaya || item.phone))) {
-          found.push(...val);
-        }
-      } catch (_) {}
-    }
-    return { key: ORDERS_KEYS[0], list: found };
-  }
-
-  function writeLocalOrders(key, list) {
-    try {
-      localStorage.setItem(key || ORDERS_KEYS[0], JSON.stringify(list));
-    } catch (_) {}
-  }
-
-  function ensureOwnerModal() {
-    if (document.getElementById('ccQuickOwnerModal')) return;
-
-    const wrap = document.createElement('div');
-    wrap.id = 'ccQuickOwnerModal';
-    wrap.style.cssText = 'position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);padding:16px;font-family:system-ui,-apple-system,sans-serif;';
-
-    wrap.innerHTML = `
-      <div style="background:#fff;color:#111;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.35);direction:ltr;">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:16px;">
-          <strong style="font-size:18px;">Accès Propriétaire — Commandes</strong>
-          <button type="button" id="ccQuickCloseBtn" style="border:none;background:#f3f4f6;color:#111;width:34px;height:34px;border-radius:999px;font-size:18px;cursor:pointer;">✕</button>
-        </div>
-
-        <div id="ccQuickPinStep">
-          <p style="margin:0 0 10px;font-size:14px;color:#444;">Entrez le code PIN pour ouvrir le tableau des commandes locales :</p>
-          <div style="display:flex;gap:8px;">
-            <input type="password" id="ccQuickPinInput" placeholder="PIN (1234)" autocomplete="off" style="flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:10px;font-size:15px;" />
-            <button type="button" id="ccQuickPinBtn" style="padding:10px 16px;border:none;border-radius:10px;background:#7f1d1d;color:#fff;font-weight:600;cursor:pointer;">Entrer</button>
-          </div>
-          <div id="ccQuickPinErr" style="color:#dc2626;font-size:13px;margin-top:8px;display:none;">Code PIN incorrect.</div>
-        </div>
-
-        <div id="ccQuickDashboardStep" style="display:none;">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-            <span style="font-weight:700;font-size:15px;">Commandes locales (<span id="ccQuickOrdersCount">0</span>)</span>
-            <button type="button" id="ccQuickClearBtn" style="padding:6px 12px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:8px;font-size:13px;cursor:pointer;">Vider les commandes</button>
-          </div>
-          <div id="ccQuickOrdersList" style="display:flex;flex-direction:column;gap:10px;"></div>
-        </div>
-      </div>
-    `;
-
-    document.body.appendChild(wrap);
-
-    document.getElementById('ccQuickCloseBtn').addEventListener('click', () => {
-      wrap.style.display = 'none';
-      if (location.hash === '#owner') {
-        history.replaceState(null, '', location.pathname + location.search);
-      }
-    });
-
-    const unlock = () => {
-      const val = (document.getElementById('ccQuickPinInput').value || '').trim();
-      const err = document.getElementById('ccQuickPinErr');
-      if (val === OWNER_PIN) {
-        err.style.display = 'none';
-        document.getElementById('ccQuickPinStep').style.display = 'none';
-        document.getElementById('ccQuickDashboardStep').style.display = 'block';
-        renderOrders();
-      } else {
-        err.style.display = 'block';
-      }
-    };
-
-    document.getElementById('ccQuickPinBtn').addEventListener('click', unlock);
-    document.getElementById('ccQuickPinInput').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') unlock();
-    });
-
-    document.getElementById('ccQuickClearBtn').addEventListener('click', () => {
-      const data = readLocalOrders();
-      writeLocalOrders(data.key, []);
-      renderOrders();
-    });
-  }
-
-  function renderOrders() {
-    const data = readLocalOrders();
-    const list = data.list || [];
-    const countEl = document.getElementById('ccQuickOrdersCount');
-    const container = document.getElementById('ccQuickOrdersList');
-    if (countEl) countEl.textContent = String(list.length);
-    if (!container) return;
-
-    if (!list.length) {
-      container.innerHTML = '<div style="padding:18px;text-align:center;background:#f9fafb;border-radius:10px;color:#555;font-size:14px;">Aucune commande enregistrée localement pour le moment.</div>';
-      return;
-    }
-
-    container.innerHTML = list.map((ord, idx) => {
-      const name = ord.name || ord.fullName || ord.clientName || (ord.customer && ord.customer.name) || 'Client';
-      const phone = ord.phone || ord.tel || (ord.customer && ord.customer.phone) || '';
-      const wilaya = ord.wilaya || (ord.customer && ord.customer.wilaya) || '';
-      const total = ord.total != null ? ord.total : (ord.totalPrice || '');
-      const status = ord.status || 'En attente';
-      const itemsText = Array.isArray(ord.items)
-        ? ord.items.map(i => `${i.name || i.title || 'Article'} x${i.qty || i.quantity || 1}`).join(', ')
-        : '';
-
-      return `
-        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fafafa;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
-            <strong>#${idx + 1} — ${name}</strong>
-            <span style="font-size:12px;padding:3px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;">${status}</span>
-          </div>
-          <div style="font-size:13px;color:#374151;">${phone ? 'Tél: ' + phone : ''} ${wilaya ? ' | Wilaya: ' + wilaya : ''} ${total !== '' ? ' | Total: ' + total : ''}</div>
-          ${itemsText ? `<div style="font-size:13px;color:#4b5563;margin-top:4px;">Articles: ${itemsText}</div>` : ''}
-        </div>
-      `;
-    }).join('');
-  }
-
-  function openOwnerGate() {
-    ensureOwnerModal();
-    const wrap = document.getElementById('ccQuickOwnerModal');
-    document.getElementById('ccQuickPinStep').style.display = 'block';
-    document.getElementById('ccQuickDashboardStep').style.display = 'none';
-    document.getElementById('ccQuickPinErr').style.display = 'none';
-    const inp = document.getElementById('ccQuickPinInput');
-    if (inp) {
-      inp.value = '';
-      setTimeout(() => inp.focus(), 60);
-    }
-    wrap.style.display = 'flex';
-  }
-
-  function checkHash() {
-    if ((location.hash || '').toLowerCase() === '#owner') {
-      openOwnerGate();
-    }
-  }
-
-  window.addEventListener('hashchange', checkHash);
-  window.addEventListener('DOMContentLoaded', checkHash);
-  setTimeout(checkHash, 150);
-})();
-</script>
-<script>
-(function () {
-  if (document.getElementById('ccFloatingHeart')) return;
-
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes ccHeartBeat {
-      0%, 100% { transform: scale(1) translateY(0); }
-      50% { transform: scale(1.14) translateY(-3px); }
-    }
-    #ccFloatingHeart {
-      position: fixed;
-      right: 18px;
-      bottom: 18px;
-      z-index: 99990;
-      width: 46px;
-      height: 46px;
+    .filter-pill {
+      padding: 7px 14px;
       border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+    }
+
+    .filter-pill.active {
+      background: var(--burgundy);
+      color: #ffffff;
+      border-color: var(--burgundy);
+    }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .product-card {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 28px;
+    }
+
+    .product-media {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.3;
+      margin-bottom: 14px;
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+        .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
       background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(159, 18, 57, 0.16);
-      box-shadow: 0 8px 24px rgba(159, 18, 57, 0.18);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      animation: ccHeartBeat 2.2s ease-in-out infinite;
-      -webkit-tap-highlight-color: transparent;
-      backdrop-filter: blur(6px);
-    }
-    #ccFloatingHeart svg {
-      width: 22px;
-      height: 22px;
-      fill: #be123c;
-    }
-  `;
-  document.head.appendChild(style);
-
-  const btn = document.createElement('button');
-  btn.id = 'ccFloatingHeart';
-  btn.type = 'button';
-  btn.title = 'Cutie Corner';
-  btn.setAttribute('aria-label', 'Heart');
-  btn.innerHTML = `
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-    </svg>
-  `;
-
-  btn.addEventListener('click', () => {
-    btn.style.transform = 'scale(1.32)';
-    setTimeout(() => {
-      btn.style.transform = '';
-    }, 180);
-  });
-
-  document.body.appendChild(btn);
-})();
-        </script>
-        <!DOCTYPE html>
-<html lang="fr" dir="ltr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CUTIE CORNER — Keychains, Accessoires & Cadeaux Mignons</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
-          colors: {
-            rosebrand: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 600: '#e11d48', 700: '#be123c', 800: '#9f1239', 900: '#881337' }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html { scroll-behavior: smooth; }
-    @keyframes ccFloatHeart {
-      0% { transform: translateY(0) scale(0.95); opacity: 0.92; }
-      50% { transform: translateY(-7px) scale(1.06); opacity: 1; }
-      100% { transform: translateY(0) scale(0.95); opacity: 0.92; }
-    }
-    #ccFloatingHeart {
-      position: fixed;
-      right: 18px;
-      bottom: 20px;
-      z-index: 99990;
-      width: 50px;
-      height: 50px;
+      color: var(--burgundy);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
       border-radius: 999px;
-      background: linear-gradient(145deg, #ffffff, #ffe4e6);
-      border: 1.5px solid rgba(190, 18, 60, 0.25);
-      box-shadow: 0 10px 26px rgba(190, 18, 60, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      animation: ccFloatHeart 2.6s ease-in-out infinite;
-      -webkit-tap-highlight-color: transparent;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
     }
-    #ccFloatingHeart svg { width: 24px; height: 24px; fill: #be123c; }
-    .cc-mini-heart {
-      position: fixed;
-      pointer-events: none;
-      z-index: 99995;
-      color: #be123c;
-      font-size: 16px;
-      transition: transform 0.75s ease-out, opacity 0.75s ease-out;
+
+    .product-cat {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      margin-bottom: 4px;
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .product-price {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--burgundy);
+    }
+
+    .product-deal {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: #9f1239;
+      background: var(--surface-alt);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .btn-add-cart {
+      padding: 11px 16px;
+      border-radius: 6px;
+      background: var(--pink);
+      color: var(--burgundy);
+      border: 1px solid var(--pink-deep);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .btn-quick-order {
+      padding: 11px 14px;
+      border-radius: 6px;
+      background: var(--burgundy);
+      color: #ffffff;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 28px 20px 36px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+    }
+
+    .footer-links a,
+    .footer-links button {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+        .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--burgundy);
+      text-decoration: underline;
     }
   </style>
 </head>
-<body class="bg-rose-50/40 text-stone-900 antialiased">
-
-  <div id="ccTopBanner" class="bg-rose-900 text-white text-center text-xs sm:text-sm py-2 px-3 font-medium">
-    LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿
-  </div>
-
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rose-100">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <button id="ccMenuBtn" type="button" class="p-2 rounded-lg hover:bg-rose-50 text-stone-700" aria-label="Menu">☰</button>
-        <div class="w-10 h-10 rounded-full bg-rose-100 border border-rose-200 flex items-center justify-center font-extrabold text-rose-800 text-xs">CC</div>
-        <div>
-          <div class="font-extrabold tracking-tight text-rose-900 text-base leading-none">CUTIE CORNER</div>
-          <div class="text-[11px] text-stone-500 mt-0.5">Keychains • Bricks • Accessoires</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <input id="ccSearchInput" type="search" placeholder="Rechercher..." class="hidden sm:block w-48 px-3 py-1.5 text-sm rounded-full border border-rose-200 focus:outline-none focus:border-rose-700" />
-        <button id="ccOpenCartBtn" type="button" class="px-4 py-2 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-sm flex items-center gap-2">
-          <span>Panier</span>
-          <span id="ccCartCount" class="bg-rose-800 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+<body>
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#top" class="brand-link" id="brandLink">
+        <div class="brand-logo-wrap" id="navbarLogoBox"></div>
+        <span class="brand-name" id="navbarBrandName">CUTIE CORNER</span>
+      </a>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchToggleBtn" aria-label="Search">🔍</button>
+        <button class="icon-btn" id="cartOpenBtn" aria-label="Cart">
+          🛒 <span class="cart-badge" id="cartBadge">0</span>
         </button>
-      </div>
-    </div>
-    <div id="ccMobileMenu" class="hidden border-t border-rose-100 bg-white px-4 py-3 space-y-2 text-sm">
-      <input id="ccMobileSearchInput" type="search" placeholder="Rechercher un produit..." class="w-full px-3 py-2 rounded-xl border border-rose-200" />
-      <div class="flex gap-4 pt-1 font-medium text-rose-900">
-        <a href="#collection">Collection</a>
-        <a href="#footer">Livraison ZR Express</a>
       </div>
     </div>
   </header>
-
-  <section class="max-w-6xl mx-auto px-4 pt-10 pb-8 text-center">
-    <p class="text-xs font-bold tracking-widest uppercase text-rose-800 mb-2">
-      KEYCHAINS • COUPLE SETS • BRICKS & MINIATURES
-    </p>
-    <h1 id="ccHeroTitle" class="text-3xl sm:text-5xl font-extrabold text-stone-900 max-w-3xl mx-auto leading-tight">
-      Des petits détails qui font toute la différence.
-    </h1>
-    <p id="ccHeroSubtitle" class="mt-4 text-stone-600 max-w-2xl mx-auto text-sm sm:text-base">
-      Porte-clés couple, figurines bricks, casques miniatures et motos collectors livrés sur les 58 wilayas avec ZR Express.
-    </p>
-    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
-      <a href="#collection" class="px-6 py-3 rounded-full bg-rose-800 hover:bg-rose-900 text-white font-bold text-sm shadow">
-        VOIR TOUS LES PRODUITS
-      </a>
-      <a href="#footer" class="px-6 py-3 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-sm">
-        TARIFS LIVRAISON
-      </a>
-    </div>
-  </section>
-
-  <main id="collection" class="max-w-6xl mx-auto px-4 py-8">
-    <div class="text-center mb-8">
-      <h2 id="ccCollectionTitle" class="text-2xl sm:text-3xl font-extrabold text-stone-900">Notre Collection</h2>
-      <p id="ccCollectionSub" class="text-stone-500 text-sm mt-1">Choisis tes articles préférés et valide ta commande en quelques secondes.</p>
-    </div>
-    <div id="ccProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
-  </main>
-
-  <!-- Cart & Checkout Modal -->
-  <div id="ccCartModal" class="fixed inset-0 z-50 hidden bg-black/60 p-4 items-center justify-center overflow-y-auto">
-    <div class="bg-white w-full max-w-lg rounded-2xl p-5 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b pb-3 mb-4">
-        <h3 class="font-extrabold text-lg text-rose-900">Votre Panier & Commande</h3>
-        <button id="ccCloseCartBtn" type="button" class="w-8 h-8 rounded-full bg-stone-100 font-bold">✕</button>
-      </div>
-      <div id="ccCartItems" class="space-y-2 mb-4 text-sm"></div>
-
-      <form id="ccOrderForm" class="space-y-3 border-t pt-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <input id="ccClientName" type="text" required placeholder="Nom complet" class="px-3 py-2 rounded-xl border border-stone-300 text-sm" />
-          <input id="ccClientPhone" type="tel" required placeholder="Téléphone (05/06/07...)" class="px-3 py-2 rounded-xl border border-stone-300 text-sm" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <select id="ccWilayaSelect" class="px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white"></select>
-          <select id="ccDeliveryType" class="px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
-            <option value="domicile">À domicile</option>
-            <option value="stopdesk">Stop Desk</option>
-          </select>
-        </div>
-        <input id="ccAddressInput" type="text" placeholder="Adresse / Commune / Stop Desk" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
-
-        <div class="bg-rose-50 rounded-xl p-3 text-sm space-y-1">
-          <div class="flex justify-between"><span>Sous-total articles :</span><strong id="ccSubtotalText">0 DA</strong></div>
-          <div class="flex justify-between"><span>Livraison ZR Express :</span><strong id="ccShippingText">0 DA</strong></div>
-          <div class="flex justify-between text-base font-extrabold text-rose-900 border-t border-rose-200 pt-1">
-            <span>Total à payer :</span><span id="ccTotalText">0 DA</span>
-          </div>
-        </div>
-
-        <button type="submit" class="w-full py-3 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-bold text-sm">
-          Confirmer la commande
-        </button>
-      </form>
-      <div id="ccOrderSuccess" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-semibold"></div>
+    <div class="search-bar-panel" id="searchPanel">
+    <div class="search-bar-inner">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search keychains, couple sets, helmets..." />
+      <button id="clearSearchBtn" aria-label="Clear search">✕</button>
     </div>
   </div>
 
-  <footer id="footer" class="bg-rose-950 text-rose-100 mt-14 py-10 px-4">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
-      <div>
-        <div class="font-extrabold text-xl text-white mb-2">CUTIE CORNER</div>
-        <p id="ccFooterDesc" class="text-sm text-rose-200/90">
-          Boutique d'accessoires, porte-clés couple, bricks et miniatures avec livraison ZR Express sur les wilayas.
-        </p>
-        <p class="text-xs text-rose-300/80 mt-4">© 2026 Cutie Corner. Tous droits réservés.</p>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-blob"></div>
+      <svg class="heart-doodle top-heart" viewBox="0 0 100 90" fill="none">
+        <path d="M50 82C50 82 10 55 10 28C10 15 20 6 32 6C40 6 47 11 50 18C53 11 60 6 68 6C80 6 90 15 90 28C90 55 50 82 50 82Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+      </svg>
+      <svg class="heart-doodle mid-heart" viewBox="0 0 100 90" fill="none">
+        <path d="M50 82C50 82 10 55 10 28C10 15 20 6 32 6C40 6 47 11 50 18C53 11 60 6 68 6C80 6 90 15 90 28C90 55 50 82 50 82Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+      <svg class="heart-doodle bottom-heart" viewBox="0 0 100 90" fill="none">
+        <path d="M50 82C50 82 10 55 10 28C10 15 20 6 32 6C40 6 47 11 50 18C53 11 60 6 68 6C80 6 90 15 90 28C90 55 50 82 50 82Z" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" />
+      </svg>
+
+      <div class="hero-inner">
+        <p class="hero-kicker" id="heroKicker">KEYCHAINS • COUPLE SETS • NATIONWIDE DELIVERY 🇩🇿</p>
+        <h1 class="hero-title" id="heroTitle">Cute keychains &amp; matching gifts, delivered anywhere in Algeria.</h1>
+        <p class="hero-desc" id="heroDesc">Cutie Corner is your favorite Algerian spot for matching couple keychains, Lego figures, mini helmets &amp; die-cast bikes. Straight from your Pinterest &amp; TikTok feed to your hands.</p>
+        tie Corner is your favorite Algerian spot for matching couple keychains, Lego figures, mini helmets &amp; die-cast bikes. Straight from your Pinterest &amp; TikTok feed to your hands.</p>
+        <div class="hero-cta-group">
+          <a href="#catalog" class="btn-primary" id="heroPrimaryBtn">VIEW ALL PRODUCTS</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-outline" id="heroSecondaryBtn">FOLLOW ON INSTAGRAM</a>
+        </div>
+        <div class="scroll-hint">SCROLL</div>
       </div>
-      <div class="bg-rose-900/60 rounded-2xl p-4">
-        <div class="font-bold text-white text-sm mb-2">Aperçu Tarifs Livraison ZR Express (DA)</div>
-        <div id="ccShippingPreview" class="max-h-48 overflow-y-auto text-xs space-y-1 pr-1"></div>
+    </section>
+
+    <section class="stats-section">
+      <p class="stats-eyebrow" id="statsEyebrow">WELCOME TO CUTIE CORNER</p>
+      <h2 class="stats-heading" id="statsHeading">Welcome to our shop !!</h2>
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num" id="statOrders">500+</div>
+          <div class="stat-label">ORDERS DELIVERED</div>
+        </div>
+        <div>
+          <div class="stat-num" id="statCategories">3</div>
+          <div class="stat-label">CATEGORIES</div>
+        </div>
+        <div>
+          <div class="stat-num" id="statWilayas">58</div>
+          <div class="stat-label">WILAYAS DELIVERED TO</div>
+        </div>
+        <div>
+          <div class="stat-num" id="statRating">4.9★</div>
+          <div class="stat-label">CUSTOMER RATING</div>
+        </div>
+      </div>
+      <div class="promo-strip">
+        <span id="promoText">🎁 OFFRE SPÉCIALE: Achri 2 keychains (1,200 DA) w tdihm fizoj b 2,000 DA automatiquement f panier!</span>
+      </div>
+    </section>
+        <div class="marquee-bar">
+      <div class="marquee-track" id="marqueeTrack"></div>
+    </div>
+
+    <section class="catalog-wrap" id="catalog">
+      <div class="catalog-top">
+        <h2 class="section-title" id="catalogTitle">Featured Drops</h2>
+      </div>
+      <div class="filter-row" id="filterRow"></div>
+      <div class="product-list" id="productList"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="brand-name" id="footerBrandName">CUTIE CORNER</div>
+      <div class="footer-links">
+        <a href="#catalog">Products</a>
+        <button type="button" id="footerCartBtn">Cart</button>
+        <button type="button" id="adminOpenBtn">🔒 Admin</button>
       </div>
     </div>
   </footer>
+    <div id="cartOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:60;"></div>
+  <aside id="cartDrawer" style="display:none;position:fixed;top:0;right:0;width:min(420px,100vw);height:100vh;background:#fff;z-index:70;padding:18px;overflow-y:auto;border-left:1px solid #f0d6dc;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+      <h3 style="font-size:1.1rem;font-weight:800;">Your Cart</h3>
+      <button type="button" id="cartCloseBtn" style="font-size:1.2rem;padding:4px 8px;">✕</button>
+    </div>
+    <div id="cartItemsBox"></div>
+    <div id="cartSummaryBox" style="margin-top:14px;border-top:1px solid #f0d6dc;padding-top:12px;"></div>
+    <form id="checkoutForm" style="display:none;margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+      <input type="text" id="custName" placeholder="Full Name / الاسم الكامل" required style="padding:10px;border:1px solid #f0d6dc;border-radius:6px;" />
+      <input type="tel" id="custPhone" placeholder="Phone Number / رقم الهاتف" required style="padding:10px;border:1px solid #f0d6dc;border-radius:6px;" />
+      <select id="custWilaya" required style="padding:10px;border:1px solid #f0d6dc;border-radius:6px;"></select>
+      <select id="custDeliveryType" style="padding:10px;border:1px solid #f0d6dc;border-radius:6px;">
+        <option value="home">Home Delivery / توصيل للمنزل</option>
+        <option value="stopdesk">Stop Desk / مكتب ZR Express</option>
+      </select>
+      <input type="text" id="custAddress" placeholder="Commune / Address / العنوان" style="padding:10px;border:1px solid #f0d6dc;border-radius:6px;" />
+      <button type="submit" class="btn-primary">CONFIRM ORDER</button>
+    </form>
+    <div id="orderConfirmBox" style="display:none;margin-top:12px;padding:12px;background:#fdf7f8;border:1px solid #f0d6dc;border-radius:8px;font-size:0.88rem;"></div>
+  </aside>
+    <div id="adminOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:80;padding:16px;overflow-y:auto;">
+    <div style="max-width:680px;margin:20px auto;background:#fff;border-radius:12px;padding:18px;border:1px solid #f0d6dc;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 style="font-size:1.1rem;font-weight:800;">Cutie Corner Admin</h3>
+        <button type="button" id="adminCloseBtn" style="font-size:1.2rem;padding:4px 8px;">✕</button>
+      </div>
+      <div id="adminLockBox">
+        <p style="font-size:0.88rem;margin-bottom:10px;">Enter admin PIN (default: 1234):</p>
+        <div style="display:flex;gap:8px;">
+          <input type="password" id="adminPinInput" placeholder="1234" style="flex:1;padding:10px;border:1px solid #f0d6dc;border-radius:6px;" />
+          <button type="button" id="adminUnlockBtn" class="btn-primary" style="width:auto;padding:10px 18px;">UNLOCK</button>
+        </div>
+      </div>
+      <div id="adminPanelBox" style="display:none;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <input type="text" id="newProdTitle" placeholder="Product Name" style="padding:8px;border:1px solid #f0d6dc;border-radius:6px;" />
+          <input type="number" id="newProdPrice" placeholder="Price DA" style="padding:8px;border:1px solid #f0d6dc;border-radius:6px;" />
+          <input type="text" id="newProdCat" placeholder="Category (e.g. Keychains)" style="padding:8px;border:1px solid #f0d6dc;border-radius:6px;" />
+          <input type="text" id="newProdBadge" placeholder="Badge (e.g. NEW)" style="padding:8px;border:1px solid #f0d6dc;border-radius:6px;" />
+        </div>
+        <input type="text" id="newProdDesc" placeholder="Short description" style="width:100%;padding:8px;border:1px solid #f0d6dc;border-radius:6px;margin-bottom:8px;" />
+        <label style="display:block;font-size:0.8rem;margin-bottom:8px;">Product Image: <input type="file" id="newProdImgFile" accept="image/*" /></label>
+        <button type="button" id="addProdBtn" class="btn-primary" style="margin-bottom:14px;">+ ADD PRODUCT</button>
+        <div id="adminProdList" style="max-height:220px;overflow-y:auto;border-top:1px solid #f0d6dc;padding-top:10px;margin-bottom:14px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button type="button" id="exportHtmlBtn" class="btn-outline" style="flex:1;">DOWNLOAD UPDATED HTML</button>
+          <button type="button" id="copyHtmlBtn" class="btn-primary" style="flex:1;">COPY FULL HTML</button>
+        </div>
+      </div>
+    </div>
+    </div>
+      <script>
+    const DEFAULT_STATE = {
+      brandName: "CUTIE CORNER",
+      logoUrl: "",
+      adminPin: "1234",
+      heroKicker: "KEYCHAINS • COUPLE SETS • NATIONWIDE DELIVERY 🇩🇿",
+      heroTitle: "Cute keychains & matching gifts, delivered anywhere in Algeria.",
+      heroDesc: "Cutie Corner is your favorite Algerian spot for matching couple keychains, Lego figures, mini helmets & die-cast bikes. Straight from your Pinterest & TikTok feed to your hands.",
+      heroPrimaryBtn: "VIEW ALL PRODUCTS",
+      heroSecondaryBtn: "FOLLOW ON INSTAGRAM",
+      statsEyebrow: "WELCOME TO CUTIE CORNER",
+      statsHeading: "Welcome to our shop !!",
+      statOrders: "500+",
+      statCategories: "3",
+      statWilayas: "58",
+      statRating: "4.9★",
+      promoText: "🎁 OFFRE SPÉCIALE: Achri 2 keychains (1,200 DA) w tdihm fizoj b 2,000 DA automatiquement f panier!",
+      marqueeItems: [
+        "CUTIE CORNER",
+        "NATIONWIDE DELIVERY",
+        "COUPLE SETS",
+        "LEGO FIGURES",
+        "MINI HELMETS",
+        "DIE-CAST BIKES"
+      ],
+      products: [
+        {
+          id: "kc-couple-heart",
+          title: "Matching Heart Couple Keychains",
+          category: "Keychains",
+          price: 1200,
+          badge: "BESTSELLER",
+          desc: "Two magnetic/matching keychains for couples & besties.",
+          image: ""
+        },
+        {
+          id: "lego-cute-duo",
+          title: "Mini Brick Figure Duo",
+          category: "Figures",
+          price: 1400,
+          badge: "NEW",
+          desc: "Cute collectible brick figures with display base.",
+          image: ""
+        },
+        {
+          id: "helmet-keychain",
+          title: "Mini Racing Helmet Keychain",
+          category: "Keychains",
+          price: 1100,
+          badge: "TRENDING",
+          desc: "Detailed mini helmet keychain with movable visor.",
+          image: ""
+        }
+      ]
+    };
+            const ZR_RATES = {
+      "01 - Adrar": { home: 1400, desk: 980 },
+      "02 - Chlef": { home: 800, desk: 530 },
+      "03 - Laghouat": { home: 950, desk: 680 },
+      "04 - Oum El Bouaghi": { home: 700, desk: 530 },
+      "05 - Batna": { home: 500, desk: 380 },
+      "06 - Béjaïa": { home: 750, desk: 530 },
+      "07 - Biskra": { home: 800, desk: 580 },
+      "08 - Béchar": { home: 1100, desk: 730 },
+      "09 - Blida": { home: 750, desk: 530 },
+      "10 - Bouira": { home: 750, desk: 530 },
+      "11 - Tamanrasset": { home: 1600, desk: 1130 },
+      "12 - Tébessa": { home: 800, desk: 530 },
+      "13 - Tlemcen": { home: 950, desk: 630 },
+      "14 - Tiaret": { home: 800, desk: 530 },
+      "15 - Tizi Ouzou": { home: 800, desk: 530 },
+      "16 - Alger": { home: 600, desk: 530 },
+      "17 - Djelfa": { home: 950, desk: 680 },
+      "18 - Jijel": { home: 800, desk: 530 },
+      "19 - Sétif": { home: 750, desk: 530 },
+      "20 - Saïda": { home: 800, desk: 580 },
+      "21 - Skikda": { home: 750, desk: 530 },
+      "22 - Sidi Bel Abbès": { home: 800, desk: 530 },
+      "23 - Annaba": { home: 750, desk: 530 },
+      "24 - Guelma": { home: 750, desk: 530 },
+      "25 - Constantine": { home: 750, desk: 530 },
+      "26 - Médéa": { home: 800, desk: 530 },
+      "27 - Mostaganem": { home: 800, desk: 530 },
+      "28 - M'Sila": { home: 800, desk: 580 },
+      "29 - Mascara": { home: 800, desk: 530 },
+              "30 - Ouargla": { home: 950, desk: 680 },
+      "31 - Oran": { home: 800, desk: 530 },
+      "32 - El Bayadh": { home: 1100, desk: 680 },
+      "33 - Illizi": { home: 1650, desk: null },
+      "34 - Bordj Bou Arréridj": { home: 750, desk: 530 },
+      "35 - Boumerdès": { home: 750, desk: 530 },
+      "36 - El Tarf": { home: 750, desk: 530 },
+      "37 - Tindouf": { home: 1550, desk: null },
+      "38 - Tissemsilt": { home: 800, desk: 530 },
+      "39 - El Oued": { home: 950, desk: 680 },
+      "40 - Khenchela": { home: 600, desk: 530 },
+      "41 - Souk Ahras": { home: 700, desk: 530 },
+      "42 - Tipaza": { home: 800, desk: 530 },
+      "43 - Mila": { home: 700, desk: 530 },
+      "44 - Aïn Defla": { home: 800, desk: 530 },
+      "45 - Naâma": { home: 1100, desk: 680 },
+      "46 - Aïn Témouchent": { home: 800, desk: 530 },
+      "47 - Ghardaïa": { home: 950, desk: 680 },
+      "48 - Relizane": { home: 800, desk: 530 },
+      "49 - Timimoun": { home: 1400, desk: 980 },
+      "50 - Bordj Badji Mokhtar": { home: 1700, desk: null },
+      "51 - Ouled Djellal": { home: 950, desk: 580 },
+      "52 - Béni Abbès": { home: 1200, desk: 980 },
+      "53 - In Salah": { home: 1600, desk: 1130 },
+      "54 - In Guezzam": { home: 1600, desk: null },
+      "55 - Touggourt": { home: 950, desk: 680 },
+      "56 - Djanet": { home: 1650, desk: null },
+      "57 - El M'Ghair": { home: 950, desk: null },
+      "58 - El Meniaa": { home: 1000, desk: 680 }
+    };
+            const STORAGE_KEY = "cutie_corner_state_v1";
+    const CART_KEY = "cutie_corner_cart_v1";
 
-  <button id="ccFloatingHeart" type="button" title="Cutie Corner" aria-label="Heart">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-    </svg>
-  </button>
-  <script>
-(function () {
-  const OWNER_PIN = '1234';
-  const STORE_KEY = 'cc_store_state_v1';
-  const ORDERS_KEY = 'cc_local_orders_v1';
-
-  const DEFAULT_PRODUCTS = [
-    { id: 'p1', name: 'Porte-Clé Casque KMD Helmet', category: 'Keychains', price: 950, desc: 'Porte-clés casque moto miniature KMD finition mate et visière irisée.' },
-    { id: 'p2', name: 'Miniature Moto Kanasaki Ninja H2R', category: 'Miniatures', price: 2400, desc: 'Modèle réduit détaillé moto sport noire et verte avec béquille.' },
-    { id: 'p3', name: 'Duo Porte-Clés Requin Rose & Bleu', category: 'Couple Sets', price: 1400, desc: 'Coffret duo porte-clés requin rose et bleu avec plaque brick assortie.' },
-    { id: 'p4', name: 'Bricks Hello Kitty W2601', category: 'Bricks', price: 1600, desc: 'Figurine mini-briques à assembler Hello Kitty avec boîte.' },
-    { id: 'p5', name: 'Duo Porte-Clés Batman & Catwoman', category: 'Couple Sets', price: 1450, desc: 'Paire de porte-clés figurines Batman et Catwoman pour duo.' }
-  ];
-
-  const DEFAULT_SHIPPING = [
-    { wilaya: '01 - Adrar', domicile: 1400, stopdesk: 980 },
-    { wilaya: '02 - Chlef', domicile: 800, stopdesk: 530 },
-    { wilaya: '03 - Laghouat', domicile: 950, stopdesk: 680 },
-    { wilaya: '04 - Oum El Bouaghi', domicile: 700, stopdesk: 530 },
-    { wilaya: '05 - Batna', domicile: 500, stopdesk: 380 },
-    { wilaya: '06 - Bejaia', domicile: 750, stopdesk: 530 },
-    { wilaya: '07 - Biskra', domicile: 800, stopdesk: 580 },
-    { wilaya: '08 - Bechar', domicile: 1100, stopdesk: 730 },
-    { wilaya: '09 - Blida', domicile: 750, stopdesk: 530 },
-    { wilaya: '10 - Bouira', domicile: 750, stopdesk: 530 },
-    { wilaya: '11 - Tamanrasset', domicile: 1600, stopdesk: 1130 },
-    { wilaya: '12 - Tebessa', domicile: 800, stopdesk: 530 },
-    { wilaya: '13 - Tlemcen', domicile: 950, stopdesk: 630 },
-    { wilaya: '14 - Tiaret', domicile: 800, stopdesk: 530 },
-    { wilaya: '15 - Tizi Ouzou', domicile: 800, stopdesk: 530 },
-    { wilaya: '16 - Alger', domicile: 600, stopdesk: 530 },
-    { wilaya: '17 - Djelfa', domicile: 950, stopdesk: 680 },
-    { wilaya: '18 - Jijel', domicile: 800, stopdesk: 530 },
-    { wilaya: '19 - Setif', domicile: 750, stopdesk: 530 },
-    { wilaya: '20 - Saida', domicile: 800, stopdesk: 580 },
-    { wilaya: '21 - Skikda', domicile: 750, stopdesk: 530 },
-    { wilaya: '22 - Sidi Bel Abbes', domicile: 800, stopdesk: 530 },
-    { wilaya: '23 - Annaba', domicile: 750, stopdesk: 530 },
-    { wilaya: '24 - Guelma', domicile: 750, stopdesk: 530 },
-    { wilaya: '25 - Constantine', domicile: 750, stopdesk: 530 },
-    { wilaya: '26 - Medea', domicile: 800, stopdesk: 530 },
-    { wilaya: '27 - Mostaganem', domicile: 800, stopdesk: 530 },
-    { wilaya: '28 - M\'Sila', domicile: 800, stopdesk: 580 },
-    { wilaya: '29 - Mascara', domicile: 800, stopdesk: 530 },
-    { wilaya: '30 - Ouargla', domicile: 950, stopdesk: 680 },
-    { wilaya: '31 - Oran', domicile: 800, stopdesk: 530 },
-    { wilaya: '32 - El Bayadh', domicile: 1100, stopdesk: 680 },
-    { wilaya: '34 - Bordj Bou Arreridj', domicile: 750, stopdesk: 530 },
-    { wilaya: '35 - Boumerdes', domicile: 750, stopdesk: 530 },
-    { wilaya: '36 - El Tarf', domicile: 750, stopdesk: 530 },
-    { wilaya: '38 - Tissemsilt', domicile: 800, stopdesk: 530 },
-    { wilaya: '39 - El Oued', domicile: 950, stopdesk: 680 },
-    { wilaya: '40 - Khenchela', domicile: 600, stopdesk: 530 },
-    { wilaya: '41 - Souk Ahras', domicile: 700, stopdesk: 530 },
-    { wilaya: '42 - Tipaza', domicile: 800, stopdesk: 530 },
-    { wilaya: '43 - Mila', domicile: 700, stopdesk: 530 },
-    { wilaya: '44 - Ain Defla', domicile: 800, stopdesk: 530 },
-    { wilaya: '45 - Naama', domicile: 1100, stopdesk: 680 },
-    { wilaya: '46 - Ain Temouchent', domicile: 800, stopdesk: 530 },
-    { wilaya: '47 - Ghardaia', domicile: 950, stopdesk: 680 },
-    { wilaya: '48 - Relizane', domicile: 800, stopdesk: 530 },
-    { wilaya: '49 - Timimoun', domicile: 1400, stopdesk: 980 },
-    { wilaya: '51 - Ouled Djellal', domicile: 950, stopdesk: 580 },
-    { wilaya: '52 - Beni Abbes', domicile: 1200, stopdesk: 980 },
-    { wilaya: '53 - In Salah', domicile: 1600, stopdesk: 1130 },
-    { wilaya: '54 - In Guezzan', domicile: 1600, stopdesk: null },
-    { wilaya: '55 - Touggourt', domicile: 950, stopdesk: 680 },
-    { wilaya: '57 - El Meghaier', domicile: 950, stopdesk: null },
-    { wilaya: '58 - El Menia', domicile: 1000, stopdesk: 680 }
-  ];
-
-  const DEFAULT_COPY = {
-    banner: 'LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿',
-    heroTitle: 'Des petits détails qui font toute la différence.',
-    heroSubtitle: 'Porte-clés couple, figurines bricks, casques miniatures et motos collectors livrés sur les 58 wilayas avec ZR Express.',
-    collectionTitle: 'Notre Collection',
-    collectionSub: 'Choisis tes articles préférés et valide ta commande en quelques secondes.',
-    footerDesc: 'Boutique d\'accessoires, porte-clés couple, bricks et miniatures avec livraison ZR Express sur les wilayas.'
-  };
-
-  function loadStoreState() {
-    try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (raw) {
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
         const parsed = JSON.parse(raw);
         return {
-          products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : [...DEFAULT_PRODUCTS],
-          shipping: Array.isArray(parsed.shipping) && parsed.shipping.length ? parsed.shipping : DEFAULT_SHIPPING.map(x => ({ ...x })),
-          copy: Object.assign({}, DEFAULT_COPY, parsed.copy || {})
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          marqueeItems: Array.isArray(parsed.marqueeItems) && parsed.marqueeItems.length
+            ? parsed.marqueeItems
+            : structuredClone(DEFAULT_STATE.marqueeItems),
+          products: Array.isArray(parsed.products) && parsed.products.length
+            ? parsed.products
+            : structuredClone(DEFAULT_STATE.products)
         };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
       }
-    } catch (_) {}
-    return {
-      products: [...DEFAULT_PRODUCTS],
-      shipping: DEFAULT_SHIPPING.map(x => ({ ...x })),
-      copy: Object.assign({}, DEFAULT_COPY)
-    };
-  }
-
-  let state = loadStoreState();
-  let cart = [];
-
-  function saveStoreState() {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-    } catch (_) {}
-  }
-
-  function loadOrders() {
-    try {
-      const arr = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
-      return Array.isArray(arr) ? arr : [];
-    } catch (_) {
-      return [];
-    }
-  }
-
-  function saveOrders(list) {
-    try {
-      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
-    } catch (_) {}
-  }
-
-  function applyCopy() {
-    const c = state.copy;
-    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    setTxt('ccTopBanner', c.banner);
-    setTxt('ccHeroTitle', c.heroTitle);
-    setTxt('ccHeroSubtitle', c.heroSubtitle);
-    setTxt('ccCollectionTitle', c.collectionTitle);
-    setTxt('ccCollectionSub', c.collectionSub);
-    setTxt('ccFooterDesc', c.footerDesc);
-  }
-
-  function renderProducts(filterText = '') {
-    const grid = document.getElementById('ccProductsGrid');
-    if (!grid) return;
-    const q = filterText.trim().toLowerCase();
-    const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q));
-
-    grid.innerHTML = list.map(p => `
-      <div class="bg-white rounded-2xl border border-rose-100 p-5 shadow-sm flex flex-col justify-between">
-        <div>
-          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 mb-3">
-            ${p.category || 'Accessoire'}
-          </span>
-          <h3 class="font-extrabold text-base text-stone-900">${p.name}</h3>
-          <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">${p.desc || ''}</p>
-        </div>
-        <div class="mt-5 pt-3 border-t border-rose-50 flex items-center justify-between gap-2">
-          <span class="font-extrabold text-rose-900 text-base">${Number(p.price || 0)} DA</span>
-          <button type="button" data-add-id="${p.id}" class="ccAddBtn px-4 py-2 rounded-xl bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold">
-            Ajouter au panier
-          </button>
-        </div>
-      </div>
-    `).join('');
-
-    grid.querySelectorAll('.ccAddBtn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const prod = state.products.find(x => x.id === btn.dataset.addId);
-        if (!prod) return;
-        const found = cart.find(item => item.id === prod.id);
-        if (found) found.qty += 1;
-        else cart.push({ id: prod.id, name: prod.name, price: Number(prod.price || 0), qty: 1 });
-        updateCartUI();
-        openCartModal();
-      });
-    });
-  }
-
-  function renderWilayasAndPreview() {
-    const sel = document.getElementById('ccWilayaSelect');
-    const prev = document.getElementById('ccShippingPreview');
-    if (sel) {
-      const currentVal = sel.value;
-      sel.innerHTML = state.shipping.map((s, idx) => `<option value="${idx}">${s.wilaya}</option>`).join('');
-      if (currentVal && state.shipping[currentVal]) sel.value = currentVal;
-    }
-    if (prev) {
-      prev.innerHTML = state.shipping.map(s => {
-        const dom = s.domicile != null ? `${s.domicile} DA` : '—';
-        const desk = s.stopdesk != null ? `${s.stopdesk} DA` : '—';
-        return `<div class="flex justify-between border-b border-rose-800/60 pb-1"><span>${s.wilaya}</span><span>Dom: <b>${dom}</b> | Desk: <b>${desk}</b></span></div>`;
-      }).join('');
-    }
-  }
-
-  function getShippingPrice() {
-    const sel = document.getElementById('ccWilayaSelect');
-    const typeSel = document.getElementById('ccDeliveryType');
-    const row = state.shipping[Number(sel ? sel.value : 0)] || state.shipping[0];
-    if (!row) return 0;
-    if (typeSel && typeSel.value === 'stopdesk') {
-      return row.stopdesk != null ? Number(row.stopdesk) : Number(row.domicile || 0);
-    }
-    return row.domicile != null ? Number(row.domicile) : 0;
-  }
-
-  function updateCartUI() {
-    const count = cart.reduce((acc, i) => acc + i.qty, 0);
-    const badge = document.getElementById('ccCartCount');
-    if (badge) badge.textContent = String(count);
-
-    const box = document.getElementById('ccCartItems');
-    const sub = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
-    const ship = cart.length ? getShippingPrice() : 0;
-    const total = sub + ship;
-
-    if (box) {
-      box.innerHTML = cart.length ? cart.map((item, idx) => `
-        <div class="flex items-center justify-between bg-stone-50 px-3 py-2 rounded-xl">
-          <div>
-            <div class="font-bold text-stone-800">${item.name}</div>
-            <div class="text-xs text-stone-500">${item.price} DA × ${item.qty}</div>
-          </div>
-          <button type="button" data-rm="${idx}" class="ccRmItem text-xs text-rose-700 font-bold px-2 py-1">Retirer</button>
-        </div>
-      `).join('') : '<div class="text-stone-400 text-center py-3">Panier vide.</div>';
-
-      box.querySelectorAll('.ccRmItem').forEach(b => {
-        b.addEventListener('click', () => {
-          cart.splice(Number(b.dataset.rm), 1);
-          updateCartUI();
-        });
-      });
     }
 
-    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-    setTxt('ccSubtotalText', `${sub} DA`);
-    setTxt('ccShippingText', `${ship} DA`);
-    setTxt('ccTotalText', `${total} DA`);
-  }
+    let state = loadState();
+    let cart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    let activeCategory = "ALL";
+    let searchQuery = "";
 
-  function openCartModal() {
-    const m = document.getElementById('ccCartModal');
-    if (m) { m.classList.remove('hidden'); m.classList.add('flex'); updateCartUI(); }
-  }
-
-  function closeCartModal() {
-    const m = document.getElementById('ccCartModal');
-    if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
-  }
-
-  document.getElementById('ccOpenCartBtn').addEventListener('click', openCartModal);
-  document.getElementById('ccCloseCartBtn').addEventListener('click', closeCartModal);
-  document.getElementById('ccWilayaSelect').addEventListener('change', updateCartUI);
-  document.getElementById('ccDeliveryType').addEventListener('change', updateCartUI);
-
-  document.getElementById('ccMenuBtn').addEventListener('click', () => {
-    document.getElementById('ccMobileMenu').classList.toggle('hidden');
-  });
-
-  ['ccSearchInput', 'ccMobileSearchInput'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('input', e => renderProducts(e.target.value));
-  });
-
-  document.getElementById('ccOrderForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    if (!cart.length) return alert('Ajoutez au moins un produit au panier.');
-    const sel = document.getElementById('ccWilayaSelect');
-    const row = state.shipping[Number(sel.value)] || {};
-    const dtype = document.getElementById('ccDeliveryType').value;
-    const sub = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
-    const ship = getShippingPrice();
-
-    const orders = loadOrders();
-    orders.unshift({
-      id: 'CMD-' + Date.now().toString().slice(-5),
-      date: new Date().toLocaleString('fr-DZ'),
-      name: document.getElementById('ccClientName').value.trim(),
-      phone: document.getElementById('ccClientPhone').value.trim(),
-      wilaya: row.wilaya || '',
-      deliveryType: dtype === 'stopdesk' ? 'Stop Desk' : 'À domicile',
-      address: document.getElementById('ccAddressInput').value.trim(),
-      items: cart.map(x => ({ ...x })),
-      subtotal: sub,
-      shipping: ship,
-      total: sub + ship,
-      status: 'Nouvelle'
-    });
-    saveOrders(orders);
-
-    cart = [];
-    updateCartUI();
-    e.target.reset();
-    const ok = document.getElementById('ccOrderSuccess');
-    ok.textContent = 'Commande enregistrée avec succès !';
-    ok.classList.remove('hidden');
-  });
-
-  // Floating heart + gentle mini hearts on click
-  const heartBtn = document.getElementById('ccFloatingHeart');
-  if (heartBtn) {
-    heartBtn.addEventListener('click', () => {
-      const rect = heartBtn.getBoundingClientRect();
-      for (let i = 0; i < 5; i++) {
-        const mh = document.createElement('div');
-        mh.className = 'cc-mini-heart';
-        mh.textContent = '♥';
-        mh.style.left = (rect.left + 14 + (i - 2) * 8) + 'px';
-        mh.style.top = (rect.top + 6) + 'px';
-        document.body.appendChild(mh);
-        requestAnimationFrame(() => {
-          mh.style.transform = `translate(${(i - 2) * 14}px, -48px) scale(1.25)`;
-          mh.style.opacity = '0';
-        });
-        setTimeout(() => mh.remove(), 800);
-      }
-    });
-  }
-
-  // Owner Admin Panel (#owner) PIN 1234
-  function ensureOwnerPanel() {
-    if (document.getElementById('ccOwnerModal')) return;
-    const modal = document.createElement('div');
-    modal.id = 'ccOwnerModal';
-    modal.style.cssText = 'position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);padding:14px;font-family:system-ui,-apple-system,sans-serif;';
-    modal.innerHTML = `
-      <div style="background:#fff;color:#111;width:100%;max-width:780px;max-height:90vh;overflow:auto;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.4);">
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:14px;">
-          <strong style="font-size:17px;color:#881337;">Espace Propriétaire — Cutie Corner</strong>
-          <button type="button" id="ccOwnerClose" style="border:none;background:#f3f4f6;width:34px;height:34px;border-radius:999px;font-size:16px;cursor:pointer;">✕</button>
-        </div>
-
-        <div id="ccPinBox">
-          <p style="font-size:14px;margin:0 0 10px;">Entrez le code PIN (1234) :</p>
-          <div style="display:flex;gap:8px;">
-            <input id="ccPinField" type="password" placeholder="PIN" style="flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:10px;font-size:15px;" />
-            <button type="button" id="ccPinSubmit" style="padding:10px 18px;border:none;border-radius:10px;background:#881337;color:#fff;font-weight:700;cursor:pointer;">Entrer</button>
-          </div>
-          <div id="ccPinError" style="color:#dc2626;font-size:13px;margin-top:8px;display:none;">Code PIN incorrect.</div>
-        </div>
-
-        <div id="ccOwnerTabsWrap" style="display:none;">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-            <button type="button" data-tab="orders" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:none;background:#881337;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Commandes</button>
-            <button type="button" data-tab="products" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#111;font-weight:700;font-size:13px;cursor:pointer;">Produits & Prix</button>
-            <button type="button" data-tab="shipping" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#111;font-weight:700;font-size:13px;cursor:pointer;">Livraison ZR</button>
-            <button type="button" data-tab="copy" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#111;font-weight:700;font-size:13px;cursor:pointer;">Textes</button>
-          </div>
-          <div id="ccTabContent"></div>
-        </div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-
-    document.getElementById('ccOwnerClose').addEventListener('click', () => {
-      modal.style.display = 'none';
-      if (location.hash === '#owner') history.replaceState(null, '', location.pathname + location.search);
-    });
-
-    const unlock = () => {
-      if ((document.getElementById('ccPinField').value || '').trim() === OWNER_PIN) {
-        document.getElementById('ccPinError').style.display = 'none';
-        document.getElementById('ccPinBox').style.display = 'none';
-        document.getElementById('ccOwnerTabsWrap').style.display = 'block';
-        switchTab('orders');
-      } else {
-        document.getElementById('ccPinError').style.display = 'block';
-      }
-    };
-
-    document.getElementById('ccPinSubmit').addEventListener('click', unlock);
-    document.getElementById('ccPinField').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
-
-    modal.querySelectorAll('.ccTabBtn').forEach(b => {
-      b.addEventListener('click', () => {
-        modal.querySelectorAll('.ccTabBtn').forEach(x => {
-          x.style.background = '#fff'; x.style.color = '#111'; x.style.border = '1px solid #e5e7eb';
-        });
-        b.style.background = '#881337'; b.style.color = '#fff'; b.style.border = 'none';
-        switchTab(b.dataset.tab);
-      });
-    });
-  }
-
-  function switchTab(tab) {
-    const box = document.getElementById('ccTabContent');
-    if (!box) return;
-
-    if (tab === 'orders') {
-      const orders = loadOrders();
-      box.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-          <strong>Commandes reçues (${orders.length})</strong>
-          <button type="button" id="ccClearOrdersBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;cursor:pointer;">Effacer tout</button>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          ${orders.length ? orders.map((o, i) => `
-            <div style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fafafa;font-size:13px;">
-              <div style="display:flex;justify-content:space-between;font-weight:700;">
-                <span>#${o.id || (i + 1)} — ${o.name} (${o.phone})</span>
-                <span style="color:#881337;">${o.total} DA</span>
-              </div>
-              <div style="color:#4b5563;margin-top:4px;">${o.wilaya} • ${o.deliveryType} ${o.address ? '• ' + o.address : ''}</div>
-              <div style="color:#374151;margin-top:4px;">Articles: ${(o.items || []).map(x => `${x.name} x${x.qty}`).join(', ')}</div>
-            </div>
-          `).join('') : '<div style="padding:14px;background:#f9fafb;border-radius:10px;color:#666;">Aucune commande pour le moment.</div>'}
-        </div>
-      `;
-      document.getElementById('ccClearOrdersBtn').addEventListener('tn').addEventListener('click', () => {
-        saveOrders([]);
-        switchTab('orders');
-      });
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    if (tab === 'products') {
-      box.innerHTML = `
-        <div style="background:#fdf2f8;padding:12px;border-radius:12px;margin-bottom:14px;">
-          <strong style="font-size:13px;display:block;margin-bottom:8px;">Ajouter un nouveau produit</strong>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
-            <input id="ccNewPName" placeholder="Nom du produit" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
-            <input id="ccNewPCat" placeholder="Catégorie" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
-            <input id="ccNewPPrice" type="number" placeholder="Prix (DA)" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
-            <button type="button" id="ccAddProdBtn" style="padding:8px 12px;border:none;border-radius:8px;background:#881337;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Ajouter</button>
-          </div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          ${state.products.map((p, idx) => `
-            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #e5e7eb;padding:10px;border-radius:10px;">
-              <input data-pidx="${idx}" data-field="name" value="${p.name}" style="flex:2;min-width:160px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
-              <input data-pidx="${idx}" data-field="price" type="number" value="${p.price}" style="width:100px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
-              <button type="button" data-delp="${idx}" style="padding:6px 10px;border:none;border-radius:8px;background:#fee2e2;color:#991b1b;font-size:12px;cursor:pointer;">Supprimer</button>
-            </div>
-          `).join('')}
-        </div>
-        <button type="button" id="ccSaveProdBtn" style="margin-top:12px;padding:9px 16px;border:none;border-radius:10px;background:#065f46;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Enregistrer les produits</button>
-      `;
+    function saveCart() {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    }
 
-      document.getElementById('ccAddProdBtn').addEventListener('click', () => {
-        const name = (document.getElementById('ccNewPName').value || '').trim();
-        const cat = (document.getElementById('ccNewPCat').value || 'Accessoire').trim();
-        const price = Number(document.getElementById('ccNewPPrice').value || 0);
-        if (!name) return;
-        state.products.push({ id: 'p_' + Date.now(), name, category: cat, price, desc: '' });
-        saveStoreState();
-        renderProducts();
-        switchTab('products');
-      });
+    function renderMarquee() {
+      const track = document.getElementById("marqueeTrack");
+      if (!track) return;
+      const items = [...state.marqueeItems, ...state.marqueeItems];
+      track.innerHTML = items.map(t => `<span class="marquee-item">♥ ${t}</span>`).join("");
+        }
+            function getCategories() {
+      const set = new Set(state.products.map(p => p.category).filter(Boolean));
+      return ["ALL", ...set];
+    }
 
-      box.querySelectorAll('[data-delp]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.products.splice(Number(btn.dataset.delp), 1);
-          saveStoreState();
+    function renderFilters() {
+      const row = document.getElementById("filterRow");
+      if (!row) return;
+      row.innerHTML = getCategories().map(cat => `
+        <button type="button" class="filter-pill ${activeCategory === cat ? "active" : ""}" data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join("");
+
+      row.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderFilters();
           renderProducts();
-          switchTab('products');
         });
-      });
-
-      document.getElementById('ccSaveProdBtn').addEventListener('click', () => {
-        box.querySelectorAll('[data-pidx]').forEach(inp => {
-          const i = Number(inp.dataset.pidx);
-          const f = inp.dataset.field;
-          if (f === 'price') state.products[i].price = Number(inp.value || 0);
-          else state.products[i][f] = inp.value;
-        });
-        saveStoreState();
-        renderProducts();
-        alert('Produits mis à jour.');
       });
     }
 
-    if (tab === 'shipping') {
-      box.innerHTML = `
-        <div style="display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px;">
-          ${state.shipping.map((s, idx) => `
-            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:center;font-size:12px;border-bottom:1px solid #f1f5f9;padding-bottom:6px;">
-              <strong>${s.wilaya}</strong>
-              <label>Dom: <input data-sidx="${idx}" data-sfield="domicile" type="number" value="${s.domicile ?? ''}" style="width:76px;padding:4px 6px;border:1px solid #ccc;border-radius:6px;" /></label>
-              <label>Desk: <input data-sidx="${idx}" data-sfield="stopdesk" type="number" value="${s.stopdesk ?? ''}" style="width:76px;padding:4px 6px;border:1px solid #ccc;border-radius:6px;" /></label>
-            </div>
-          `).join('')}
-        </div>
-        <button type="button" id="ccSaveShipBtn" style="margin-top:12px;padding:9px 16px;border:none;border-radius:10px;background:#065f46;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Enregistrer tarifs livraison</button>
-      `;
-
-      document.getElementById('ccSaveShipBtn').addEventListener('click', () => {
-        box.querySelectorAll('[data-sidx]').forEach(inp => {
-          const i = Number(inp.dataset.sidx);
-          const f = inp.dataset.sfield;
-          const v = inp.value.trim();
-          state.shipping[i][f] = v === '' ? null : Number(v);
-        });
-        saveStoreState();
-        renderWilayasAndPreview();
-        updateCartUI();
-        alert('Tarifs de livraison enregistrés.');
+    function renderProducts() {
+      const list = document.getElementById("productList");
+      if (!list) return;
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = state.products.filter(p => {
+        const matchCat = activeCategory === "ALL" || p.category === activeCategory;
+        const matchText = !q ||
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.desc || "").toLowerCase().includes(q) ||
+          (p.category || "").toLowerCase().includes(q);
+        return matchCat && matchText;
       });
-    }
 
-    if (tab === 'copy') {
-      box.innerHTML = `
-        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
-          <label>Bandeau supérieur<input id="ccEdBanner" value="${state.copy.banner}" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;" /></label>
-          <label>Titre principal<input id="ccEdHeroTitle" value="${state.copy.heroTitle}" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;" /></label>
-          <label>Sous-titre<textarea id="ccEdHeroSub" rows="2" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;">${state.copy.heroSubtitle}</textarea></label>
-          <label>Titre collection<input id="ccEdCollTitle" value="${state.copy.collectionTitle}" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;" /></label>
-          <label>Description footer<textarea id="ccEdFootDesc" rows="2" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;">${state.copy.footerDesc}</textarea></label>
-          <button type="button" id="ccSaveCopyBtn" style="align-self:flex-start;padding:9px 16px;border:none;border-radius:10px;background:#065f46;color:#fff;font-weight:700;cursor:pointer;">Enregistrer les textes</button>
-        </div>
-      `;
-
-      document.getElementById('ccSaveCopyBtn').addEventListener('click', () => {
-        state.copy.banner = document.getElementById('ccEdBanner').value;
-        state.copy.heroTitle = document.getElementById('ccEdHeroTitle').value;
-        state.copy.heroSubtitle = document.getElementById('ccEdHeroSub').value;
-        state.copy.collectionTitle = document.getElementById('ccEdCollTitle').value;
-        state.copy.footerDesc = document.getElementById('ccEdFootDesc').value;
-        saveStoreState();
-        applyCopy();
-        alert('Textes mis à jour.');
-      });
-    }
-  }
-
-  function openOwnerGate() {
-    ensureOwnerPanel();
-    const m = document.getElementById('ccOwnerModal');
-    document.getElementById('ccPinBox').style.display = 'block';
-    document.getElementById('ccOwnerTabsWrap').style.display = 'none';
-    document.getElementById('ccPinError').style.display = 'none';
-    const f = document.getElementById('ccPinField');
-    if (f) { f.value = ''; setTimeout(() => f.focus(), 50); }
-    m.style.display = 'flex';
-  }
-
-  function checkHash() {
-    if ((location.hash || '').toLowerCase() === '#owner') openOwnerGate();
-  }
-
-  window.addEventListener('hashchange', checkHash);
-  window.addEventListener('DOMContentLoaded', () => {
-    applyCopy();
-    renderProducts();
-    renderWilayasAndPreview();
-    updateCartUI();
-    checkHash();
-  });
-  setTimeout(checkHash, 150);
-})();
-</script>
-  <script>
-(function () {
-  const PIN = '1234';
-  const STORE_KEY = 'cc_store_state_v1';
-  const ORDERS_KEY = 'cc_local_orders_v1';
-
-  const DEF_PRODUCTS = [
-    { id: 'p1', name: 'Porte-Clé Casque KMD Helmet', category: 'Keychains', price: 950, desc: 'Porte-clés casque moto miniature KMD finition mate et visière irisée.' },
-    { id: 'p2', name: 'Miniature Moto Kanasaki Ninja H2R', category: 'Miniatures', price: 2400, desc: 'Modèle réduit détaillé moto sport noire et verte avec béquille.' },
-    { id: 'p3', name: 'Duo Porte-Clés Requin Rose & Bleu', category: 'Couple Sets', price: 1400, desc: 'Coffret duo porte-clés requin rose et bleu avec plaque brick assortie.' },
-    { id: 'p4', name: 'Bricks Hello Kitty W2601', category: 'Bricks', price: 1600, desc: 'Figurine mini-briques à assembler Hello Kitty avec boîte.' },
-    { id: 'p5', name: 'Duo Porte-Clés Batman & Catwoman', category: 'Couple Sets', price: 1450, desc: 'Paire de porte-clés figurines Batman et Catwoman pour duo.' }
-  ];
-
-  const DEF_SHIPPING = [
-    { wilaya: '01 - Adrar', domicile: 1400, stopdesk: 980 },
-    { wilaya: '02 - Chlef', domicile: 800, stopdesk: 530 },
-    { wilaya: '03 - Laghouat', domicile: 950, stopdesk: 680 },
-    { wilaya: '04 - Oum El Bouaghi', domicile: 700, stopdesk: 530 },
-    { wilaya: '05 - Batna', domicile: 500, stopdesk: 380 },
-    { wilaya: '06 - Bejaia', domicile: 750, stopdesk: 530 },
-    { wilaya: '07 - Biskra', domicile: 800, stopdesk: 580 },
-    { wilaya: '08 - Bechar', domicile: 1100, stopdesk: 730 },
-    { wilaya: '09 - Blida', domicile: 750, stopdesk: 530 },
-    { wilaya: '10 - Bouira', domicile: 750, stopdesk: 530 },
-    { wilaya: '11 - Tamanrasset', domicile: 1600, stopdesk: 1130 },
-    { wilaya: '12 - Tebessa', domicile: 800, stopdesk: 530 },
-    { wilaya: '13 - Tlemcen', domicile: 950, stopdesk: 630 },
-    { wilaya: '14 - Tiaret', domicile: 800, stopdesk: 530 },
-    { wilaya: '15 - Tizi Ouzou', domicile: 800, stopdesk: 530 },
-    { wilaya: '16 - Alger', domicile: 600, stopdesk: 530 },
-    { wilaya: '17 - Djelfa', domicile: 950, stopdesk: 680 },
-    { wilaya: '18 - Jijel', domicile: 800, stopdesk: 530 },
-    { wilaya: '19 - Setif', domicile: 750, stopdesk: 530 },
-    { wilaya: '20 - Saida', domicile: 800, stopdesk: 580 },
-    { wilaya: '21 - Skikda', domicile: 750, stopdesk: 530 },
-    { wilaya: '22 - Sidi Bel Abbes', domicile: 800, stopdesk: 530 },
-    { wilaya: '23 - Annaba', domicile: 750, stopdesk: 530 },
-    { wilaya: '24 - Guelma', domicile: 750, stopdesk: 530 },
-    { wilaya: '25 - Constantine', domicile: 750, stopdesk: 530 },
-    { wilaya: '26 - Medea', domicile: 800, stopdesk: 530 },
-    { wilaya: '27 - Mostaganem', domicile: 800, stopdesk: 530 },
-    { wilaya: '28 - M\'Sila', domicile: 800, stopdesk: 580 },
-    { wilaya: '29 - Mascara', domicile: 800, stopdesk: 530 },
-    { wilaya: '30 - Ouargla', domicile: 950, stopdesk: 680 },
-    { wilaya: '31 - Oran', domicile: 800, stopdesk: 530 },
-    { wilaya: '32 - El Bayadh', domicile: 1100, stopdesk: 680 },
-    { wilaya: '34 - Bordj Bou Arreridj', domicile: 750, stopdesk: 530 },
-    { wilaya: '35 - Boumerdes', domicile: 750, stopdesk: 530 },
-    { wilaya: '36 - El Tarf', domicile: 750, stopdesk: 530 },
-    { wilaya: '38 - Tissemsilt', domicile: 800, stopdesk: 530 },
-    { wilaya: '39 - El Oued', domicile: 950, stopdesk: 680 },
-    { wilaya: '40 - Khenchela', domicile: 600, stopdesk: 530 },
-    { wilaya: '41 - Souk Ahras', domicile: 700, stopdesk: 530 },
-    { wilaya: '42 - Tipaza', domicile: 800, stopdesk: 530 },
-    { wilaya: '43 - Mila', domicile: 700, stopdesk: 530 },
-    { wilaya: '44 - Ain Defla', domicile: 800, stopdesk: 530 },
-    { wilaya: '45 - Naama', domicile: 1100, stopdesk: 680 },
-    { wilaya: '46 - Ain Temouchent', domicile: 800, stopdesk: 530 },
-    { wilaya: '47 - Ghardaia', domicile: 950, stopdesk: 680 },
-    { wilaya: '48 - Relizane', domicile: 800, stopdesk: 530 },
-    { wilaya: '49 - Timimoun', domicile: 1400, stopdesk: 980 },
-    { wilaya: '51 - Ouled Djellal', domicile: 950, stopdesk: 580 },
-    { wilaya: '52 - Beni Abbes', domicile: 1200, stopdesk: 980 },
-    { wilaya: '53 - In Salah', domicile: 1600, stopdesk: 1130 },
-    { wilaya: '54 - In Guezzan', domicile: 1600, stopdesk: null },
-    { wilaya: '55 - Touggourt', domicile: 950, stopdesk: 680 },
-    { wilaya: '57 - El Meghaier', domicile: 950, stopdesk: null },
-    { wilaya: '58 - El Menia', domicile: 1000, stopdesk: 680 }
-  ];
-
-  const DEF_COPY = {
-    banner: 'LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿',
-    heroTitle: 'Des petits détails qui font toute la différence.',
-    heroSubtitle: 'Porte-clés couple, figurines bricks, casques miniatures et motos collectors livrés avec ZR Express.',
-    collectionTitle: 'Notre Collection',
-    collectionSub: 'Choisis tes articles préférés et valide ta commande en quelques secondes.',
-    footerDesc: 'Boutique d\'accessoires, porte-clés couple, bricks et miniatures avec livraison ZR Express.'
-  };
-
-  function loadState() {
-    try {
-      const p = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-      if (p) {
-        return {
-          products: Array.isArray(p.products) && p.products.length ? p.products : DEF_PRODUCTS.map(x => ({ ...x })),
-          shipping: Array.isArray(p.shipping) && p.shipping.length ? p.shipping : DEF_SHIPPING.map(x => ({ ...x })),
-          copy: Object.assign({}, DEF_COPY, p.copy || {})
-        };
+      if (!filtered.length) {
+        list.innerHTML = `<p style="color:var(--ink-soft);">No products match your search.</p>`;
+        return;
       }
-    } catch (_) {}
-    return { products: DEF_PRODUCTS.map(x => ({ ...x })), shipping: DEF_SHIPPING.map(x => ({ ...x })), copy: Object.assign({}, DEF_COPY) };
-  }
 
-  let st = loadState();
-  let cart = [];
+      list.innerHTML = filtered.map(p => `
+        <article class="product-card">
+          <div class="product-media">
+            ${p.image ? `<img src="${p.image}" alt="${p.title}" />` : `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--ink-soft);font-family:'Space Mono',monospace;font-size:0.75rem;">CUTIE CORNER</div>`}
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ""}
+          </div>
+          <div class="product-cat">${p.category || "Item"}</div>
+          <h3 class="product-title">${p.title}</h3>
+          <p class="product-desc">${p.desc || ""}</p>
+          <div class="product-price-row">
+            <span class="product-price">${Number(p.price).toLocaleString()} DA</span>
+          </div>
+          <div class="product-actions">
+            <button type="button" class="btn-add-cart" data-add="${p.id}">Add to Cart</button>
+            <button type="button" class="btn-quick-order" data-quick="${p.id}">Quick Order</button>
+          </div>
+        </article>
+      `).join("");
 
-  function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (_) {} }
-  function loadOrders() { try { return JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch (_) { return []; } }
-  function saveOrders(o) { try { localStorage.setItem(ORDERS_KEY, JSON.stringify(o)); } catch (_) {} }
-        function ensureUI() {
-    document.querySelectorAll('[id*="Heart"],[class*="heart" i]').forEach(el => {
-      if (el.id !== 'ccFloatingHeartFix') el.style.display = 'none';
+      list.querySelectorAll("[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.add, false));
+      });
+      list.querySelectorAll("[data-quick]").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.quick, true));
+      });
+    }
+            function addToCart(prodId, openDrawerAfter = false) {
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return;
+      const existing = cart.find(item => item.id === prodId);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: prod.id, title: prod.title, price: Number(prod.price), qty: 1 });
+      saveCart();
+      updateCartBadge();
+      renderCart();
+      if (openDrawerAfter) openCart();
+    }
+
+    function updateCartBadge() {
+      const badge = document.getElementById("cartBadge");
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      if (badge) badge.textContent = String(totalQty);
+    }
+
+    function getShippingCost() {
+      const wilayaSelect = document.getElementById("custWilaya");
+      const typeSelect = document.getElementById("custDeliveryType");
+      if (!wilayaSelect || !typeSelect) return 0;
+      const rate = ZR_RATES[wilayaSelect.value];
+      if (!rate) return 0;
+      if (typeSelect.value === "desk") return rate.desk ?? rate.home;
+      return rate.home;
+    }
+
+    function renderCart() {
+      const itemsBox = document.getElementById("cartItemsBox");
+      const summaryBox = document.getElementById("cartSummaryBox");
+      const form = document.getElementById("checkoutForm");
+      if (!itemsBox || !summaryBox || !form) return;
+
+      if (!cart.length) {
+        itemsBox.innerHTML = `<p style="color:var(--ink-soft);font-size:0.9rem;">Your cart is empty.</p>`;
+        summaryBox.innerHTML = "";
+        form.style.display = "none";
+        return;
+      }
+
+      itemsBox.innerHTML = cart.map((item, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #f7e6ea;">
+          <div>
+            <div style="font-weight:700;font-size:0.9rem;">${item.title}</div>
+            <div style="font-family:'Space Mono',monospace;font-size:0.78rem;color:var(--ink-soft);">${item.price.toLocaleString()} DA × ${item.qty}</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" data-dec="${idx}" style="padding:2px 8px;border:1px solid #f0d6dc;border-radius:4px;">-</button>
+            <button type="button" data-inc="${idx}" style="padding:2px 8px;border:1px solid #f0d6dc;border-radius:4px;">+</button>
+          </div>
+        </div>
+      `).join("");
+
+      itemsBox.querySelectorAll("[data-dec]").forEach(b => b.addEventListener("click", () => {
+        const i = Number(b.dataset.dec);
+        cart[i].qty -= 1;
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+        saveCart(); updateCartBadge(); renderCart();
+      }));
+
+      itemsBox.querySelectorAll("[data-inc]").forEach(b => b.addEventListener("click", () => {
+        const i = Number(b.dataset.inc);
+        cart[i].qty += 1;
+        saveCart(); updateCartBadge(); renderCart();
+      }));
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = getShippingCost();
+      const total = subtotal + shipping;
+      form.style.display = "flex";
+
+      summaryBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:4px;"><span>Subtotal</span><span>${subtotal.toLocaleString()} DA</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.88rem;margin-bottom:6px;"><span>ZR Express Shipping</span><span>${shipping.toLocaleString()} DA</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;color:var(--burgundy);"><span>Total</span><span>${total.toLocaleString()} DA</span></div>
+      `;
+    }
+            function populateWilayas() {
+      const wilayaSel = document.getElementById("custWilaya");
+      const typeSel = document.getElementById("custDeliveryType");
+      if (!wilayaSel || !typeSel) return;
+
+      wilayaSel.innerHTML = Object.keys(ZR_RATES).map(w => `<option value="${w}">${w}</option>`).join("");
+      wilayaSel.value = "05 - Batna";
+
+      function syncDeliveryOptions() {
+        const rate = ZR_RATES[wilayaSel.value];
+        const deskOpt = typeSel.querySelector('option[value="stopdesk"]');
+        if (!rate || rate.desk === null) {
+          deskOpt.disabled = true;
+          deskOpt.textContent = "Stop Desk (غير متوفر لهذه الولاية)";
+          typeSel.value = "home";
+        } else {
+          deskOpt.disabled = false;
+          deskOpt.textContent = `Stop Desk / مكتب ZR Express (${rate.desk} DA)`;
+        }
+        const homeOpt = typeSel.querySelector('option[value="home"]');
+        if (rate) homeOpt.textContent = `Home Delivery / توصيل للمنزل (${rate.home} DA)`;
+        renderCart();
+      }
+
+      wilayaSel.addEventListener("change", syncDeliveryOptions);
+      typeSel.addEventListener("change", renderCart);
+      syncDeliveryOptions();
+    }
+
+    function openCart() {
+      document.getElementById("cartOverlay").style.display = "block";
+      document.getElementById("cartDrawer").style.display = "block";
+      renderCart();
+    }
+
+    function closeCart() {
+      document.getElementById("cartOverlay").style.display = "none";
+      document.getElementById("cartDrawer").style.display = "none";
+    }
+
+    document.getElementById("cartOpenBtn")?.addEventListener("click", openCart);
+    document.getElementById("footerCartBtn")?.addEventListener("click", openCart);
+    document.getElementById("cartCloseBtn")?.addEventListener("click", closeCart);
+    document.getElementById("cartOverlay")?.addEventListener("click", closeCart);
+
+    document.getElementById("searchToggleBtn")?.addEventListener("click", () => {
+      const panel = document.getElementById("searchPanel");
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) document.getElementById("searchInput")?.focus();
     });
 
-    if (!document.getElementById('ccFixStyle')) {
-      const s = document.createElement('style');
-      s.id = 'ccFixStyle';
-      s.textContent = `
-        @keyframes ccPulseH { 0%,100%{transform:translateY(0) scale(.96)} 50%{transform:translateY(-6px) scale(1.06)} }
-        #ccFloatingHeartFix{position:fixed;right:18px;bottom:20px;z-index:999990;width:52px;height:52px;border-radius:999px;background:#ffe4e6;border:1.5px solid #be123c;box-shadow:0 10px 24px rgba(190,18,60,.25);display:flex;align-items:center;justify-content:center;cursor:pointer;animation:ccPulseH 2.5s ease-in-out infinite;}
-        #ccFloatingHeartFix svg{width:24px;height:24px;fill:#be123c;}
-        #ccShopBox{max-width:1120px;margin:24px auto;padding:16px;font-family:system-ui,-apple-system,sans-serif;}
-        .cc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;}
-        .cc-card{background:#fff;border:1px solid #fecdd3;border-radius:16px;padding:16px;box-shadow:0 4px 14px rgba(0,0,0,.04);display:flex;flex-direction:column;justify-content:space-between;}
-        .cc-btn{background:#881337;color:#fff;border:none;border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;cursor:pointer;}
+    document.getElementById("searchInput")?.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("clearSearchBtn")?.addEventListener("click", () => {
+      searchQuery = "";
+      const inp = document.getElementById("searchInput");
+      if (inp) inp.value = "";
+      renderProducts();
+    });
+
+    document.getElementById("checkoutForm")?.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const wilaya = document.getElementById("custWilaya").value;
+      const dtype = document.getElementById("custDeliveryType").value === "stopdesk" ? "Stop Desk" : "Home Delivery";
+      const addr = document.getElementById("custAddress").value.trim();
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = getShippingCost();
+      const total = subtotal + shipping;
+      const itemsText = cart.map(i => `• ${i.title} × ${i.qty}`).join("<br>");
+
+      const box = document.getElementById("orderConfirmBox");
+      box.style.display = "block";
+      box.innerHTML = `
+        <strong>✅ Order Confirmed!</strong><br>
+        <strong>Client:</strong> ${name} (${phone})<br>
+        <strong>Wilaya:</strong> ${wilaya} — ${dtype}<br>
+        ${addr ? `<strong>Address:</strong> ${addr}<br>` : ""}
+        <strong>Items:</strong><br>${itemsText}<br>
+        <strong>Total:</strong> ${total.toLocaleString()} DA
       `;
-      document.head.appendChild(s);
+      cart = [];
+      saveCart();
+      updateCartBadge();
+      renderCart();
+    });
+            function checkOwnerMode() {
+      const isOwner = window.location.hash === "#owner";
+      const overlay = document.getElementById("adminOverlay");
+      if (!overlay) return;
+      if (isOwner) {
+        overlay.style.display = "block";
+        document.getElementById("adminLockBox").style.display = "block";
+        document.getElementById("adminPanelBox").style.display = "none";
+      } else {
+        overlay.style.display = "none";
+      }
     }
 
-    if (!document.getElementById('ccFloatingHeartFix')) {
-      const h = document.createElement('button');
-      h.id = 'ccFloatingHeartFix';
-      h.type = 'button';
-      h.ariaLabel = 'Heart';
-      h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>';
-      h.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-      document.body.appendChild(h);
-    }
+    window.addEventListener("hashchange", checkOwnerMode);
+    window.addEventListener("load", checkOwnerMode);
 
-    if (!document.getElementById('ccShopBox')) {
-      const wrap = document.createElement('section');
-      wrap.id = 'ccShopBox';
-      wrap.innerHTML = `
-        <div id="ccBannerFix" style="background:#881337;color:#fff;text-align:center;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:700;margin-bottom:16px;"></div>
-        <div style="text-align:center;margin-bottom:18px;">
-          <h1 id="ccTitleFix" style="margin:0;font-size:26px;font-weight:800;color:#111;"></h1>
-          <p id="ccSubFix" style="margin:6px auto 0;max-width:680px;color:#555;font-size:14px;"></p>
+    let uploadedNewImg = "";
+    document.getElementById("newProdImgFile")?.addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { uploadedNewImg = String(reader.result || ""); };
+      reader.readAsDataURL(file);
+    });
+            function renderAdminProducts() {
+      const box = document.getElementById("adminProdList");
+      if (!box) return;
+      box.innerHTML = state.products.map((p, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #f7e6ea;font-size:0.85rem;">
+          <span><strong>${p.title}</strong> — ${Number(p.price).toLocaleString()} DA (${p.category})</span>
+          <button type="button" data-del="${idx}" style="color:#b91c1c;font-weight:700;padding:2px 8px;border:none;background:none;cursor:pointer;">Delete</button>
         </div>
-        <div id="ccGridFix" class="cc-grid"></div>
-        <div id="ccCheckoutFix" style="margin-top:24px;background:#fff;border:1px solid #fecdd3;border-radius:16px;padding:16px;">
-          <h3 style="margin:0 0 12px;font-size:17px;color:#881337;">Panier & Commande ZR Express</h3>
-          <div id="ccCartListFix" style="font-size:13px;margin-bottom:12px;"></div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:10px;">
-            <input id="ccNameFix" placeholder="Nom complet" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;" />
-            <input id="ccPhoneFix" placeholder="Téléphone" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;" />
-            <select id="ccWilayaFix" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;background:#fff;"></select>
-            <select id="ccTypeFix" style="padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;background:#fff;">
-              <option value="domicile">À domicile</option>
-              <option value="stopdesk">Stop Desk</option>
-            </select>
-          </div>
-          <input id="ccAddrFix" placeholder="Adresse / Commune / Stop Desk" style="width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:8px;font-size:13px;margin-bottom:10px;" />
-          <div id="ccTotalFix" style="font-weight:800;color:#881337;margin-bottom:10px;font-size:14px;"></div>
-          <button id="ccSendOrderFix" type="button" class="cc-btn" style="padding:10px 18px;">Confirmer la commande</button>
-          <div id="ccOrderMsgFix" style="margin-top:8px;color:#065f46;font-weight:700;font-size:13px;"></div>
-        </div>
-        <footer style="margin-top:20px;background:#4c0519;color:#ffe4e6;border-radius:16px;padding:14px;font-size:12px;">
-          <strong style="color:#fff;">CUTIE CORNER</strong> — <span id="ccFootFix"></span>
-        </footer>
-      `;
-      document.body.insertBefore(wrap, document.getElementById('ccFloatingHeartFix'));
+      `).join("");
 
-      document.getElementById('ccWilayaFix').onchange = renderCart;
-      document.getElementById('ccTypeFix').onchange = renderCart;
-      document.getElementById('ccSendOrderFix').onclick = () => {
-        if (!cart.length) return alert('Ajoutez un produit.');
-        const name = document.getElementById('ccNameFix').value.trim();
-        const phone = document.getElementById('ccPhoneFix').value.trim();
-        if (!name || !phone) return alert('Nom et téléphone obligatoires.');
-        const idx = Number(document.getElementById('ccWilayaFix').value || 0);
-        const w = st.shipping[idx] || st.shipping[0];
-        const t = document.getElementById('ccTypeFix').value;
-        const ship = t === 'stopdesk' ? Number(w.stopdesk ?? w.domicile ?? 0) : Number(w.domicile ?? 0);
-        const sub = cart.reduce((a, b) => a + b.price * b.qty, 0);
-        const orders = loadOrders();
-        orders.unshift({
-          id: 'CMD-' + Date.now().toString().slice(-5),
-          date: new Date().toLocaleString('fr-DZ'),
-          name, phone, wilaya: w.wilaya,
-          type: t === 'stopdesk' ? 'Stop Desk' : 'À domicile',
-          addr: document.getElementById('ccAddrFix').value.trim(),
-          items: cart.map(x => ({ ...x })),
-          total: sub + ship
+      box.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.products.splice(Number(btn.dataset.del), 1);
+          saveState();
+          renderAdminProducts();
+          renderFilters();
+          renderProducts();
         });
-        saveOrders(orders);
-        cart = [];
-        renderCart();
-        document.getElementById('ccOrderMsgFix').textContent = 'Commande enregistrée !';
-      };
+      });
     }
 
-    renderAll();
-  }
+    document.getElementById("adminCloseBtn")?.addEventListener("click", () => {
+      document.getElementById("adminOverlay").style.display = "none";
+      window.location.hash = "";
+    });
 
-  function shipCost() {
-    if (!cart.length) return 0;
-    const idx = Number(document.getElementById('ccWilayaFix')?.value || 0);
-    const w = st.shipping[idx] || st.shipping[0];
-    const t = document.getElementById('ccTypeFix')?.value || 'domicile';
-    return t === 'stopdesk' ? Number(w?.stopdesk ?? w?.domicile ?? 0) : Number(w?.domicile ?? 0);
-  }
+    document.getElementById("adminUnlockBtn")?.addEventListener("click", () => {
+      const pin = document.getElementById("adminPinInput")?.value.trim();
+      if (pin === (state.adminPin || "1234")) {
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminPanelBox").style.display = "block";
+        const hTitle = document.getElementById("editHeroTitle");
+        const hDesc = document.getElementById("editHeroDesc");
+        const promo = document.getElementById("editPromoText");
+        if (hTitle) hTitle.value = state.heroTitle || "";
+        if (hDesc) hDesc.value = state.heroDesc || "";
+        if (promo) promo.value = state.promoText || "";
+        renderAdminProducts();
+      } else {
+        alert("Wrong PIN!");
+      }
+    });
 
-  function renderCart() {
-    const box = document.getElementById('ccCartListFix');
-    const tot = document.getElementById('ccTotalFix');
-    if (!box || !tot) return;
-    const sub = cart.reduce((a, b) => a + b.price * b.qty, 0);
-    const sh = shipCost();
-    box.innerHTML = cart.length
-      ? cart.map((it, i) => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #f3f4f6;"><span>${it.name} ×${it.qty}</span><span><b>${it.price * it.qty} DA</b> <button type="button" onclick="window.__ccRm(${i})" style="color:#b91c1c;background:none;border:none;cursor:pointer;font-weight:700;">✕</button></span></div>`).join('')
-      : '<span style="color:#777;">Panier vide</span>';
-    tot.textContent = `Articles: ${sub} DA | Livraison: ${sh} DA | Total: ${sub + sh} DA`;
-  }
+    document.getElementById("saveTextsBtn")?.addEventListener("click", () => {
+      const hTitle = document.getElementById("editHeroTitle")?.value.trim();
+      const hDesc = document.getElementById("editHeroDesc")?.value.trim();
+      const promo = document.getElementById("editPromoText")?.value.trim();
+      if (hTitle) state.heroTitle = hTitle;
+      if (hDesc) state.heroDesc = hDesc;
+      if (promo) state.promoText = promo;
+      saveState();
+      const elTitle = document.getElementById("heroTitle");
+      const elDesc = document.getElementById("heroDesc");
+      const elPromo = document.getElementById("promoText");
+      if (elTitle) elTitle.textContent = state.heroTitle;
+      if (elDesc) elDesc.textContent = state.heroDesc;
+      if (elPromo) elPromo.textContent = state.promoText;
+      alert("Texts updated successfully!");
+    });
+            document.getElementById("addProdBtn")?.addEventListener("click", () => {
+      const title = document.getElementById("newProdTitle").value.trim();
+      const price = Number(document.getElementById("newProdPrice").value);
+      const category = document.getElementById("newProdCat").value.trim() || "Keychains";
+      const badge = document.getElementById("newProdBadge").value.trim();
+      const desc = document.getElementById("newProdDesc").value.trim();
+      if (!title || !price) return alert("Enter product name and price.");
 
-  window.__ccRm = (i) => { cart.splice(i, 1); renderCart(); };
+      state.products.unshift({
+        id: "prod-" + Date.now(),
+        title,
+        price,
+        category,
+        badge,
+        desc,
+        image: uploadedNewImg
+      });
+      saveState();
+      uploadedNewImg = "";
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdDesc").value = "";
+      document.getElementById("newProdImgFile").value = "";
+      renderAdminProducts();
+      renderFilters();
+      renderProducts();
+      alert("Product added successfully!");
+    });
 
-  function renderAll() {
-    document.getElementById('ccBannerFix').textContent = st.copy.banner;
-    document.getElementById('ccTitleFix').textContent = st.copy.heroTitle;
-    document.getElementById('ccSubFix').textContent = st.copy.heroSubtitle;
-    document.getElementById('ccFootFix').textContent = st.copy.footerDesc;
+    function buildExportHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const scriptEl = clone.querySelector("script");
+      if (scriptEl) {
+        scriptEl.textContent = scriptEl.textContent.replace(
+          /const DEFAULT_STATE = \{[\s\S]*?\n    \};/,
+          "const DEFAULT_STATE = " + JSON.stringify(state, null, 6) + ";"
+        );
+      }
+      return "<!DOCTYPE html>\n" + clone.outerHTML;
+    }
 
-    const sel = document.getElementById('ccWilayaFix');
-    const cur = sel.value;
-    sel.innerHTML = st.shipping.map((s, i) => `<option value="${i}">${s.wilaya} (Dom: ${s.domicile ?? '—'} | Desk: ${s.stopdesk ?? '—'})</option>`).join('');
-    if (cur && st.shipping[cur]) sel.value = cur;
+    document.getElementById("exportHtmlBtn")?.addEventListener("click", () => {
+      const blob = new Blob([buildExportHtml()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
 
-    const grid = document.getElementById('ccGridFix');
-    grid.innerHTML = st.products.map(p => `
-      <div class="cc-card">
-        <div>
-          <div style="font-size:11px;font-weight:700;color:#9f1239;background:#fff1f2;display:inline-block;padding:2px 8px;border-radius:99px;margin-bottom:8px;">${p.category || 'Accessoire'}</div>
-          <div style="font-weight:800;font-size:15px;color:#111;">${p.name}</div>
-          <div style="font-size:12px;color:#666;margin-top:4px;">${p.desc || ''}</div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid #ffe4e6;">
-          <strong style="color:#881337;">${Number(p.price || 0)} DA</strong>
-          <button type="button" class="cc-btn" onclick="window.__ccAdd('${p.id}')">Ajouter</button>
-        </div>
-      </div>
-    `).join('');
+    document.getElementById("copyHtmlBtn")?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(buildExportHtml());
+        alert("Full HTML copied to clipboard!");
+      } catch {
+        alert("Use Download Updated HTML instead.");
+      }
+    });
 
+    renderMarquee();
+    renderFilters();
+    renderProducts();
+    populateWilayas();
+    updateCartBadge();
     renderCart();
-  }
-
-  window.__ccAdd = (id) => {
-    const p = st.products.find(x => x.id === id);
-    if (!p) return;
-    const f = cart.find(x => x.id === id);
-    if (f) f.qty += 1;
-    else cart.push({ id: p.id, name: p.name, price: Number(p.price || 0), qty: 1 });
-    renderCart();
-  };
-
-  function openOwner() {
-    if (prompt('Code PIN (#owner):') !== PIN) return alert('PIN incorrect');
-    let m = document.getElementById('ccOwnerFixModal');
-    if (!m) {
-      m = document.createElement('div');
-      m.id = 'ccOwnerFixModal';
-      m.style.cssText = 'position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px;font-family:system-ui,-apple-system,sans-serif;';
-      document.body.appendChild(m);
-    }
-    m.style.display = 'flex';
-    m.innerHTML = `
-      <div style="background:#fff;width:100%;max-width:720px;max-height:88vh;overflow:auto;border-radius:16px;padding:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:8px;margin-bottom:12px;">
-          <b style="color:#881337;">Gestion Cutie Corner (#owner)</b>
-          <button type="button" onclick="document.getElementById('ccOwnerFixModal').style.display='none'" style="border:none;background:#eee;border-radius:8px;padding:4px 10px;cursor:pointer;">✕</button>
-        </div>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
-          <button type="button" class="cc-btn" onclick="window.__ccTab('orders')">Commandes</button>
-          <button type="button" class="cc-btn" onclick="window.__ccTab('prod')">Produits</button>
-          <button type="button" class="cc-btn" onclick="window.__ccTab('ship')">Livraison</button>
-          <button type="button" class="cc-btn" onclick="window.__ccTab('txt')">Textes</button>
-        </div>
-        <div id="ccOwnerBodyFix"></div>
-      </div>
-    `;
-    window.__ccTab('orders');
-  }
-
-  window.__ccTab = (t) => {
-    const b = document.getElementById('ccOwnerBodyFix');
-    if (t === 'orders') {
-      const ord = loadOrders();
-      b.innerHTML = `<button type="button" onclick="localStorage.setItem('${ORDERS_KEY}','[]');window.__ccTab('orders')" style="margin-bottom:8px;background:#fee2e2;color:#991b1b;border:none;padding:5px 10px;border-radius:8px;cursor:pointer;">Vider</button>` +
-        (ord.length ? ord.map(o => `<div style="border:1px solid #e5e7eb;border-radius:10px;padding:8px;margin-bottom:6px;font-size:12px;"><b>${o.id}</b> — ${o.name} (${o.phone}) — <b>${o.total} DA</b><br>${o.wilaya} • ${o.type} ${o.addr ? '• ' + o.addr : ''}<br>${o.items.map(i => i.name + ' x' + i.qty).join(', ')}</div>`).join('') : 'Aucune commande.');
-    } else if (t === 'prod') {
-      b.innerHTML = `
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
-          <input id="ccNPName" placeholder="Nom produit" style="padding:6px;border:1px solid #ccc;border-radius:8px;" />
-          <input id="ccNPPrice" type="number" placeholder="Prix DA" style="width:90px;padding:6px;border:1px solid #ccc;border-radius:8px;" />
-          <button type="button" class="cc-btn" onclick="const n=document.getElementById('ccNPName').value.trim(),pr=Number(document.getElementById('ccNPPrice').value||0);if(n){st.products.push({id:'p'+Date.now(),name:n,category:'Accessoire',price:pr,desc:''});saveState();renderAll();window.__ccTab('prod');}">+ Ajouter</button>
-        </div>
-        ${st.products.map((p, i) => `<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px;"><input id="ccPN${i}" value="${p.name}" style="flex:1;padding:6px;border:1px solid #ccc;border-radius:8px;" /><input id="ccPP${i}" type="number" value="${p.price}" style="width:90px;padding:6px;border:1px solid #ccc;border-radius:8px;" /><button type="button" onclick="st.products.splice(${i},1);saveState();renderAll();window.__ccTab('prod');" style="background:#fee2e2;color:#991b1b;border:none;padding:6px 8px;border-radius:8px;cursor:pointer;">✕</button></div>`).join('')}
-        <button type="button" class="cc-btn" style="background:#065f46;margin-top:6px;" onclick="st.products.forEach((p,i)=>{p.name=document.getElementById('ccPN'+i).value;p.price=Number(document.getElementById('ccPP'+i).value||0);});saveState();renderAll();alert('Enregistré');">Sauvegarder</button>
-      `;
-    } else if (t === 'ship') {
-      b.innerHTML = `<div style="max-height:260px;overflow:auto;">` +
-        st.shipping.map((s, i) => `<div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:6px;font-size:12px;margin-bottom:4px;"><span>${s.wilaya}</span><input id="ccSD${i}" type="number" value="${s.domicile ?? ''}" placeholder="Dom" style="width:70px;padding:3px;" /><input id="ccSK${i}" type="number" value="${s.stopdesk ?? ''}" placeholder="Desk" style="width:70px;padding:3px;" /></div>`).join('') +
-        `</div><button type="button" class="cc-btn" style="background:#065f46;margin-top:8px;" onclick="st.shipping.forEach((s,i)=>{const d=document.getElementById('ccSD'+i).value.trim(),k=document.getElementById('ccSK'+i).value.trim();s.domicile=d===''?null:Number(d);s.stopdesk=k===''?null:Number(k);});saveState();renderAll();alert('Tarifs mis à jour');">Sauvegarder</button>`;
-    } else {
-      b.innerHTML = `
-        <input id="ccTB" value="${st.copy.banner}" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:8px;margin-bottom:6px;" />
-        <input id="ccTH" value="${st.copy.heroTitle}" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:8px;margin-bottom:6px;" />
-        <textarea id="ccTS" rows="2" style="width:100%;padding:6px;border:1px solid #ccc;border-radius:8px;margin-bottom:6px;">${st.copy.heroSubtitle}</textarea>
-        <button type="button" class="cc-btn" style="background:#065f46;" onclick="st.copy.banner=document.getElementById('ccTB').value;st.copy.heroTitle=document.getElementById('ccTH').value;st.copy.heroSubtitle=document.getElementById('ccTS').value;saveState();renderAll();alert('Textes mis à jour');">Sauvegarder</button>
-      `;
-    }
-  };
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureUI);
-  else ensureUI();
-  setTimeout(ensureUI, 200);
-  if ((location.hash || '').toLowerCase() === '#owner') setTimeout(openOwner, 250);
-  window.addEventListener('hashchange', () => { if ((location.hash || '').toLowerCase() === '#owner') openOwner(); });
-})();
-</script>
-  
+  </script>
 </body>
 </html>
