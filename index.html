@@ -1707,3 +1707,117 @@ document.addEventListener("DOMContentLoaded", () => {
   openOwnerIfHash();
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const box = document.querySelector("#adminPanelBox, #adminModal .modal, .admin-modal, #adminOverlay > div") || document.body;
+  if (document.getElementById("ccTabsBar")) return;
+
+  const bar = document.createElement("div");
+  bar.id = "ccTabsBar";
+  bar.style.cssText = "display:flex;gap:8px;margin:10px 0 12px;";
+  bar.innerHTML = `
+    <button type="button" id="ccTabProd" style="flex:1;padding:8px;border-radius:8px;border:1px solid #5b0e20;background:#5b0e20;color:#fff;font-weight:700;">المنتجات</button>
+    <button type="button" id="ccTabUi" style="flex:1;padding:8px;border-radius:8px;border:1px solid #5b0e20;background:#fff;color:#5b0e20;font-weight:700;">اللوغو والواجهة</button>
+  `;
+
+  box.prepend(bar);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const bar = document.getElementById("ccTabsBar");
+  if (!bar || document.getElementById("ccUiPane")) return;
+
+  const pane = document.createElement("div");
+  pane.id = "ccUiPane";
+  pane.style.cssText = "display:none;border:1px solid #f2dce2;border-radius:10px;padding:12px;margin-bottom:12px;background:#fff9fa;";
+  pane.innerHTML = `
+    <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:4px;">اللوغو (صورة)</label>
+    <input type="file" id="ccLogoFile" accept="image/*" style="width:100%;margin-bottom:10px;" />
+    <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:4px;">اسم الماركة</label>
+    <input type="text" id="ccBrandName" placeholder="Cutie Corner" style="width:100%;padding:8px;border:1px solid #e5c6ce;border-radius:8px;margin-bottom:10px;" />
+    <label style="display:block;font-size:0.84rem;font-weight:700;margin-bottom:4px;">عبارة الواجهة</label>
+    <input type="text" id="ccHeroText" placeholder="اكتب عبارة الواجهة..." style="width:100%;padding:8px;border:1px solid #e5c6ce;border-radius:8px;" />
+  `;
+
+  bar.insertAdjacentElement("afterend", pane);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const pane = document.getElementById("ccUiPane");
+  const tabProd = document.getElementById("ccTabProd");
+  const tabUi = document.getElementById("ccTabUi");
+  if (!pane || !tabProd || !tabUi || document.getElementById("ccSaveUiBtn")) return;
+
+  const saveBtn = document.createElement("button");
+  saveBtn.type = "button";
+  saveBtn.id = "ccSaveUiBtn";
+  saveBtn.textContent = "حفظ اللوغو والواجهة";
+  saveBtn.style.cssText = "width:100%;margin-top:10px;padding:9px;border:none;border-radius:8px;background:#5b0e20;color:#fff;font-weight:700;";
+  pane.appendChild(saveBtn);
+
+  const prodSection = document.getElementById("adminProdList")?.parentElement || null;
+
+  tabProd.addEventListener("click", () => {
+    pane.style.display = "none";
+    if (prodSection) prodSection.style.display = "";
+  });
+
+  tabUi.addEventListener("click", () => {
+    pane.style.display = "block";
+    if (prodSection) prodSection.style.display = "none";
+  });
+
+  saveBtn.addEventListener("click", () => {
+    const brand = document.getElementById("ccBrandName")?.value.trim() || "";
+    const hero = document.getElementById("ccHeroText")?.value.trim() || "";
+    const file = document.getElementById("ccLogoFile")?.files?.[0];
+    const applyAll = (logoUrl) => {
+      if (logoUrl) document.querySelectorAll("header img, .brand-logo img, #brandLogoImg").forEach(i => { i.src = logoUrl; });
+      if (brand) document.querySelectorAll("[data-brand-name], .brand-name, #brandNameText").forEach(e => { e.textContent = brand; });
+      if (hero) document.querySelectorAll("[data-hero-title], .hero h1, .hero h2").forEach(e => { e.textContent = hero; });
+      alert("تم الحفظ وتطبيق التعديلات");
+    };
+    if (file) {
+      const r = new FileReader();
+      r.onload = () => applyAll(r.result);
+      r.readAsDataURL(file);
+    } else {
+      applyAll("");
+    }
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const KEY = "cc_saved_owner_ui_v1";
+  const applySaved = (d) => {
+    if (!d) return;
+    if (d.logo) document.querySelectorAll("header img, .brand-logo img, #brandLogoImg").forEach(i => { i.src = d.logo; });
+    if (d.brand) document.querySelectorAll("[data-brand-name], .brand-name, #brandNameText").forEach(e => { e.textContent = d.brand; });
+    if (d.hero) document.querySelectorAll("[data-hero-title], .hero h1, .hero h2").forEach(e => { e.textContent = d.hero; });
+  };
+
+  try { applySaved(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) {}
+
+  document.getElementById("ccSaveUiBtn")?.addEventListener("click", () => {
+    const prev = (() => { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } })();
+    const brand = document.getElementById("ccBrandName")?.value.trim() || prev.brand || "";
+    const hero = document.getElementById("ccHeroText")?.value.trim() || prev.hero || "";
+    const file = document.getElementById("ccLogoFile")?.files?.[0];
+    const saveNow = (logo) => {
+      const next = { logo: logo || prev.logo || "", brand, hero };
+      localStorage.setItem(KEY, JSON.stringify(next));
+      applySaved(next);
+    };
+    if (file) {
+      const r = new FileReader();
+      r.onload = () => saveNow(r.result);
+      r.readAsDataURL(file);
+    } else {
+      saveNow("");
+    }
+  });
+});
+</script>
