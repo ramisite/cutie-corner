@@ -1882,4 +1882,728 @@
   document.body.appendChild(btn);
 })();
         </script>
-        
+        <!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CUTIE CORNER — Keychains, Accessoires & Cadeaux Mignons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: {
+            rosebrand: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 600: '#e11d48', 700: '#be123c', 800: '#9f1239', 900: '#881337' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    @keyframes ccFloatHeart {
+      0% { transform: translateY(0) scale(0.95); opacity: 0.92; }
+      50% { transform: translateY(-7px) scale(1.06); opacity: 1; }
+      100% { transform: translateY(0) scale(0.95); opacity: 0.92; }
+    }
+    #ccFloatingHeart {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 99990;
+      width: 50px;
+      height: 50px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, #ffffff, #ffe4e6);
+      border: 1.5px solid rgba(190, 18, 60, 0.25);
+      box-shadow: 0 10px 26px rgba(190, 18, 60, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: ccFloatHeart 2.6s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #ccFloatingHeart svg { width: 24px; height: 24px; fill: #be123c; }
+    .cc-mini-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 99995;
+      color: #be123c;
+      font-size: 16px;
+      transition: transform 0.75s ease-out, opacity 0.75s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-rose-50/40 text-stone-900 antialiased">
+
+  <div id="ccTopBanner" class="bg-rose-900 text-white text-center text-xs sm:text-sm py-2 px-3 font-medium">
+    LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿
+  </div>
+
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-rose-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="ccMenuBtn" type="button" class="p-2 rounded-lg hover:bg-rose-50 text-stone-700" aria-label="Menu">☰</button>
+        <div class="w-10 h-10 rounded-full bg-rose-100 border border-rose-200 flex items-center justify-center font-extrabold text-rose-800 text-xs">CC</div>
+        <div>
+          <div class="font-extrabold tracking-tight text-rose-900 text-base leading-none">CUTIE CORNER</div>
+          <div class="text-[11px] text-stone-500 mt-0.5">Keychains • Bricks • Accessoires</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <input id="ccSearchInput" type="search" placeholder="Rechercher..." class="hidden sm:block w-48 px-3 py-1.5 text-sm rounded-full border border-rose-200 focus:outline-none focus:border-rose-700" />
+        <button id="ccOpenCartBtn" type="button" class="px-4 py-2 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-sm flex items-center gap-2">
+          <span>Panier</span>
+          <span id="ccCartCount" class="bg-rose-800 text-white text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+    <div id="ccMobileMenu" class="hidden border-t border-rose-100 bg-white px-4 py-3 space-y-2 text-sm">
+      <input id="ccMobileSearchInput" type="search" placeholder="Rechercher un produit..." class="w-full px-3 py-2 rounded-xl border border-rose-200" />
+      <div class="flex gap-4 pt-1 font-medium text-rose-900">
+        <a href="#collection">Collection</a>
+        <a href="#footer">Livraison ZR Express</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="max-w-6xl mx-auto px-4 pt-10 pb-8 text-center">
+    <p class="text-xs font-bold tracking-widest uppercase text-rose-800 mb-2">
+      KEYCHAINS • COUPLE SETS • BRICKS & MINIATURES
+    </p>
+    <h1 id="ccHeroTitle" class="text-3xl sm:text-5xl font-extrabold text-stone-900 max-w-3xl mx-auto leading-tight">
+      Des petits détails qui font toute la différence.
+    </h1>
+    <p id="ccHeroSubtitle" class="mt-4 text-stone-600 max-w-2xl mx-auto text-sm sm:text-base">
+      Porte-clés couple, figurines bricks, casques miniatures et motos collectors livrés sur les 58 wilayas avec ZR Express.
+    </p>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+      <a href="#collection" class="px-6 py-3 rounded-full bg-rose-800 hover:bg-rose-900 text-white font-bold text-sm shadow">
+        VOIR TOUS LES PRODUITS
+      </a>
+      <a href="#footer" class="px-6 py-3 rounded-full bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-sm">
+        TARIFS LIVRAISON
+      </a>
+    </div>
+  </section>
+
+  <main id="collection" class="max-w-6xl mx-auto px-4 py-8">
+    <div class="text-center mb-8">
+      <h2 id="ccCollectionTitle" class="text-2xl sm:text-3xl font-extrabold text-stone-900">Notre Collection</h2>
+      <p id="ccCollectionSub" class="text-stone-500 text-sm mt-1">Choisis tes articles préférés et valide ta commande en quelques secondes.</p>
+    </div>
+    <div id="ccProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- Cart & Checkout Modal -->
+  <div id="ccCartModal" class="fixed inset-0 z-50 hidden bg-black/60 p-4 items-center justify-center overflow-y-auto">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-5 shadow-2xl my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3 mb-4">
+        <h3 class="font-extrabold text-lg text-rose-900">Votre Panier & Commande</h3>
+        <button id="ccCloseCartBtn" type="button" class="w-8 h-8 rounded-full bg-stone-100 font-bold">✕</button>
+      </div>
+      <div id="ccCartItems" class="space-y-2 mb-4 text-sm"></div>
+
+      <form id="ccOrderForm" class="space-y-3 border-t pt-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input id="ccClientName" type="text" required placeholder="Nom complet" class="px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+          <input id="ccClientPhone" type="tel" required placeholder="Téléphone (05/06/07...)" class="px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <select id="ccWilayaSelect" class="px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white"></select>
+          <select id="ccDeliveryType" class="px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white">
+            <option value="domicile">À domicile</option>
+            <option value="stopdesk">Stop Desk</option>
+          </select>
+        </div>
+        <input id="ccAddressInput" type="text" placeholder="Adresse / Commune / Stop Desk" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-sm" />
+
+        <div class="bg-rose-50 rounded-xl p-3 text-sm space-y-1">
+          <div class="flex justify-between"><span>Sous-total articles :</span><strong id="ccSubtotalText">0 DA</strong></div>
+          <div class="flex justify-between"><span>Livraison ZR Express :</span><strong id="ccShippingText">0 DA</strong></div>
+          <div class="flex justify-between text-base font-extrabold text-rose-900 border-t border-rose-200 pt-1">
+            <span>Total à payer :</span><span id="ccTotalText">0 DA</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl bg-rose-800 hover:bg-rose-900 text-white font-bold text-sm">
+          Confirmer la commande
+        </button>
+      </form>
+      <div id="ccOrderSuccess" class="hidden mt-3 p-3 rounded-xl bg-emerald-50 text-emerald-800 text-sm font-semibold"></div>
+    </div>
+  </div>
+
+  <footer id="footer" class="bg-rose-950 text-rose-100 mt-14 py-10 px-4">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <div class="font-extrabold text-xl text-white mb-2">CUTIE CORNER</div>
+        <p id="ccFooterDesc" class="text-sm text-rose-200/90">
+          Boutique d'accessoires, porte-clés couple, bricks et miniatures avec livraison ZR Express sur les wilayas.
+        </p>
+        <p class="text-xs text-rose-300/80 mt-4">© 2026 Cutie Corner. Tous droits réservés.</p>
+      </div>
+      <div class="bg-rose-900/60 rounded-2xl p-4">
+        <div class="font-bold text-white text-sm mb-2">Aperçu Tarifs Livraison ZR Express (DA)</div>
+        <div id="ccShippingPreview" class="max-h-48 overflow-y-auto text-xs space-y-1 pr-1"></div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="ccFloatingHeart" type="button" title="Cutie Corner" aria-label="Heart">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  </button>
+  <script>
+(function () {
+  const OWNER_PIN = '1234';
+  const STORE_KEY = 'cc_store_state_v1';
+  const ORDERS_KEY = 'cc_local_orders_v1';
+
+  const DEFAULT_PRODUCTS = [
+    { id: 'p1', name: 'Porte-Clé Casque KMD Helmet', category: 'Keychains', price: 950, desc: 'Porte-clés casque moto miniature KMD finition mate et visière irisée.' },
+    { id: 'p2', name: 'Miniature Moto Kanasaki Ninja H2R', category: 'Miniatures', price: 2400, desc: 'Modèle réduit détaillé moto sport noire et verte avec béquille.' },
+    { id: 'p3', name: 'Duo Porte-Clés Requin Rose & Bleu', category: 'Couple Sets', price: 1400, desc: 'Coffret duo porte-clés requin rose et bleu avec plaque brick assortie.' },
+    { id: 'p4', name: 'Bricks Hello Kitty W2601', category: 'Bricks', price: 1600, desc: 'Figurine mini-briques à assembler Hello Kitty avec boîte.' },
+    { id: 'p5', name: 'Duo Porte-Clés Batman & Catwoman', category: 'Couple Sets', price: 1450, desc: 'Paire de porte-clés figurines Batman et Catwoman pour duo.' }
+  ];
+
+  const DEFAULT_SHIPPING = [
+    { wilaya: '01 - Adrar', domicile: 1400, stopdesk: 980 },
+    { wilaya: '02 - Chlef', domicile: 800, stopdesk: 530 },
+    { wilaya: '03 - Laghouat', domicile: 950, stopdesk: 680 },
+    { wilaya: '04 - Oum El Bouaghi', domicile: 700, stopdesk: 530 },
+    { wilaya: '05 - Batna', domicile: 500, stopdesk: 380 },
+    { wilaya: '06 - Bejaia', domicile: 750, stopdesk: 530 },
+    { wilaya: '07 - Biskra', domicile: 800, stopdesk: 580 },
+    { wilaya: '08 - Bechar', domicile: 1100, stopdesk: 730 },
+    { wilaya: '09 - Blida', domicile: 750, stopdesk: 530 },
+    { wilaya: '10 - Bouira', domicile: 750, stopdesk: 530 },
+    { wilaya: '11 - Tamanrasset', domicile: 1600, stopdesk: 1130 },
+    { wilaya: '12 - Tebessa', domicile: 800, stopdesk: 530 },
+    { wilaya: '13 - Tlemcen', domicile: 950, stopdesk: 630 },
+    { wilaya: '14 - Tiaret', domicile: 800, stopdesk: 530 },
+    { wilaya: '15 - Tizi Ouzou', domicile: 800, stopdesk: 530 },
+    { wilaya: '16 - Alger', domicile: 600, stopdesk: 530 },
+    { wilaya: '17 - Djelfa', domicile: 950, stopdesk: 680 },
+    { wilaya: '18 - Jijel', domicile: 800, stopdesk: 530 },
+    { wilaya: '19 - Setif', domicile: 750, stopdesk: 530 },
+    { wilaya: '20 - Saida', domicile: 800, stopdesk: 580 },
+    { wilaya: '21 - Skikda', domicile: 750, stopdesk: 530 },
+    { wilaya: '22 - Sidi Bel Abbes', domicile: 800, stopdesk: 530 },
+    { wilaya: '23 - Annaba', domicile: 750, stopdesk: 530 },
+    { wilaya: '24 - Guelma', domicile: 750, stopdesk: 530 },
+    { wilaya: '25 - Constantine', domicile: 750, stopdesk: 530 },
+    { wilaya: '26 - Medea', domicile: 800, stopdesk: 530 },
+    { wilaya: '27 - Mostaganem', domicile: 800, stopdesk: 530 },
+    { wilaya: '28 - M\'Sila', domicile: 800, stopdesk: 580 },
+    { wilaya: '29 - Mascara', domicile: 800, stopdesk: 530 },
+    { wilaya: '30 - Ouargla', domicile: 950, stopdesk: 680 },
+    { wilaya: '31 - Oran', domicile: 800, stopdesk: 530 },
+    { wilaya: '32 - El Bayadh', domicile: 1100, stopdesk: 680 },
+    { wilaya: '34 - Bordj Bou Arreridj', domicile: 750, stopdesk: 530 },
+    { wilaya: '35 - Boumerdes', domicile: 750, stopdesk: 530 },
+    { wilaya: '36 - El Tarf', domicile: 750, stopdesk: 530 },
+    { wilaya: '38 - Tissemsilt', domicile: 800, stopdesk: 530 },
+    { wilaya: '39 - El Oued', domicile: 950, stopdesk: 680 },
+    { wilaya: '40 - Khenchela', domicile: 600, stopdesk: 530 },
+    { wilaya: '41 - Souk Ahras', domicile: 700, stopdesk: 530 },
+    { wilaya: '42 - Tipaza', domicile: 800, stopdesk: 530 },
+    { wilaya: '43 - Mila', domicile: 700, stopdesk: 530 },
+    { wilaya: '44 - Ain Defla', domicile: 800, stopdesk: 530 },
+    { wilaya: '45 - Naama', domicile: 1100, stopdesk: 680 },
+    { wilaya: '46 - Ain Temouchent', domicile: 800, stopdesk: 530 },
+    { wilaya: '47 - Ghardaia', domicile: 950, stopdesk: 680 },
+    { wilaya: '48 - Relizane', domicile: 800, stopdesk: 530 },
+    { wilaya: '49 - Timimoun', domicile: 1400, stopdesk: 980 },
+    { wilaya: '51 - Ouled Djellal', domicile: 950, stopdesk: 580 },
+    { wilaya: '52 - Beni Abbes', domicile: 1200, stopdesk: 980 },
+    { wilaya: '53 - In Salah', domicile: 1600, stopdesk: 1130 },
+    { wilaya: '54 - In Guezzan', domicile: 1600, stopdesk: null },
+    { wilaya: '55 - Touggourt', domicile: 950, stopdesk: 680 },
+    { wilaya: '57 - El Meghaier', domicile: 950, stopdesk: null },
+    { wilaya: '58 - El Menia', domicile: 1000, stopdesk: 680 }
+  ];
+
+  const DEFAULT_COPY = {
+    banner: 'LIVRAISON 58 WILAYAS AVEC ZR EXPRESS • PAIEMENT À LA RÉCEPTION 🇩🇿',
+    heroTitle: 'Des petits détails qui font toute la différence.',
+    heroSubtitle: 'Porte-clés couple, figurines bricks, casques miniatures et motos collectors livrés sur les 58 wilayas avec ZR Express.',
+    collectionTitle: 'Notre Collection',
+    collectionSub: 'Choisis tes articles préférés et valide ta commande en quelques secondes.',
+    footerDesc: 'Boutique d\'accessoires, porte-clés couple, bricks et miniatures avec livraison ZR Express sur les wilayas.'
+  };
+
+  function loadStoreState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return {
+          products: Array.isArray(parsed.products) && parsed.products.length ? parsed.products : [...DEFAULT_PRODUCTS],
+          shipping: Array.isArray(parsed.shipping) && parsed.shipping.length ? parsed.shipping : DEFAULT_SHIPPING.map(x => ({ ...x })),
+          copy: Object.assign({}, DEFAULT_COPY, parsed.copy || {})
+        };
+      }
+    } catch (_) {}
+    return {
+      products: [...DEFAULT_PRODUCTS],
+      shipping: DEFAULT_SHIPPING.map(x => ({ ...x })),
+      copy: Object.assign({}, DEFAULT_COPY)
+    };
+  }
+
+  let state = loadStoreState();
+  let cart = [];
+
+  function saveStoreState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  function loadOrders() {
+    try {
+      const arr = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]');
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveOrders(list) {
+    try {
+      localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function applyCopy() {
+    const c = state.copy;
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('ccTopBanner', c.banner);
+    setTxt('ccHeroTitle', c.heroTitle);
+    setTxt('ccHeroSubtitle', c.heroSubtitle);
+    setTxt('ccCollectionTitle', c.collectionTitle);
+    setTxt('ccCollectionSub', c.collectionSub);
+    setTxt('ccFooterDesc', c.footerDesc);
+  }
+
+  function renderProducts(filterText = '') {
+    const grid = document.getElementById('ccProductsGrid');
+    if (!grid) return;
+    const q = filterText.trim().toLowerCase();
+    const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q) || (p.category || '').toLowerCase().includes(q));
+
+    grid.innerHTML = list.map(p => `
+      <div class="bg-white rounded-2xl border border-rose-100 p-5 shadow-sm flex flex-col justify-between">
+        <div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-50 text-rose-800 mb-3">
+            ${p.category || 'Accessoire'}
+          </span>
+          <h3 class="font-extrabold text-base text-stone-900">${p.name}</h3>
+          <p class="text-xs text-stone-500 mt-1.5 leading-relaxed">${p.desc || ''}</p>
+        </div>
+        <div class="mt-5 pt-3 border-t border-rose-50 flex items-center justify-between gap-2">
+          <span class="font-extrabold text-rose-900 text-base">${Number(p.price || 0)} DA</span>
+          <button type="button" data-add-id="${p.id}" class="ccAddBtn px-4 py-2 rounded-xl bg-rose-800 hover:bg-rose-900 text-white text-xs font-bold">
+            Ajouter au panier
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+    grid.querySelectorAll('.ccAddBtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const prod = state.products.find(x => x.id === btn.dataset.addId);
+        if (!prod) return;
+        const found = cart.find(item => item.id === prod.id);
+        if (found) found.qty += 1;
+        else cart.push({ id: prod.id, name: prod.name, price: Number(prod.price || 0), qty: 1 });
+        updateCartUI();
+        openCartModal();
+      });
+    });
+  }
+
+  function renderWilayasAndPreview() {
+    const sel = document.getElementById('ccWilayaSelect');
+    const prev = document.getElementById('ccShippingPreview');
+    if (sel) {
+      const currentVal = sel.value;
+      sel.innerHTML = state.shipping.map((s, idx) => `<option value="${idx}">${s.wilaya}</option>`).join('');
+      if (currentVal && state.shipping[currentVal]) sel.value = currentVal;
+    }
+    if (prev) {
+      prev.innerHTML = state.shipping.map(s => {
+        const dom = s.domicile != null ? `${s.domicile} DA` : '—';
+        const desk = s.stopdesk != null ? `${s.stopdesk} DA` : '—';
+        return `<div class="flex justify-between border-b border-rose-800/60 pb-1"><span>${s.wilaya}</span><span>Dom: <b>${dom}</b> | Desk: <b>${desk}</b></span></div>`;
+      }).join('');
+    }
+  }
+
+  function getShippingPrice() {
+    const sel = document.getElementById('ccWilayaSelect');
+    const typeSel = document.getElementById('ccDeliveryType');
+    const row = state.shipping[Number(sel ? sel.value : 0)] || state.shipping[0];
+    if (!row) return 0;
+    if (typeSel && typeSel.value === 'stopdesk') {
+      return row.stopdesk != null ? Number(row.stopdesk) : Number(row.domicile || 0);
+    }
+    return row.domicile != null ? Number(row.domicile) : 0;
+  }
+
+  function updateCartUI() {
+    const count = cart.reduce((acc, i) => acc + i.qty, 0);
+    const badge = document.getElementById('ccCartCount');
+    if (badge) badge.textContent = String(count);
+
+    const box = document.getElementById('ccCartItems');
+    const sub = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+    const ship = cart.length ? getShippingPrice() : 0;
+    const total = sub + ship;
+
+    if (box) {
+      box.innerHTML = cart.length ? cart.map((item, idx) => `
+        <div class="flex items-center justify-between bg-stone-50 px-3 py-2 rounded-xl">
+          <div>
+            <div class="font-bold text-stone-800">${item.name}</div>
+            <div class="text-xs text-stone-500">${item.price} DA × ${item.qty}</div>
+          </div>
+          <button type="button" data-rm="${idx}" class="ccRmItem text-xs text-rose-700 font-bold px-2 py-1">Retirer</button>
+        </div>
+      `).join('') : '<div class="text-stone-400 text-center py-3">Panier vide.</div>';
+
+      box.querySelectorAll('.ccRmItem').forEach(b => {
+        b.addEventListener('click', () => {
+          cart.splice(Number(b.dataset.rm), 1);
+          updateCartUI();
+        });
+      });
+    }
+
+    const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    setTxt('ccSubtotalText', `${sub} DA`);
+    setTxt('ccShippingText', `${ship} DA`);
+    setTxt('ccTotalText', `${total} DA`);
+  }
+
+  function openCartModal() {
+    const m = document.getElementById('ccCartModal');
+    if (m) { m.classList.remove('hidden'); m.classList.add('flex'); updateCartUI(); }
+  }
+
+  function closeCartModal() {
+    const m = document.getElementById('ccCartModal');
+    if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+  }
+
+  document.getElementById('ccOpenCartBtn').addEventListener('click', openCartModal);
+  document.getElementById('ccCloseCartBtn').addEventListener('click', closeCartModal);
+  document.getElementById('ccWilayaSelect').addEventListener('change', updateCartUI);
+  document.getElementById('ccDeliveryType').addEventListener('change', updateCartUI);
+
+  document.getElementById('ccMenuBtn').addEventListener('click', () => {
+    document.getElementById('ccMobileMenu').classList.toggle('hidden');
+  });
+
+  ['ccSearchInput', 'ccMobileSearchInput'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', e => renderProducts(e.target.value));
+  });
+
+  document.getElementById('ccOrderForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!cart.length) return alert('Ajoutez au moins un produit au panier.');
+    const sel = document.getElementById('ccWilayaSelect');
+    const row = state.shipping[Number(sel.value)] || {};
+    const dtype = document.getElementById('ccDeliveryType').value;
+    const sub = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+    const ship = getShippingPrice();
+
+    const orders = loadOrders();
+    orders.unshift({
+      id: 'CMD-' + Date.now().toString().slice(-5),
+      date: new Date().toLocaleString('fr-DZ'),
+      name: document.getElementById('ccClientName').value.trim(),
+      phone: document.getElementById('ccClientPhone').value.trim(),
+      wilaya: row.wilaya || '',
+      deliveryType: dtype === 'stopdesk' ? 'Stop Desk' : 'À domicile',
+      address: document.getElementById('ccAddressInput').value.trim(),
+      items: cart.map(x => ({ ...x })),
+      subtotal: sub,
+      shipping: ship,
+      total: sub + ship,
+      status: 'Nouvelle'
+    });
+    saveOrders(orders);
+
+    cart = [];
+    updateCartUI();
+    e.target.reset();
+    const ok = document.getElementById('ccOrderSuccess');
+    ok.textContent = 'Commande enregistrée avec succès !';
+    ok.classList.remove('hidden');
+  });
+
+  // Floating heart + gentle mini hearts on click
+  const heartBtn = document.getElementById('ccFloatingHeart');
+  if (heartBtn) {
+    heartBtn.addEventListener('click', () => {
+      const rect = heartBtn.getBoundingClientRect();
+      for (let i = 0; i < 5; i++) {
+        const mh = document.createElement('div');
+        mh.className = 'cc-mini-heart';
+        mh.textContent = '♥';
+        mh.style.left = (rect.left + 14 + (i - 2) * 8) + 'px';
+        mh.style.top = (rect.top + 6) + 'px';
+        document.body.appendChild(mh);
+        requestAnimationFrame(() => {
+          mh.style.transform = `translate(${(i - 2) * 14}px, -48px) scale(1.25)`;
+          mh.style.opacity = '0';
+        });
+        setTimeout(() => mh.remove(), 800);
+      }
+    });
+  }
+
+  // Owner Admin Panel (#owner) PIN 1234
+  function ensureOwnerPanel() {
+    if (document.getElementById('ccOwnerModal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'ccOwnerModal';
+    modal.style.cssText = 'position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);padding:14px;font-family:system-ui,-apple-system,sans-serif;';
+    modal.innerHTML = `
+      <div style="background:#fff;color:#111;width:100%;max-width:780px;max-height:90vh;overflow:auto;border-radius:18px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.4);">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:14px;">
+          <strong style="font-size:17px;color:#881337;">Espace Propriétaire — Cutie Corner</strong>
+          <button type="button" id="ccOwnerClose" style="border:none;background:#f3f4f6;width:34px;height:34px;border-radius:999px;font-size:16px;cursor:pointer;">✕</button>
+        </div>
+
+        <div id="ccPinBox">
+          <p style="font-size:14px;margin:0 0 10px;">Entrez le code PIN (1234) :</p>
+          <div style="display:flex;gap:8px;">
+            <input id="ccPinField" type="password" placeholder="PIN" style="flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:10px;font-size:15px;" />
+            <button type="button" id="ccPinSubmit" style="padding:10px 18px;border:none;border-radius:10px;background:#881337;color:#fff;font-weight:700;cursor:pointer;">Entrer</button>
+          </div>
+          <div id="ccPinError" style="color:#dc2626;font-size:13px;margin-top:8px;display:none;">Code PIN incorrect.</div>
+        </div>
+
+        <div id="ccOwnerTabsWrap" style="display:none;">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+            <button type="button" data-tab="orders" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:none;background:#881337;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Commandes</button>
+            <button type="button" data-tab="products" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#111;font-weight:700;font-size:13px;cursor:pointer;">Produits & Prix</button>
+            <button type="button" data-tab="shipping" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#111;font-weight:700;font-size:13px;cursor:pointer;">Livraison ZR</button>
+            <button type="button" data-tab="copy" class="ccTabBtn" style="padding:8px 14px;border-radius:10px;border:1px solid #e5e7eb;background:#fff;color:#111;font-weight:700;font-size:13px;cursor:pointer;">Textes</button>
+          </div>
+          <div id="ccTabContent"></div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    document.getElementById('ccOwnerClose').addEventListener('click', () => {
+      modal.style.display = 'none';
+      if (location.hash === '#owner') history.replaceState(null, '', location.pathname + location.search);
+    });
+
+    const unlock = () => {
+      if ((document.getElementById('ccPinField').value || '').trim() === OWNER_PIN) {
+        document.getElementById('ccPinError').style.display = 'none';
+        document.getElementById('ccPinBox').style.display = 'none';
+        document.getElementById('ccOwnerTabsWrap').style.display = 'block';
+        switchTab('orders');
+      } else {
+        document.getElementById('ccPinError').style.display = 'block';
+      }
+    };
+
+    document.getElementById('ccPinSubmit').addEventListener('click', unlock);
+    document.getElementById('ccPinField').addEventListener('keydown', e => { if (e.key === 'Enter') unlock(); });
+
+    modal.querySelectorAll('.ccTabBtn').forEach(b => {
+      b.addEventListener('click', () => {
+        modal.querySelectorAll('.ccTabBtn').forEach(x => {
+          x.style.background = '#fff'; x.style.color = '#111'; x.style.border = '1px solid #e5e7eb';
+        });
+        b.style.background = '#881337'; b.style.color = '#fff'; b.style.border = 'none';
+        switchTab(b.dataset.tab);
+      });
+    });
+  }
+
+  function switchTab(tab) {
+    const box = document.getElementById('ccTabContent');
+    if (!box) return;
+
+    if (tab === 'orders') {
+      const orders = loadOrders();
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong>Commandes reçues (${orders.length})</strong>
+          <button type="button" id="ccClearOrdersBtn" style="padding:6px 12px;border-radius:8px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;font-size:12px;cursor:pointer;">Effacer tout</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${orders.length ? orders.map((o, i) => `
+            <div style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fafafa;font-size:13px;">
+              <div style="display:flex;justify-content:space-between;font-weight:700;">
+                <span>#${o.id || (i + 1)} — ${o.name} (${o.phone})</span>
+                <span style="color:#881337;">${o.total} DA</span>
+              </div>
+              <div style="color:#4b5563;margin-top:4px;">${o.wilaya} • ${o.deliveryType} ${o.address ? '• ' + o.address : ''}</div>
+              <div style="color:#374151;margin-top:4px;">Articles: ${(o.items || []).map(x => `${x.name} x${x.qty}`).join(', ')}</div>
+            </div>
+          `).join('') : '<div style="padding:14px;background:#f9fafb;border-radius:10px;color:#666;">Aucune commande pour le moment.</div>'}
+        </div>
+      `;
+      document.getElementById('ccClearOrdersBtn').addEventListener('tn').addEventListener('click', () => {
+        saveOrders([]);
+        switchTab('orders');
+      });
+    }
+
+    if (tab === 'products') {
+      box.innerHTML = `
+        <div style="background:#fdf2f8;padding:12px;border-radius:12px;margin-bottom:14px;">
+          <strong style="font-size:13px;display:block;margin-bottom:8px;">Ajouter un nouveau produit</strong>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;">
+            <input id="ccNewPName" placeholder="Nom du produit" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
+            <input id="ccNewPCat" placeholder="Catégorie" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
+            <input id="ccNewPPrice" type="number" placeholder="Prix (DA)" style="padding:8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
+            <button type="button" id="ccAddProdBtn" style="padding:8px 12px;border:none;border-radius:8px;background:#881337;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Ajouter</button>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${state.products.map((p, idx) => `
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #e5e7eb;padding:10px;border-radius:10px;">
+              <input data-pidx="${idx}" data-field="name" value="${p.name}" style="flex:2;min-width:160px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
+              <input data-pidx="${idx}" data-field="price" type="number" value="${p.price}" style="width:100px;padding:6px 8px;border:1px solid #ddd;border-radius:8px;font-size:13px;" />
+              <button type="button" data-delp="${idx}" style="padding:6px 10px;border:none;border-radius:8px;background:#fee2e2;color:#991b1b;font-size:12px;cursor:pointer;">Supprimer</button>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" id="ccSaveProdBtn" style="margin-top:12px;padding:9px 16px;border:none;border-radius:10px;background:#065f46;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Enregistrer les produits</button>
+      `;
+
+      document.getElementById('ccAddProdBtn').addEventListener('click', () => {
+        const name = (document.getElementById('ccNewPName').value || '').trim();
+        const cat = (document.getElementById('ccNewPCat').value || 'Accessoire').trim();
+        const price = Number(document.getElementById('ccNewPPrice').value || 0);
+        if (!name) return;
+        state.products.push({ id: 'p_' + Date.now(), name, category: cat, price, desc: '' });
+        saveStoreState();
+        renderProducts();
+        switchTab('products');
+      });
+
+      box.querySelectorAll('[data-delp]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.products.splice(Number(btn.dataset.delp), 1);
+          saveStoreState();
+          renderProducts();
+          switchTab('products');
+        });
+      });
+
+      document.getElementById('ccSaveProdBtn').addEventListener('click', () => {
+        box.querySelectorAll('[data-pidx]').forEach(inp => {
+          const i = Number(inp.dataset.pidx);
+          const f = inp.dataset.field;
+          if (f === 'price') state.products[i].price = Number(inp.value || 0);
+          else state.products[i][f] = inp.value;
+        });
+        saveStoreState();
+        renderProducts();
+        alert('Produits mis à jour.');
+      });
+    }
+
+    if (tab === 'shipping') {
+      box.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:6px;max-height:360px;overflow:auto;padding-right:4px;">
+          ${state.shipping.map((s, idx) => `
+            <div style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;align-items:center;font-size:12px;border-bottom:1px solid #f1f5f9;padding-bottom:6px;">
+              <strong>${s.wilaya}</strong>
+              <label>Dom: <input data-sidx="${idx}" data-sfield="domicile" type="number" value="${s.domicile ?? ''}" style="width:76px;padding:4px 6px;border:1px solid #ccc;border-radius:6px;" /></label>
+              <label>Desk: <input data-sidx="${idx}" data-sfield="stopdesk" type="number" value="${s.stopdesk ?? ''}" style="width:76px;padding:4px 6px;border:1px solid #ccc;border-radius:6px;" /></label>
+            </div>
+          `).join('')}
+        </div>
+        <button type="button" id="ccSaveShipBtn" style="margin-top:12px;padding:9px 16px;border:none;border-radius:10px;background:#065f46;color:#fff;font-weight:700;font-size:13px;cursor:pointer;">Enregistrer tarifs livraison</button>
+      `;
+
+      document.getElementById('ccSaveShipBtn').addEventListener('click', () => {
+        box.querySelectorAll('[data-sidx]').forEach(inp => {
+          const i = Number(inp.dataset.sidx);
+          const f = inp.dataset.sfield;
+          const v = inp.value.trim();
+          state.shipping[i][f] = v === '' ? null : Number(v);
+        });
+        saveStoreState();
+        renderWilayasAndPreview();
+        updateCartUI();
+        alert('Tarifs de livraison enregistrés.');
+      });
+    }
+
+    if (tab === 'copy') {
+      box.innerHTML = `
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <label>Bandeau supérieur<input id="ccEdBanner" value="${state.copy.banner}" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;" /></label>
+          <label>Titre principal<input id="ccEdHeroTitle" value="${state.copy.heroTitle}" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;" /></label>
+          <label>Sous-titre<textarea id="ccEdHeroSub" rows="2" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;">${state.copy.heroSubtitle}</textarea></label>
+          <label>Titre collection<input id="ccEdCollTitle" value="${state.copy.collectionTitle}" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;" /></label>
+          <label>Description footer<textarea id="ccEdFootDesc" rows="2" style="width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;margin-top:4px;">${state.copy.footerDesc}</textarea></label>
+          <button type="button" id="ccSaveCopyBtn" style="align-self:flex-start;padding:9px 16px;border:none;border-radius:10px;background:#065f46;color:#fff;font-weight:700;cursor:pointer;">Enregistrer les textes</button>
+        </div>
+      `;
+
+      document.getElementById('ccSaveCopyBtn').addEventListener('click', () => {
+        state.copy.banner = document.getElementById('ccEdBanner').value;
+        state.copy.heroTitle = document.getElementById('ccEdHeroTitle').value;
+        state.copy.heroSubtitle = document.getElementById('ccEdHeroSub').value;
+        state.copy.collectionTitle = document.getElementById('ccEdCollTitle').value;
+        state.copy.footerDesc = document.getElementById('ccEdFootDesc').value;
+        saveStoreState();
+        applyCopy();
+        alert('Textes mis à jour.');
+      });
+    }
+  }
+
+  function openOwnerGate() {
+    ensureOwnerPanel();
+    const m = document.getElementById('ccOwnerModal');
+    document.getElementById('ccPinBox').style.display = 'block';
+    document.getElementById('ccOwnerTabsWrap').style.display = 'none';
+    document.getElementById('ccPinError').style.display = 'none';
+    const f = document.getElementById('ccPinField');
+    if (f) { f.value = ''; setTimeout(() => f.focus(), 50); }
+    m.style.display = 'flex';
+  }
+
+  function checkHash() {
+    if ((location.hash || '').toLowerCase() === '#owner') openOwnerGate();
+  }
+
+  window.addEventListener('hashchange', checkHash);
+  window.addEventListener('DOMContentLoaded', () => {
+    applyCopy();
+    renderProducts();
+    renderWilayasAndPreview();
+    updateCartUI();
+    checkHash();
+  });
+  setTimeout(checkHash, 150);
+})();
+</script>
+</body>
+</html>
