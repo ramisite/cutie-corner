@@ -1079,3 +1079,469 @@
       const itemsLines = order.items.map(i => `• ${i.name} x${i.qty} (${formatDzd(i.price * i.qty)})`).join('\n');
       return [
         `NOUVELL
+`NOUVELLE COMMANDE — ${order.id}`,
+        `Date: ${order.createdAt}`,
+        `Client: ${order.customerName}`,
+        `Téléphone: ${order.customerPhone}`,
+        `Wilaya: ${order.wilayaLabel}`,
+        `Livraison: ${order.deliveryLabel} (${formatDzd(order.deliveryFee)})`,
+        order.customerSocial ? `Réseau: ${order.customerSocial}` : '',
+        `--- Articles ---`,
+        itemsLines,
+        order.discount > 0 ? `Réduction Duo: -${formatDzd(order.discount)}` : '',
+        `TOTAL À PAYER: ${formatDzd(order.total)}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function handleCheckoutSubmit(e) {
+      e.preventDefault();
+      if (cartItems.length === 0) return;
+
+      const name = (document.getElementById('custName')?.value || '').trim();
+      const phone = (document.getElementById('custPhone')?.value || '').trim();
+      const social = (document.getElementById('custSocial')?.value || '').trim();
+      const { subtotal, discount, deliveryFee, total, wilaya, deliveryType } = calculateCartTotals();
+
+      if (!name || !phone) {
+        showToast('Veuillez remplir le nom et le téléphone');
+        return;
+      }
+
+      const order = {
+        id: 'CMD-' + Date.now().toString().slice(-6),
+        createdAt: new Date().toLocaleString('fr-DZ'),
+        customerName: name,
+        customerPhone: phone,
+        customerSocial: social,
+        wilayaLabel: `${wilaya.code} - ${wilaya.name}`,
+        deliveryType,
+        deliveryLabel: deliveryType === 'desk' ? 'Stop Desk' : 'À domicile',
+        deliveryFee,
+        subtotal,
+        discount,
+        total,
+        status: 'Nouvelle',
+        items: structuredClone(cartItems)
+      };
+
+      ordersList.unshift(order);
+      saveJson(STORAGE_KEYS.ORDERS, ordersList);
+      renderAdminOrders();
+
+      const receiptText = buildOrderSummaryText(order);
+      const statusEl = document.getElementById('orderDispatchStatusText');
+      const receiptBox = document.getElementById('receiptTextBox');
+
+      if (receiptBox) receiptBox.textContent = receiptText;
+      if (statusEl) {
+        statusEl.textContent = 'Commande enregistrée localement dans votre espace privé.';
+      }
+
+      cartItems = [];
+      saveJson(STORAGE_KEYS.CART, cartItems);
+      updateCartUI();
+
+      document.getElementById('populatedCartView')?.classList.add('hidden');
+      document.getElementById('orderSuccessView')?.classList.remove('hidden');
+      showToast('Commande enregistrée localement');
+    }
+
+    function resetAfterOrder() {
+      document.getElementById('orderSuccessView')?.classList.add('hidden');
+      document.getElementById('checkoutForm')?.reset();
+      updateCartUI();
+      closeCartDrawer();
+    }
+
+    function openMenuDrawer() {
+      document.getElementById('menuBackdrop')?.classList.remove('hidden');
+      document.getElementById('menuDrawer')?.classList.remove('translate-x-full');
+    }
+
+    function closeMenuDrawer() {
+      document.getElementById('menuBackdrop')?.classList.add('hidden');
+      document.getElementById('menuDrawer')?.classList.add('translate-x-full');
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartBackdrop')?.classList.remove('hidden');
+      document.getElementById('cartDrawer')?.classList.remove('translate-x-full');
+      updateCartUI();
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartBackdrop')?.classList.add('hidden');
+      document.getElementById('cartDrawer')?.classList.add('translate-x-full');
+    }
+
+    function openAdminPinModal() {
+      const modal = document.getElementById('adminPinModal');
+      const input = document.getElementById('adminPinInput');
+      const err = document.getElementById('adminPinError');
+      if (err) err.classList.add('hidden');
+      if (input) input.value = '';
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        setTimeout(() => input?.focus(), 60);
+      }
+    }
+
+    function closeAdminPinModal() {
+      const modal = document.getElementById('adminPinModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openAdminDashboard() {
+      const dash = document.getElementById('adminDashboardModal');
+      if (dash) dash.classList.remove('hidden');
+      populateAdminForms();
+      renderAdminOrders();
+      renderAdminProductsList();
+      renderAdminCategoriesList();
+      renderAdminShippingTable();
+      switchAdminTab('orders');
+    }
+
+    function closeAdminDashboard() {
+      const dash = document.getElementById('adminDashboardModal');
+      if (dash) dash.classList.add('hidden');
+    }
+
+    function switchAdminTab(tabName) {
+      const tabs = ['orders', 'products', 'categories', 'content', 'shipping', 'export'];
+      tabs.forEach(t => {
+        const panel = document.getElementById('adminTab' + t.charAt(0).toUpperCase() + t.slice(1));
+        if (panel) panel.classList.toggle('hidden', t !== tabName);
+      });
+
+      document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-admin-tab') === tabName;
+        btn.className = isActive
+          ? 'admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-brand-maroon border-t border-x border-brand-maroon/15 whitespace-nowrap'
+          : 'admin-tab-btn px-3.5 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-brand-maroon/70 hover:text-brand-maroon whitespace-nowrap';
+      });
+    }
+
+    function renderAdminOrders() {
+      const list = document.getElementById('adminOrdersList');
+      const countEl = document.getElementById('adminOrderTabCount');
+      if (countEl) countEl.textContent = String(ordersList.length);
+      if (!list) return;
+
+      if (ordersList.length === 0) {
+        list.innerHTML = `<div class="bg-white p-6 rounded-2xl border border-brand-maroon/12 text-center text-xs text-brand-maroon/65">Aucune commande enregistrée pour le moment.</div>`;
+        return;
+      }
+
+      list.innerHTML = ordersList.map(ord => `
+        <div class="bg-white p-4 rounded-2xl border border-brand-maroon/15 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-brand-maroon">${ord.id} • ${ord.createdAt}</span>
+            <div class="flex items-center gap-2">
+              <select onchange="updateOrderStatus('${ord.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-brand-pinkLight border border-brand-maroon/20 font-mono text-[11px] font-bold text-brand-maroon">
+                <option value="Nouvelle" ${ord.status === 'Nouvelle' ? 'selected' : ''}>Nouvelle</option>
+                <option value="Confirmée" ${ord.status === 'Confirmée' ? 'selected' : ''}>Confirmée</option>
+                <option value="Livrée" ${ord.status === 'Livrée' ? 'selected' : ''}>Livrée</option>
+                <option value="Annulée" ${ord.status === 'Annulée' ? 'selected' : ''}>Annulée</option>
+              </select>
+              <button type="button" onclick="deleteOrder('${ord.id}')" class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 font-mono text-[11px] font-bold">✕</button>
+            </div>
+          </div>
+          <div class="text-xs font-bold text-brand-maroon">${ord.customerName} — <span class="font-mono">${ord.customerPhone}</span></div>
+          <div class="font-mono text-[11px] text-brand-maroon/75">${ord.wilayaLabel} • ${ord.deliveryLabel} (${formatDzd(ord.deliveryFee)})</div>
+          <div class="text-xs text-brand-maroon/85 bg-brand-pinkLight/50 p-2.5 rounded-xl font-mono">
+            ${ord.items.map(i => `${i.name} ×${i.qty}`).join(' | ')}
+          </div>
+          <div class="flex justify-between items-center pt-1 font-mono text-xs font-bold text-brand-maroon">
+            <span>Total</span>
+            <span>${formatDzd(ord.total)}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateOrderStatus(orderId, status) {
+      const ord = ordersList.find(o => o.id === orderId);
+      if (!ord) return;
+      ord.status = status;
+      saveJson(STORAGE_KEYS.ORDERS, ordersList);
+      showToast('Statut mis à jour');
+    }
+
+    function deleteOrder(orderId) {
+      ordersList = ordersList.filter(o => o.id !== orderId);
+      saveJson(STORAGE_KEYS.ORDERS, ordersList);
+      renderAdminOrders();
+      showToast('Commande supprimée');
+    }
+
+    function clearAllOrders() {
+      ordersList = [];
+      saveJson(STORAGE_KEYS.ORDERS, ordersList);
+      renderAdminOrders();
+      showToast('Historique vidé');
+    }
+
+    function populateAdminForms() {
+      const setVal = (id, v) => {
+        const el = document.getElementById(id);
+        if (el) el.value = v || '';
+      };
+      setVal('editBrandNameInput', storeSettings.brandName);
+      setVal('editHeroTaglineInput', storeSettings.heroTagline);
+      setVal('editHeroHeadlineInput', storeSettings.heroHeadline);
+      setVal('editHeroDescInput', storeSettings.heroDescription);
+      setVal('editPrimaryBtnInput', storeSettings.primaryBtnText);
+      setVal('editSecondaryBtnInput', storeSettings.secondaryBtnText);
+      setVal('editWelcomeSubInput', storeSettings.welcomeSubtitle);
+
+      setVal('setPinInput', storeSettings.pin);
+      setVal('setInstagramInput', storeSettings.instagram);
+      setVal('setTiktokInput', storeSettings.tiktok);
+      setVal('setOrdersStatInput', storeSettings.ordersStat);
+      setVal('setRatingStatInput', storeSettings.ratingStat);
+    }
+
+    function resetProductForm() {
+      document.getElementById('adminProductForm')?.reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('productFormTitle').textContent = 'Ajouter un produit';
+      document.getElementById('cancelEditBtn')?.classList.add('hidden');
+      tempProductImageData = '';
+      updateProductImagePreview('');
+    }
+
+    function updateProductImagePreview(src) {
+      const box = document.getElementById('prodImagePreviewBox');
+      if (!box) return;
+      if (src) {
+        box.innerHTML = `<img src="${src}" alt="Preview" class="w-full h-full object-cover" />`;
+      } else {
+        box.innerHTML = `<span class="text-xs font-mono text-brand-maroon/40 text-center px-1">No Image</span>`;
+      }
+    }
+
+    function startEditProduct(prodId) {
+      const prod = productsList.find(p => p.id === prodId);
+      if (!prod) return;
+      document.getElementById('editProductId').value = prod.id;
+      document.getElementById('prodNameInput').value = prod.name;
+      document.getElementById('prodCategoryInput').value = prod.category;
+      document.getElementById('prodPriceInput').value = prod.price;
+      document.getElementById('prodBadgeInput').value = prod.badge || '';
+      document.getElementById('prodDuoPriceInput').value = prod.duoPrice || '';
+      document.getElementById('prodPromoTextInput').value = prod.promoText || '';
+      document.getElementById('prodDescInput').value = prod.description || '';
+      document.getElementById('prodImageUrlInput').value = prod.image || '';
+      tempProductImageData = prod.image || '';
+      updateProductImagePreview(prod.image || '');
+      document.getElementById('productFormTitle').textContent = 'Modifier le produit';
+      document.getElementById('cancelEditBtn')?.classList.remove('hidden');
+    }
+
+    function deleteProduct(prodId) {
+      productsList = productsList.filter(p => p.id !== prodId);
+      saveJson(STORAGE_KEYS.PRODUCTS, productsList);
+      renderProductsGrid();
+      renderCategoriesUI();
+      renderAdminProductsList();
+      showToast('Produit supprimé');
+    }
+
+    function renderAdminProductsList() {
+      const list = document.getElementById('adminProductsList');
+      const countEl = document.getElementById('adminProductCount');
+      if (countEl) countEl.textContent = String(productsList.length);
+      if (!list) return;
+
+      list.innerHTML = productsList.map(p => `
+        <div class="flex items-center justify-between gap-3 bg-white p-3 rounded-2xl border border-brand-maroon/12">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-brand-pinkLight" />
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-brand-maroon truncate">${p.name}</div>
+              <div class="font-mono text-[11px] text-brand-maroon/70">${p.category} • ${formatDzd(p.price)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="startEditProduct('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brand-pink/60 text-brand-maroon font-mono text-xs font-bold">Éditer</button>
+            <button type="button" onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 font-mono text-xs font-bold">✕</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminCategoriesList() {
+      const list = document.getElementById('adminCategoriesList');
+      const countEl = document.getElementById('adminCategoryCount');
+      if (countEl) countEl.textContent = String(categoriesList.length);
+      if (!list) return;
+
+      list.innerHTML = categoriesList.map(cat => `
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-brand-pinkLight/50 border border-brand-maroon/12">
+          <span class="font-mono text-xs font-bold text-brand-maroon">${cat}</span>
+          <button type="button" onclick="deleteCategory('${cat.replace(/'/g, "\\'")}')" class="text-xs font-mono font-bold text-red-600 hover:underline">Supprimer</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteCategory(catName) {
+      categoriesList = categoriesList.filter(c => c !== catName);
+      if (activeCategory === catName) activeCategory = 'ALL';
+      saveJson(STORAGE_KEYS.CATEGORIES, categoriesList);
+      renderCategoriesUI();
+      renderProductsGrid();
+      renderAdminCategoriesList();
+      showToast('Catégorie supprimée');
+    }
+
+    function renderAdminShippingTable() {
+      const tbody = document.getElementById('adminShippingTableBody');
+      const q = (document.getElementById('adminWilayaSearch')?.value || '').trim().toLowerCase();
+      if (!tbody) return;
+
+      const filtered = wilayasList.filter(w =>
+        !q || w.name.toLowerCase().includes(q) || w.code.toLowerCase().includes(q)
+      );
+
+      tbody.innerHTML = filtered.map(w => `
+        <tr>
+          <td class="p-2.5 font-bold text-brand-maroon">${w.code} — ${w.name}</td>
+          <td class="p-2.5">
+            <input type="number" min="0" step="50" value="${w.desk ?? ''}" placeholder="—"
+                   onchange="updateWilayaRate('${w.code}', 'desk', this.value)"
+                   class="w-24 px-2 py-1 rounded-lg border border-brand-maroon/20 bg-brand-pinkLight/30 text-xs font-mono" />
+          </td>
+          <td class="p-2.5">
+            <input type="number" min="0" step="50" value="${w.home ?? ''}"
+                   onchange="updateWilayaRate('${w.code}', 'home', this.value)"
+                   class="w-24 px-2 py-1 rounded-lg border border-brand-maroon/20 bg-brand-pinkLight/30 text-xs font-mono" />
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateWilayaRate(code, field, val) {
+      const w = wilayasList.find(item => item.code === code);
+      if (!w) return;
+      if (field === 'desk') {
+        w.desk = val === '' ? null : Math.max(0, Number(val) || 0);
+      } else {
+        w.home = Math.max(0, Number(val) || 0);
+      }
+      saveJson(STORAGE_KEYS.WILAYAS, wilayasList);
+      updateWilayaDeliveryLabels();
+      updateCartUI();
+      showToast('Tarif mis à jour');
+    }
+
+    function resetCustomLogo() {
+      storeSettings.customLogoDataUrl = '';
+      saveJson(STORAGE_KEYS.SETTINGS, storeSettings);
+      renderBrandingAndTexts();
+      showToast('Logo réinitialisé');
+    }
+
+    function downloadUpdatedHtmlFile() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('index.html téléchargé');
+    }
+
+    function confirmResetStoreData() {
+      Object.values(STORAGE_KEYS).forEach(k => localStorage.removeItem(k));
+      location.reload();
+    }
+
+    function checkOwnerHash() {
+      if (window.location.hash === '#owner') {
+        openAdminPinModal();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBrandingAndTexts();
+      populateWilayasSelect();
+      renderCategoriesUI();
+      renderProductsGrid();
+      updateCartUI();
+      renderAdminOrders();
+      checkOwnerHash();
+      window.addEventListener('hashchange', checkOwnerHash);
+
+      document.getElementById('openMenuBtn')?.addEventListener('click', openMenuDrawer);
+      document.getElementById('closeMenuBtn')?.addEventListener('click', closeMenuDrawer);
+      document.getElementById('menuBackdrop')?.addEventListener('click', closeMenuDrawer);
+
+      document.getElementById('openCartBtn')?.addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn')?.addEventListener('click', closeCartDrawer);
+      document.getElementById('cartBackdrop')?.addEventListener('click', closeCartDrawer);
+
+      document.getElementById('searchToggleBtn')?.addEventListener('click', () => {
+        const bar = document.getElementById('searchBarContainer');
+        bar?.classList.toggle('hidden');
+        if (!bar?.classList.contains('hidden')) {
+          document.getElementById('searchInput')?.focus();
+        }
+      });
+
+      document.getElementById('searchInput')?.addEventListener('input', (e) => {
+        searchQuery = e.target.value || '';
+        renderProductsGrid();
+      });
+
+      document.getElementById('clearSearchBtn')?.addEventListener('click', () => {
+        searchQuery = '';
+        const inp = document.getElementById('searchInput');
+        if (inp) inp.value = '';
+        renderProductsGrid();
+      });
+
+      document.getElementById('custWilaya')?.addEventListener('change', () => {
+        updateWilayaDeliveryLabels();
+        updateCartUI();
+      });
+
+      document.querySelectorAll('input[name="deliveryType"]').forEach(r => {
+        r.addEventListener('change', updateCartUI);
+      });
+
+      document.getElementById('checkoutForm')?.addEventListener('submit', handleCheckoutSubmit);
+
+      document.getElementById('copyOrderBtn')?.addEventListener('click', () => {
+        const txt = document.getElementById('receiptTextBox')?.textContent || '';
+        if (navigator.clipboard && txt) {
+          navigator.clipboard.writeText(txt).then(() => showToast('Récapitulatif copié'));
+        }
+      });
+
+      document.getElementById('adminPinForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = (document.getElementById('adminPinInput')?.value || '').trim();
+        const expected = String(storeSettings.pin || '1234').trim();
+        if (entered === expected) {
+          closeAdminPinModal();
+          openAdminDashboard();
+        } else {
+          document.getElementById('adminPinError')?.classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('adminProductForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const editId = document.getElementById('editProductId')?.value || '';
+        const name = (document.getElementById('prodNameInput')?.value || '').trim();
+        const category = document.getElementById('prodCategoryInput')?.value || categoriesList[0] || 'KEYCHAINS';
+        const price = Number
