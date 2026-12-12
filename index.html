@@ -1661,3 +1661,225 @@
   </script>
 </body>
 </html>             
+<script>
+(function () {
+  const OWNER_PIN = '1234';
+  const ORDERS_KEYS = ['cutie_corner_orders', 'orders', 'commandes', 'rh_orders'];
+
+  function readLocalOrders() {
+    for (const k of ORDERS_KEYS) {
+      try {
+        const raw = localStorage.getItem(k);
+        if (!raw) continue;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return { key: k, list: parsed };
+        if (parsed && Array.isArray(parsed.orders)) return { key: k, list: parsed.orders };
+      } catch (_) {}
+    }
+    const found = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key) continue;
+      try {
+        const val = JSON.parse(localStorage.getItem(key) || 'null');
+        if (Array.isArray(val) && val.some(item => item && (item.items || item.total || item.client || item.customer || item.wilaya || item.phone))) {
+          found.push(...val);
+        }
+      } catch (_) {}
+    }
+    return { key: ORDERS_KEYS[0], list: found };
+  }
+
+  function writeLocalOrders(key, list) {
+    try {
+      localStorage.setItem(key || ORDERS_KEYS[0], JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function ensureOwnerModal() {
+    if (document.getElementById('ccQuickOwnerModal')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'ccQuickOwnerModal';
+    wrap.style.cssText = 'position:fixed;inset:0;z-index:999999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.65);padding:16px;font-family:system-ui,-apple-system,sans-serif;';
+
+    wrap.innerHTML = `
+      <div style="background:#fff;color:#111;width:100%;max-width:680px;max-height:88vh;overflow:auto;border-radius:16px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,0.35);direction:ltr;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #eee;padding-bottom:12px;margin-bottom:16px;">
+          <strong style="font-size:18px;">Accès Propriétaire — Commandes</strong>
+          <button type="button" id="ccQuickCloseBtn" style="border:none;background:#f3f4f6;color:#111;width:34px;height:34px;border-radius:999px;font-size:18px;cursor:pointer;">✕</button>
+        </div>
+
+        <div id="ccQuickPinStep">
+          <p style="margin:0 0 10px;font-size:14px;color:#444;">Entrez le code PIN pour ouvrir le tableau des commandes locales :</p>
+          <div style="display:flex;gap:8px;">
+            <input type="password" id="ccQuickPinInput" placeholder="PIN (1234)" autocomplete="off" style="flex:1;padding:10px 12px;border:1px solid #ccc;border-radius:10px;font-size:15px;" />
+            <button type="button" id="ccQuickPinBtn" style="padding:10px 16px;border:none;border-radius:10px;background:#7f1d1d;color:#fff;font-weight:600;cursor:pointer;">Entrer</button>
+          </div>
+          <div id="ccQuickPinErr" style="color:#dc2626;font-size:13px;margin-top:8px;display:none;">Code PIN incorrect.</div>
+        </div>
+
+        <div id="ccQuickDashboardStep" style="display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+            <span style="font-weight:700;font-size:15px;">Commandes locales (<span id="ccQuickOrdersCount">0</span>)</span>
+            <button type="button" id="ccQuickClearBtn" style="padding:6px 12px;border:1px solid #fecaca;background:#fef2f2;color:#b91c1c;border-radius:8px;font-size:13px;cursor:pointer;">Vider les commandes</button>
+          </div>
+          <div id="ccQuickOrdersList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        </div>
+      </div>
+    `;
+
+    document.body.appendChild(wrap);
+
+    document.getElementById('ccQuickCloseBtn').addEventListener('click', () => {
+      wrap.style.display = 'none';
+      if (location.hash === '#owner') {
+        history.replaceState(null, '', location.pathname + location.search);
+      }
+    });
+
+    const unlock = () => {
+      const val = (document.getElementById('ccQuickPinInput').value || '').trim();
+      const err = document.getElementById('ccQuickPinErr');
+      if (val === OWNER_PIN) {
+        err.style.display = 'none';
+        document.getElementById('ccQuickPinStep').style.display = 'none';
+        document.getElementById('ccQuickDashboardStep').style.display = 'block';
+        renderOrders();
+      } else {
+        err.style.display = 'block';
+      }
+    };
+
+    document.getElementById('ccQuickPinBtn').addEventListener('click', unlock);
+    document.getElementById('ccQuickPinInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') unlock();
+    });
+
+    document.getElementById('ccQuickClearBtn').addEventListener('click', () => {
+      const data = readLocalOrders();
+      writeLocalOrders(data.key, []);
+      renderOrders();
+    });
+  }
+
+  function renderOrders() {
+    const data = readLocalOrders();
+    const list = data.list || [];
+    const countEl = document.getElementById('ccQuickOrdersCount');
+    const container = document.getElementById('ccQuickOrdersList');
+    if (countEl) countEl.textContent = String(list.length);
+    if (!container) return;
+
+    if (!list.length) {
+      container.innerHTML = '<div style="padding:18px;text-align:center;background:#f9fafb;border-radius:10px;color:#555;font-size:14px;">Aucune commande enregistrée localement pour le moment.</div>';
+      return;
+    }
+
+    container.innerHTML = list.map((ord, idx) => {
+      const name = ord.name || ord.fullName || ord.clientName || (ord.customer && ord.customer.name) || 'Client';
+      const phone = ord.phone || ord.tel || (ord.customer && ord.customer.phone) || '';
+      const wilaya = ord.wilaya || (ord.customer && ord.customer.wilaya) || '';
+      const total = ord.total != null ? ord.total : (ord.totalPrice || '');
+      const status = ord.status || 'En attente';
+      const itemsText = Array.isArray(ord.items)
+        ? ord.items.map(i => `${i.name || i.title || 'Article'} x${i.qty || i.quantity || 1}`).join(', ')
+        : '';
+
+      return `
+        <div style="border:1px solid #e5e7eb;border-radius:12px;padding:12px;background:#fafafa;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+            <strong>#${idx + 1} — ${name}</strong>
+            <span style="font-size:12px;padding:3px 8px;border-radius:999px;background:#fee2e2;color:#991b1b;">${status}</span>
+          </div>
+          <div style="font-size:13px;color:#374151;">${phone ? 'Tél: ' + phone : ''} ${wilaya ? ' | Wilaya: ' + wilaya : ''} ${total !== '' ? ' | Total: ' + total : ''}</div>
+          ${itemsText ? `<div style="font-size:13px;color:#4b5563;margin-top:4px;">Articles: ${itemsText}</div>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openOwnerGate() {
+    ensureOwnerModal();
+    const wrap = document.getElementById('ccQuickOwnerModal');
+    document.getElementById('ccQuickPinStep').style.display = 'block';
+    document.getElementById('ccQuickDashboardStep').style.display = 'none';
+    document.getElementById('ccQuickPinErr').style.display = 'none';
+    const inp = document.getElementById('ccQuickPinInput');
+    if (inp) {
+      inp.value = '';
+      setTimeout(() => inp.focus(), 60);
+    }
+    wrap.style.display = 'flex';
+  }
+
+  function checkHash() {
+    if ((location.hash || '').toLowerCase() === '#owner') {
+      openOwnerGate();
+    }
+  }
+
+  window.addEventListener('hashchange', checkHash);
+  window.addEventListener('DOMContentLoaded', checkHash);
+  setTimeout(checkHash, 150);
+})();
+</script>
+<script>
+(function () {
+  if (document.getElementById('ccFloatingHeart')) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes ccHeartBeat {
+      0%, 100% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.14) translateY(-3px); }
+    }
+    #ccFloatingHeart {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 99990;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(159, 18, 57, 0.16);
+      box-shadow: 0 8px 24px rgba(159, 18, 57, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: ccHeartBeat 2.2s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+      backdrop-filter: blur(6px);
+    }
+    #ccFloatingHeart svg {
+      width: 22px;
+      height: 22px;
+      fill: #be123c;
+    }
+  `;
+  document.head.appendChild(style);
+
+  const btn = document.createElement('button');
+  btn.id = 'ccFloatingHeart';
+  btn.type = 'button';
+  btn.title = 'Cutie Corner';
+  btn.setAttribute('aria-label', 'Heart');
+  btn.innerHTML = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+    </svg>
+  `;
+
+  btn.addEventListener('click', () => {
+    btn.style.transform = 'scale(1.32)';
+    setTimeout(() => {
+      btn.style.transform = '';
+    }, 180);
+  });
+
+  document.body.appendChild(btn);
+})();
+        </script>
+        
