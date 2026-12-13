@@ -2764,65 +2764,49 @@ setInterval(function(){
 </script>
 <script>
 (()=>{
-  const K="cc_old_cats_edit";
-  const getL=()=>{try{return JSON.parse(localStorage.getItem(K));}catch{return null;}};
-  const setL=v=>{try{localStorage.setItem(K,JSON.stringify(v));}catch{}};
+  const KEY="cc_shell_cats_v1";
+  const def=["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"];
+  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||def;}catch{return def;}};
+  const write=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));}catch{}};
 
-  const patchOld=()=>{
-    document.querySelectorAll("div,section").forEach(box=>{
-      const t=box.innerText||"";
-      if(!t.includes("لوحة تحكم Cutie Corner")||!t.includes("الأصناف الحالية:"))return;
-      const area=[...box.querySelectorAll("div")].find(d=>(d.innerText||"").includes("الأصناف الحالية:")&&!d.querySelector("div:has(> div:has-text('الأصناف الحالية:'))"));
-      if(!area||area.dataset.patched==="1")return;
-      area.dataset.patched="1";
+  const paint=()=>{
+    const box=document.getElementById("ccCatListBox");
+    if(!box)return;
+    const list=read();
+    box.innerHTML=list.map((c,i)=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e5e7eb;border-radius:10px;padding:8px 12px;margin-bottom:8px;background:#fff;">
+        <button type="button" data-del="${i}" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 10px;font-weight:700;">حذف</button>
+        <span style="font-weight:700;">${c}</span>
+      </div>
+    `).join("");
 
-      const bar=document.createElement("div");
-      bar.style.cssText="display:flex;gap:8px;margin:10px 0;";
-      bar.innerHTML=`<input id="oldAddInp" type="text" placeholder="صنف جديد..." style="flex:1;padding:8px 10px;border:1px solid #ccc;border-radius:8px;"><button id="oldAddBtn" type="button" style="background:#6b0f1a;color:#fff;border:none;border-radius:8px;padding:8px 12px;font-weight:700;">إضافة</button>`;
-      area.prepend(bar);
-
-      const saved=getL();
-      if(Array.isArray(saved)&&saved.length){
-        const items=[...area.children].filter(el=>el!==bar&&!(el.innerText||"").includes("الأصناف الحالية:"));
-        items.forEach(el=>el.remove());
-        saved.forEach(name=>{
-          const row=document.createElement("div");
-          row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;";
-          row.innerHTML=`<button type="button" class="oldDelBtn" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 10px;font-weight:700;">حذف</button><span style="font-weight:700;">${name}</span>`;
-          area.appendChild(row);
-        });
-      }
-
-      const sync=()=>{
-        const names=[...area.children]
-          .filter(el=>el!==bar&&!(el.innerText||"").includes("الأصناف الحالية:"))
-          .map(el=>(el.querySelector("span")?.textContent||"").trim())
-          .filter(Boolean);
-        setL(names);
+    box.querySelectorAll("[data-del]").forEach(btn=>{
+      btn.onclick=()=>{
+        const next=read();
+        next.splice(Number(btn.dataset.del),1);
+        write(next);
+        paint();
       };
-
-      bar.querySelector("#oldAddBtn").onclick=()=>{
-        const v=(bar.querySelector("#oldAddInp").value||"").trim().toUpperCase();
-        if(!v)return;
-        const row=document.createElement("div");
-        row.style.cssText="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e5e7eb;border-radius:10px;padding:10px 12px;margin-bottom:8px;background:#fff;";
-        row.innerHTML=`<button type="button" class="oldDelBtn" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 10px;font-weight:700;">حذف</button><span style="font-weight:700;">${v}</span>`;
-        area.appendChild(row);
-        bar.querySelector("#oldAddInp").value="";
-        sync();
-      };
-
-      area.addEventListener("click",e=>{
-        const del=e.target.closest(".oldDelBtn");
-        if(!del)return;
-        del.parentElement.remove();
-        sync();
-      });
     });
+
+    const inp=document.getElementById("ccNewCatInput");
+    const addBtn=inp?.nextElementSibling;
+    if(inp&&addBtn&&!addBtn.dataset.bound){
+      addBtn.dataset.bound="1";
+      addBtn.addEventListener("click",e=>{
+        e.preventDefault();
+        e.stopPropagation();
+        const val=(inp.value||"").trim().toUpperCase();
+        if(!val)return;
+        const next=read();
+        if(!next.includes(val)){next.push(val);write(next);}
+        inp.value="";
+        paint();
+      },true);
+    }
   };
 
-  setTimeout(patchOld,300);
-  setTimeout(patchOld,1000);
-  window.addEventListener("hashchange",()=>setTimeout(patchOld,250));
+  setInterval(paint,400);
+  document.addEventListener("click",()=>setTimeout(paint,80),true);
 })();
 </script>
