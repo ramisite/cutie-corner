@@ -2764,49 +2764,79 @@ setInterval(function(){
 </script>
 <script>
 (()=>{
-  const KEY="cc_shell_cats_v1";
-  const def=["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"];
-  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||def;}catch{return def;}};
-  const write=v=>{try{localStorage.setItem(KEY,JSON.stringify(v));}catch{}};
+  let closedByUser = false;
 
-  const paint=()=>{
-    const box=document.getElementById("ccCatListBox");
-    if(!box)return;
-    const list=read();
-    box.innerHTML=list.map((c,i)=>`
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid #e5e7eb;border-radius:10px;padding:8px 12px;margin-bottom:8px;background:#fff;">
-        <button type="button" data-del="${i}" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:4px 10px;font-weight:700;">حذف</button>
-        <span style="font-weight:700;">${c}</span>
-      </div>
-    `).join("");
+  const killOldShell = () => {
+    const shell = document.getElementById("ccAdminShell");
+    if (shell) shell.remove();
 
-    box.querySelectorAll("[data-del]").forEach(btn=>{
-      btn.onclick=()=>{
-        const next=read();
-        next.splice(Number(btn.dataset.del),1);
-        write(next);
-        paint();
-      };
+    document.querySelectorAll("div, section").forEach(el => {
+      if (el.id === "ccPanel" || el.closest("#ccPanel")) return;
+      const txt = (el.innerText || "").trim();
+      if (
+        (txt.includes("لوحة تحكم Cutie Corner") && txt.includes("الأصناف الحالية:")) ||
+        txt.includes("أدخل الرمز السري لفتح لوحة المالك")
+      ) {
+        if (el.offsetHeight < 900) el.remove();
+      }
     });
+  };
 
-    const inp=document.getElementById("ccNewCatInput");
-    const addBtn=inp?.nextElementSibling;
-    if(inp&&addBtn&&!addBtn.dataset.bound){
-      addBtn.dataset.bound="1";
-      addBtn.addEventListener("click",e=>{
-        e.preventDefault();
-        e.stopPropagation();
-        const val=(inp.value||"").trim().toUpperCase();
-        if(!val)return;
-        const next=read();
-        if(!next.includes(val)){next.push(val);write(next);}
-        inp.value="";
-        paint();
-      },true);
+  const showNewOnly = () => {
+    killOldShell();
+    if (closedByUser) return;
+    if (location.hash === "#owner" && typeof openPanel === "function") {
+      openPanel("cats");
+    }
+    const p = document.getElementById("ccPanel");
+    if (p) {
+      p.style.setProperty("display", "block", "important");
+      p.style.setProperty("visibility", "visible", "important");
+      p.style.setProperty("opacity", "1", "important");
+      p.style.setProperty("z-index", "999999", "important");
     }
   };
 
-  setInterval(paint,400);
-  document.addEventListener("click",()=>setTimeout(paint,80),true);
+  const closeAllPanels = () => {
+    closedByUser = true;
+    killOldShell();
+    const p = document.getElementById("ccPanel");
+    if (p) p.style.setProperty("display", "none", "important");
+    if (location.hash === "#owner") {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  };
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const label = (btn.textContent || "").trim();
+    if (label === "×" || label === "✕") {
+      closeAllPanels();
+      return;
+    }
+    setTimeout(killOldShell, 50);
+  }, true);
+
+  window.addEventListener("hashchange", () => {
+    if (location.hash === "#owner") {
+      closedByUser = false;
+      showNewOnly();
+      setTimeout(showNewOnly, 150);
+      setTimeout(showNewOnly, 400);
+    } else {
+      killOldShell();
+    }
+  });
+
+  const obs = new MutationObserver(() => {
+    if (document.getElementById("ccAdminShell")) {
+      killOldShell();
+      if (!closedByUser && location.hash === "#owner") showNewOnly();
+    }
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+
+  [100, 350, 800].forEach(d => setTimeout(showNewOnly, d));
 })();
 </script>
