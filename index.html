@@ -2443,3 +2443,56 @@ setInterval(function(){
   setInterval(drawB, 500);
 })();
 </script>
+<script>
+(function(){
+  const PK="cc_p1", BK="cc_b1";
+  let ps=JSON.parse(localStorage.getItem(PK)||"[]"), bs=JSON.parse(localStorage.getItem(BK)||'{"name":"Cutie Corner","tag":"","logo":""}'), img="", lg="";
+  const saveP=()=>localStorage.setItem(PK,JSON.stringify(ps));
+  const saveB=()=>{localStorage.setItem(BK,JSON.stringify(bs));applyB();};
+  function applyB(){
+    if(bs.logo)document.querySelectorAll("header img,.logo img").forEach(i=>i.src=bs.logo);
+    if(bs.name){document.title=bs.name;document.querySelectorAll("header h1,.brand-name").forEach(e=>e.textContent=bs.name);}
+  }
+  window.ccDP=i=>{ps.splice(i,1);saveP();run();};
+  window.ccEP=(i,v)=>{ps[i].price=+v||0;saveP();};
+  function run(){
+    document.querySelectorAll("div,section").forEach(e=>{
+      const t=e.innerText||"";
+      if(t.includes("Cutie Corner Admin")&&t.includes("UNLOCK"))e.style.setProperty("display","none","important");
+    });
+    const box=Array.from(document.querySelectorAll("div,section")).find(x=>(x.innerText||"").includes("لوحة التحكم الشاملة")&&(x.innerText||"").includes("إدارة الأصناف"));
+    if(!box||!box.firstElementChild)return;
+    let bar=document.getElementById("ccB"), view=document.getElementById("ccV");
+    if(!bar){
+      bar=document.createElement("div"); bar.id="ccB";
+      bar.style.cssText="display:flex;gap:6px;padding:8px 12px;background:#fdf2f4";
+      ["الأصناف","المنتجات","اللوغو والواجهة"].forEach((lbl,idx)=>{
+        const b=document.createElement("button"); b.textContent=lbl;
+        b.style.cssText="flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-size:11px;font-weight:800;cursor:pointer";
+        b.onclick=()=>{window.ccT=idx;run();};
+        bar.appendChild(b);
+      });
+      box.firstElementChild.insertAdjacentElement("afterend",bar);
+    }
+    if(!view){view=document.createElement("div");view.id="ccV";view.style.padding="12px";bar.insertAdjacentElement("afterend",view);}
+    const mode=window.ccT||0;
+    bar.querySelectorAll("button").forEach((b,i)=>{b.style.background=i===mode?"#6b0f1a":"#fff";b.style.color=i===mode?"#fff":"#6b0f1a";});
+    const after=Array.from(view.parentElement.children).slice(Array.from(view.parentElement.children).indexOf(view)+1);
+    if(mode===0){view.style.display="none";after.forEach(n=>n.style.display="");return;}
+    after.forEach(n=>n.style.display="none"); view.style.display="block";
+    if(mode===1){
+      view.innerHTML='<input id="n" placeholder="اسم المنتج" style="width:100%;padding:8px;margin-bottom:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><input id="p" type="number" placeholder="السعر DA" style="width:100%;padding:8px;margin-bottom:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><input id="f" type="file" accept="image/*" style="margin-bottom:6px"><button id="a" style="width:100%;padding:9px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800;margin-bottom:8px">+ إضافة</button>'+
+      ps.map((x,i)=>`<div style="display:flex;align-items:center;gap:6px;padding:6px;border:1px solid #eee;border-radius:8px;margin-bottom:5px">${x.img?`<img src="${x.img}" style="width:34px;height:34px;object-fit:cover;border-radius:6px">`:""}<span style="flex:1;font-size:12px;font-weight:700">${x.name}</span><input type="number" value="${x.price}" onchange="ccEP(${i},this.value)" style="width:68px;padding:4px"><button onclick="ccDP(${i})" style="background:#fee2e2;color:#b91c1c;border:0;border-radius:6px;padding:4px 7px">حذف</button></div>`).join("");
+      f.onchange=e=>{const r=new FileReader();r.onload=()=>img=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0]);};
+      a.onclick=()=>{if(!n.value.trim())return;ps.unshift({name:n.value.trim(),price:+p.value||0,img});img="";saveP();run();};
+    }else{
+      view.innerHTML=`<input id="l" type="file" accept="image/*" style="margin-bottom:8px"><input id="bn" value="${bs.name||""}" placeholder="اسم الماركة" style="width:100%;padding:8px;margin-bottom:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><input id="bt" value="${bs.tag||""}" placeholder="عبارة الواجهة" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><button id="bs" style="width:100%;padding:9px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800">حفظ</button>`;
+      l.onchange=e=>{const r=new FileReader();r.onload=()=>lg=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0]);};
+      bs.onclick=()=>{if(lg)bs.logo=lg;bs.name=bn.value.trim()||"Cutie Corner";bs.tag=bt.value.trim();saveB();run();};
+    }
+  }
+  window.addEventListener("load",applyB);
+  setInterval(run,400);
+})();
+        </script>
+        
