@@ -2764,48 +2764,29 @@ setInterval(function(){
 </script>
 <script>
 (()=>{
-  const showNewHideOld = () => {
-    const oldShell = document.getElementById("ccAdminShell");
-    if (oldShell) {
-      oldShell.style.setProperty("display", "none", "important");
-      oldShell.style.setProperty("visibility", "hidden", "important");
+  const keepOldOnly = () => {
+    const newPanel = document.getElementById("ccPanel");
+    if (newPanel) {
+      newPanel.style.setProperty("display", "none", "important");
+      newPanel.style.setProperty("visibility", "hidden", "important");
+      newPanel.style.setProperty("opacity", "0", "important");
     }
 
-    const newPanel = document.getElementById("ccPanel");
-    if (!newPanel) return;
-
-    if (location.hash === "#owner") {
-      if (typeof openPanel === "function" && newPanel.style.display === "none") {
-        openPanel("cats");
-      }
-      newPanel.style.setProperty("display", "block", "important");
-      newPanel.style.setProperty("visibility", "visible", "important");
-      newPanel.style.setProperty("opacity", "1", "important");
-      newPanel.style.setProperty("z-index", "999999", "important");
-    } else {
-      newPanel.style.setProperty("display", "none", "important");
+    const oldShell = document.getElementById("ccAdminShell");
+    if (oldShell && location.hash === "#owner") {
+      oldShell.style.setProperty("display", "block", "important");
+      oldShell.style.setProperty("visibility", "visible", "important");
+      oldShell.style.setProperty("opacity", "1", "important");
+      oldShell.style.setProperty("z-index", "999999", "important");
     }
   };
 
   window.addEventListener("load", () => {
-    showNewHideOld();
-    setTimeout(showNewHideOld, 400);
-    setTimeout(showNewHideOld, 1000);
+    keepOldOnly();
+    setTimeout(keepOldOnly, 400);
+    setTimeout(keepOldOnly, 1000);
   });
 
-  window.addEventListener("hashchange", showNewHideOld);
-
-  document.addEventListener("click", e => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const txt = (btn.textContent || "").trim();
-    if (txt === "×" || txt === "✕") {
-      const newPanel = document.getElementById("ccPanel");
-      if (newPanel) newPanel.style.setProperty("display", "none", "important");
-      if (location.hash === "#owner") {
-        history.replaceState(null, "", location.pathname + location.search);
-      }
-    }
-  }, true);
+  window.addEventListener("hashchange", keepOldOnly);
 })();
 </script>
