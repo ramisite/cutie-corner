@@ -2764,61 +2764,43 @@ setInterval(function(){
 </script>
 <script>
 (()=>{
-  let lockedClosed = false;
-
-  const cleanOld = () => {
-    const old = document.getElementById("ccAdminShell");
-    if (old) old.remove();
+  const killNewKeepOld = () => {
+    const newPanel = document.getElementById("ccPanel");
+    if (newPanel) {
+      newPanel.style.setProperty("display", "none", "important");
+      newPanel.style.setProperty("visibility", "hidden", "important");
+      newPanel.style.setProperty("opacity", "0", "important");
+    }
 
     document.querySelectorAll("div, section").forEach(el => {
-      if (el.id === "ccPanel" || el.closest("#ccPanel")) return;
+      if (el.id === "ccAdminShell" || el.closest("#ccAdminShell")) return;
       const t = (el.innerText || "").trim();
       if (t.includes("لوحة تحكم Cutie Corner") && t.includes("الأصناف الحالية:")) {
-        el.remove();
+        el.style.setProperty("display", "none", "important");
       }
     });
-  };
 
-  const applyState = () => {
-    cleanOld();
-    const panel = document.getElementById("ccPanel");
-    if (!panel) return;
-
-    if (location.hash === "#owner" && !lockedClosed) {
-      if (typeof openPanel === "function" && panel.style.display === "none") {
-        openPanel("cats");
-      }
-      panel.style.display = "block";
-      panel.style.visibility = "visible";
-      panel.style.opacity = "1";
-      panel.style.zIndex = "999999";
-    } else {
-      panel.style.display = "none";
+    const oldShell = document.getElementById("ccAdminShell");
+    if (oldShell && location.hash === "#owner") {
+      oldShell.style.setProperty("display", "block", "important");
+      oldShell.style.setProperty("visibility", "visible", "important");
+      oldShell.style.setProperty("opacity", "1", "important");
+      oldShell.style.setProperty("z-index", "999999", "important");
     }
   };
 
   window.addEventListener("load", () => {
-    lockedClosed = false;
-    setTimeout(applyState, 600);
+    killNewKeepOld();
+    setTimeout(killNewKeepOld, 300);
+    setTimeout(killNewKeepOld, 900);
   });
 
   window.addEventListener("hashchange", () => {
-    lockedClosed = false;
-    applyState();
+    killNewKeepOld();
+    setTimeout(killNewKeepOld, 250);
   });
 
-  document.addEventListener("click", e => {
-    const btn = e.target.closest("button");
-    if (!btn) return;
-    const txt = (btn.textContent || "").trim();
-    if (txt === "×" || txt === "✕") {
-      lockedClosed = true;
-      const panel = document.getElementById("ccPanel");
-      if (panel) panel.style.display = "none";
-      if (location.hash === "#owner") {
-        history.replaceState(null, "", location.pathname + location.search);
-      }
-    }
-  }, true);
+  const obs = new MutationObserver(killNewKeepOld);
+  obs.observe(document.documentElement, { childList: true, subtree: true });
 })();
 </script>
