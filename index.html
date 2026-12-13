@@ -2764,43 +2764,48 @@ setInterval(function(){
 </script>
 <script>
 (()=>{
-  const killNewKeepOld = () => {
-    const newPanel = document.getElementById("ccPanel");
-    if (newPanel) {
-      newPanel.style.setProperty("display", "none", "important");
-      newPanel.style.setProperty("visibility", "hidden", "important");
-      newPanel.style.setProperty("opacity", "0", "important");
+  const showNewHideOld = () => {
+    const oldShell = document.getElementById("ccAdminShell");
+    if (oldShell) {
+      oldShell.style.setProperty("display", "none", "important");
+      oldShell.style.setProperty("visibility", "hidden", "important");
     }
 
-    document.querySelectorAll("div, section").forEach(el => {
-      if (el.id === "ccAdminShell" || el.closest("#ccAdminShell")) return;
-      const t = (el.innerText || "").trim();
-      if (t.includes("لوحة تحكم Cutie Corner") && t.includes("الأصناف الحالية:")) {
-        el.style.setProperty("display", "none", "important");
-      }
-    });
+    const newPanel = document.getElementById("ccPanel");
+    if (!newPanel) return;
 
-    const oldShell = document.getElementById("ccAdminShell");
-    if (oldShell && location.hash === "#owner") {
-      oldShell.style.setProperty("display", "block", "important");
-      oldShell.style.setProperty("visibility", "visible", "important");
-      oldShell.style.setProperty("opacity", "1", "important");
-      oldShell.style.setProperty("z-index", "999999", "important");
+    if (location.hash === "#owner") {
+      if (typeof openPanel === "function" && newPanel.style.display === "none") {
+        openPanel("cats");
+      }
+      newPanel.style.setProperty("display", "block", "important");
+      newPanel.style.setProperty("visibility", "visible", "important");
+      newPanel.style.setProperty("opacity", "1", "important");
+      newPanel.style.setProperty("z-index", "999999", "important");
+    } else {
+      newPanel.style.setProperty("display", "none", "important");
     }
   };
 
   window.addEventListener("load", () => {
-    killNewKeepOld();
-    setTimeout(killNewKeepOld, 300);
-    setTimeout(killNewKeepOld, 900);
+    showNewHideOld();
+    setTimeout(showNewHideOld, 400);
+    setTimeout(showNewHideOld, 1000);
   });
 
-  window.addEventListener("hashchange", () => {
-    killNewKeepOld();
-    setTimeout(killNewKeepOld, 250);
-  });
+  window.addEventListener("hashchange", showNewHideOld);
 
-  const obs = new MutationObserver(killNewKeepOld);
-  obs.observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+    if (txt === "×" || txt === "✕") {
+      const newPanel = document.getElementById("ccPanel");
+      if (newPanel) newPanel.style.setProperty("display", "none", "important");
+      if (location.hash === "#owner") {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    }
+  }, true);
 })();
 </script>
