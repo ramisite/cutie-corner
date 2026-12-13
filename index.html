@@ -2495,4 +2495,50 @@ setInterval(function(){
   setInterval(run,400);
 })();
         </script>
-        
+<script>
+setInterval(function(){
+  const bars = Array.from(document.querySelectorAll("#ccB"));
+  bars.slice(1).forEach(b => b.remove());
+  const bar = bars[0], view = document.getElementById("ccV");
+  if(!bar) return;
+  const card = bar.closest("div[class], div[style]")?.parentElement;
+  if(card){
+    card.style.background = "#fff";
+    card.style.borderRadius = "18px";
+    card.style.overflow = "hidden";
+    card.style.position = "relative";
+    card.style.zIndex = "9999";
+    if(bar.parentElement !== card) card.appendChild(bar);
+    if(view && view.parentElement !== card) card.appendChild(view);
+  }
+  const mode = window.ccT || 0;
+  if(card){
+    Array.from(card.children).forEach(ch => {
+      if(ch === bar || ch === view) return;
+      const isHdr = (ch.innerText||"").includes("لوحة التحكم الشاملة");
+      ch.style.display = (isHdr || mode === 0) ? "" : "none";
+    });
+  }
+  if(view){
+    view.style.background = "#fff";
+    view.style.color = "#111";
+    view.style.display = mode === 0 ? "none" : "block";
+  }
+}, 250);
+</script>
+<script>
+setInterval(function(){
+  const adminOpen = Array.from(document.querySelectorAll("div,section")).some(
+    el => (el.innerText||"").includes("لوحة التحكم الشاملة") && el.offsetParent !== null
+  );
+  document.querySelectorAll("div,section,nav").forEach(el => {
+    if(el.closest("[data-cc-main='1']") || el.closest("#ccB") || el.closest("#ccV")) return;
+    const txt = (el.innerText||"").trim();
+    const hasFilter = txt.includes("الكل") && (txt.includes("KEYCHAINS") || txt.includes("MODELS"));
+    const smallBar = el.children.length >= 2 && el.children.length <= 8 && txt.length < 120;
+    if(hasFilter && smallBar && !adminOpen){
+      el.style.setProperty("display", "none", "important");
+    }
+  });
+}, 250);
+</script>
