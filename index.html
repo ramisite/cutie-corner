@@ -2764,28 +2764,28 @@ setInterval(function(){
 </script>
 <script>
 (()=>{
-  const fix=()=>{
+  let closed=false;
+  const hideOld=()=>{
     document.querySelectorAll("body>*").forEach(e=>{
-      if(e.id==="ccPanel"||e.tagName==="SCRIPT")return;
+      if(e.tagName==="SCRIPT")return;
       const t=(e.innerText||"").trim();
-      if((t.includes("المنتجات")&&t.includes("اللوغو والواجهة")&&e.offsetHeight<200)||t.includes("أدخل الرمز السري لفتح لوحة المالك")||t.includes("الأصناف الحالية:")){
+      if((t.includes("المنتجات")&&t.includes("اللوغو والواجهة")&&e.offsetHeight<200)||t.includes("أدخل الرمز السري لفتح لوحة المالك")){
         e.style.setProperty("display","none","important");
       }
     });
-    const p=document.getElementById("ccPanel");
-    if(p&&(p.style.display==="flex"||location.hash==="#owner")){
-      p.style.setProperty("z-index","2147483647","important");
-      p.style.setProperty("display","flex","important");
-    }
   };
-  document.addEventListener("keydown",e=>{
-    if(!["INPUT","TEXTAREA","SELECT"].includes(e.target?.tagName)&&e.key==="1"){
-      setTimeout(()=>{if(typeof openPanel==="function")openPanel("cats");fix();},150);
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("button");
+    if(!b)return;
+    if(b.textContent.trim()==="×"||b.textContent.trim()==="✕"){
+      closed=true;
+      if(location.hash==="#owner")history.replaceState(null,"",location.pathname+location.search);
     }
+  },true);
+  window.addEventListener("hashchange",()=>{
+    if(location.hash==="#owner"){closed=false;if(typeof openPanel==="function")openPanel("cats");}
+    hideOld();
   });
-  window.addEventListener("hashchange",()=>{if(location.hash==="#owner"&&typeof openPanel==="function")openPanel("cats");setTimeout(fix,120);});
-  [100,400,1000,2000].forEach(d=>setTimeout(fix,d));
-  setInterval(fix,1200);
+  setTimeout(()=>{hideOld();if(location.hash==="#owner"&&!closed&&typeof openPanel==="function")openPanel("cats");},250);
 })();
 </script>
-
