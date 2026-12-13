@@ -2542,3 +2542,87 @@ setInterval(function(){
   });
 }, 250);
 </script>
+<script>
+(function(){
+  const PK="cc_p_ok", BK="cc_b_ok";
+  let ps=JSON.parse(localStorage.getItem(PK)||"[]"), bs=JSON.parse(localStorage.getItem(BK)||'{"name":"Cutie Corner","tag":"","logo":""}'), img="", lg="";
+  const sp=()=>localStorage.setItem(PK,JSON.stringify(ps));
+  const sb=()=>{localStorage.setItem(BK,JSON.stringify(bs));applyB();};
+  function applyB(){
+    if(bs.logo)document.querySelectorAll("header img,.logo img").forEach(i=>{if(!i.closest("#ccPanel"))i.src=bs.logo;});
+    if(bs.name){document.title=bs.name;document.querySelectorAll("header h1,.brand-name").forEach(e=>{if(!e.closest("#ccPanel"))e.textContent=bs.name;});}
+  }
+  const origPrompt = window.prompt;
+  window.prompt = function(msg){
+    if(String(msg||"").includes("رمز") || String(msg||"").toLowerCase().includes("pin")){
+      window.ccUnlocked = true;
+      setTimeout(openPanel, 50);
+      return "1234";
+    }
+    return origPrompt ? origPrompt.apply(this, arguments) : null;
+  };
+  window.ccDelP = i=>{ps.splice(i,1);sp();drawPanel("prods");};
+  window.ccEdP  = (i,v)=>{ps[i].price=+v||0;sp();};
+  function drawPanel(tab="cats"){
+    let p = document.getElementById("ccPanel");
+    if(!p){
+      p = document.createElement("div"); p.id = "ccPanel"; p.dir = "rtl";
+      p.style.cssText = "position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px";
+      document.body.appendChild(p);
+    }
+    p.style.display = "flex";
+    const cats = Array.from(document.querySelectorAll("button,span,b")).map(x=>(x.textContent||"").trim()).filter(t=>["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"].includes(t));
+    const uCats = cats.length ? [...new Set(cats)] : ["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"];
+    p.innerHTML = `<div style="width:100%;max-width:440px;max-height:86vh;overflow:auto;background:#fff;border-radius:16px;font-family:sans-serif;box-shadow:0 12px 35px rgba(0,0,0,.3)">
+      <div style="background:#6b0f1a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center">
+        <b>لوحة تحكم Cutie Corner</b>
+        <button id="ccClose" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;padding:10px;background:#fdf2f4">
+        <button data-t="cats" style="flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-weight:800;font-size:12px;background:${tab==="cats"?"#6b0f1a":"#fff"};color:${tab==="cats"?"#fff":"#6b0f1a"}">الأصناف</button>
+        <button data-t="prods" style="flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-weight:800;font-size:12px;background:${tab==="prods"?"#6b0f1a":"#fff"};color:${tab==="prods"?"#fff":"#6b0f1a"}">المنتجات</button>
+        <button data-t="brand" style="flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-weight:800;font-size:12px;background:${tab==="brand"?"#6b0f1a":"#fff"};color:${tab==="brand"?"#fff":"#6b0f1a"}">اللوغو والواجهة</button>
+      </div>
+      <div id="ccBody" style="padding:14px"></div>
+    </div>`;
+    p.querySelector("#ccClose").onclick = ()=>{p.style.display="none";};
+    p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>drawPanel(b.dataset.t));
+    const b = p.querySelector("#ccBody");
+    if(tab==="cats"){
+      b.innerHTML = `<div style="font-weight:800;margin-bottom:8px">الأصناف الحالية:</div>` + uCats.map(c=>`<div style="padding:9px 12px;border:1px solid #eee;border-radius:10px;margin-bottom:6px;font-weight:700">${c}</div>`).join("");
+    }else if(tab==="prods"){
+      b.innerHTML = `<input id="pn" placeholder="اسم المنتج" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><input id="pp" type="number" placeholder="السعر DA" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><input id="pf" type="file" accept="image/*" style="margin-bottom:8px"><button id="pa" style="width:100%;padding:10px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800;margin-bottom:10px">+ إضافة منتج</button>` +
+      ps.map((x,i)=>`<div style="display:flex;align-items:center;gap:7px;padding:7px;border:1px solid #eee;border-radius:8px;margin-bottom:6px">${x.img?`<img src="${x.img}" style="width:38px;height:38px;object-fit:cover;border-radius:6px">`:""}<span style="flex:1;font-size:12px;font-weight:700">${x.name}</span><input type="number" value="${x.price}" onchange="ccEdP(${i},this.value)" style="width:72px;padding:5px"><button onclick="ccDelP(${i})" style="background:#fee2e2;color:#b91c1c;border:0;border-radius:6px;padding:5px 8px;font-weight:700">حذف</button></div>`).join("");
+      b.querySelector("#pf").onchange = e=>{const r=new FileReader();r.onload=()=>img=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0]);};
+      b.querySelector("#pa").onclick = ()=>{const n=b.querySelector("#pn").value.trim();const pr=+b.querySelector("#pp").value||0;if(!n)return;ps.unshift({name:n,price:pr,img});img="";sp();drawPanel("prods");};
+    }else{
+      b.innerHTML = `<input id="bl" type="file" accept="image/*" style="margin-bottom:8px"><input id="bn" value="${bs.name||""}" placeholder="اسم الماركة" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><input id="bt" value="${bs.tag||""}" placeholder="عبارة الواجهة" style="width:100%;padding:9px;margin-bottom:9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box"><button id="bs" style="width:100%;padding:10px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800">حفظ اللوغو والواجهة</button>`;
+      b.querySelector("#bl").onchange = e=>{const r=new FileReader();r.onload=()=>lg=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0]);};
+      b.querySelector("#bs").onclick = ()=>{if(lg)bs.logo=lg;bs.name=b.querySelector("#bn").value.trim()||"Cutie Corner";bs.tag=b.querySelector("#bt").value.trim();sb();drawPanel("brand");};
+    }
+  }
+  function openPanel(){
+    document.querySelectorAll("div,section").forEach(e=>{
+      if(e.id==="ccPanel"||e.closest("#ccPanel"))return;
+      const t=e.innerText||"";
+      if(t.includes("Cutie Corner Admin")&&t.includes("UNLOCK"))e.style.setProperty("display","none","important");
+    });
+    drawPanel("cats");
+  }
+  setInterval(()=>{
+    const pOpen = document.getElementById("ccPanel") && document.getElementById("ccPanel").style.display === "flex";
+    document.querySelectorAll("div,section,nav").forEach(el=>{
+      if(el.id==="ccPanel"||el.closest("#ccPanel"))return;
+      const t=(el.innerText||"").trim();
+      if(t.includes("الكل") && t.includes("KEYCHAINS") && t.includes("MODELS") && el.children.length<=8 && t.length<120 && !pOpen){
+        el.style.setProperty("display","none","important");
+      }
+    });
+    if(location.hash==="#owner" && !window.ccAutoShown){
+      window.ccAutoShown = true;
+      setTimeout(openPanel, 600);
+    }
+  }, 400);
+  window.addEventListener("load", applyB);
+})();
+</script>
