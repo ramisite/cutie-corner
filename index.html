@@ -2626,3 +2626,22 @@ setInterval(function(){
   window.addEventListener("load", applyB);
 })();
 </script>
+<script>
+setInterval(function(){
+  const bars = Array.from(document.querySelectorAll("#ccB"));
+  bars.slice(1).forEach(b => b.remove());
+  const oldBox = Array.from(document.querySelectorAll("div,section")).find(
+    el => (el.innerText||"").includes("لوحة التحكم الشاملة") && (el.innerText||"").includes("إدارة الأصناف")
+  );
+  if(oldBox){
+    oldBox.style.setProperty("display", "none", "important");
+  }
+  document.querySelectorAll("div,section").forEach(el => {
+    if(el.id==="ccPanel" || el.closest("#ccPanel")) return;
+    const h = el.getBoundingClientRect().height;
+    if(h > 500 && !el.querySelector("img,button,input") && (el.innerText||"").trim().length < 30){
+      el.style.setProperty("display", "none", "important");
+    }
+  });
+}, 250);
+</script>
