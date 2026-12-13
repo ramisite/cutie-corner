@@ -2645,3 +2645,140 @@ setInterval(function(){
   });
 }, 250);
 </script>
+<style id="ccHideStyle">
+  [data-cc-old], .cc-old-filter { display: none !important; }
+</style>
+<script>
+(function(){
+  const CK="cc_cats_v2", PK="cc_prods_v2", BK="cc_brand_v2";
+  const defCats=["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"];
+  let cats = JSON.parse(localStorage.getItem(CK)||"null") || defCats.slice();
+  let ps   = JSON.parse(localStorage.getItem(PK)||"[]");
+  let bs   = JSON.parse(localStorage.getItem(BK)||'{"name":"Cutie Corner","tag":"","logo":""}');
+  let curTab="cats", img="", lg="";
+
+  const sC=()=>localStorage.setItem(CK,JSON.stringify(cats));
+  const sP=()=>localStorage.setItem(PK,JSON.stringify(ps));
+  const sB=()=>{localStorage.setItem(BK,JSON.stringify(bs));applyB();};
+
+  function applyB(){
+    if(bs.logo)document.querySelectorAll("header img,.logo img").forEach(i=>{if(!i.closest("#ccPanel"))i.src=bs.logo;});
+    if(bs.name){document.title=bs.name;document.querySelectorAll("header h1,.brand-name").forEach(e=>{if(!e.closest("#ccPanel"))e.textContent=bs.name;});}
+  }
+
+  function cleanPage(){
+    const pOpen = !!document.getElementById("ccPanel") && document.getElementById("ccPanel").style.display==="flex";
+    document.querySelectorAll("div,section,nav").forEach(el=>{
+      if(el.id==="ccPanel"||el.closest("#ccPanel"))return;
+      const t=(el.innerText||"").trim();
+      const isOldAdmin = (t.includes("Cutie Corner Admin")&&t.includes("UNLOCK")) || (t.includes("لوحة التحكم الشاملة")&&t.includes("إدارة الأصناف"));
+      const isTopFilter = t.includes("الكل") && (t.includes("KEYCHAINS")||t.includes("MODELS")) && el.children.length<=8 && t.length<140;
+      if(isOldAdmin || (isTopFilter && !pOpen)){
+        el.style.setProperty("display","none","important");
+      }
+    });
+  }
+
+  const origPrompt = window.prompt;
+  window.prompt = function(msg){
+    if(String(msg||"").includes("رمز") || String(msg||"").toLowerCase().includes("pin")){
+      setTimeout(()=>openPanel("cats"), 40);
+      return "1234";
+    }
+    return origPrompt ? origPrompt.apply(this, arguments) : null;
+  };
+
+  window.ccAddCat = ()=>{
+    const inp=document.getElementById("ccNewCat");
+    const v=(inp?.value||"").trim();
+    if(!v || cats.includes(v))return;
+    cats.push(v); sC(); draw("cats");
+  };
+  window.ccRenCat = (i,v)=>{
+    const nv=(v||"").trim();
+    if(!nv)return;
+    cats[i]=nv; sC(); draw("cats");
+  };
+  window.ccDelCat = i=>{ cats.splice(i,1); sC(); draw("cats"); };
+
+  window.ccAddP = ()=>{
+    const n=(document.getElementById("pn")?.value||"").trim();
+    const pr=+(document.getElementById("pp")?.value||0);
+    const cat=document.getElementById("pc")?.value || cats[0] || "GENERAL";
+    if(!n)return;
+    ps.unshift({name:n, price:pr, cat, img});
+    img=""; sP(); draw("prods");
+  };
+  window.ccEdP = (i,k,v)=>{
+    ps[i][k] = k==="price" ? (+v||0) : v;
+    sP();
+  };
+  window.ccDelP = i=>{ ps.splice(i,1); sP(); draw("prods"); };
+
+  function draw(tab){
+    if(tab) curTab=tab;
+    let p=document.getElementById("ccPanel");
+    if(!p){
+      p=document.createElement("div"); p.id="ccPanel"; p.dir="rtl";
+      p.style.cssText="position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px";
+      document.body.appendChild(p);
+    }
+    p.style.display="flex";
+    const opts = cats.map(c=>`<option value="${c.replace(/"/g,"&quot;")}">${c}</option>`).join("");
+    p.innerHTML=`<div style="width:100%;max-width:450px;max-height:88vh;overflow:auto;background:#fff;border-radius:16px;font-family:sans-serif;box-shadow:0 12px 35px rgba(0,0,0,.3)">
+      <div style="background:#6b0f1a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center">
+        <b>لوحة تحكم Cutie Corner</b>
+        <button id="ccX" style="background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:8px;padding:4px 10px;font-weight:800;cursor:pointer">✕</button>
+      </div>
+      <div style="display:flex;gap:6px;padding:10px;background:#fdf2f4">
+        <button data-t="cats" style="flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-weight:800;font-size:12px;background:${curTab==="cats"?"#6b0f1a":"#fff"};color:${curTab==="cats"?"#fff":"#6b0f1a"}">الأصناف</button>
+        <button data-t="prods" style="flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-weight:800;font-size:12px;background:${curTab==="prods"?"#6b0f1a":"#fff"};color:${curTab==="prods"?"#fff":"#6b0f1a"}">المنتجات</button>
+        <button data-t="brand" style="flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-weight:800;font-size:12px;background:${curTab==="brand"?"#6b0f1a":"#fff"};color:${curTab==="brand"?"#fff":"#6b0f1a"}">اللوغو والواجهة</button>
+      </div>
+      <div id="ccBdy" style="padding:14px"></div>
+    </div>`;
+    p.querySelector("#ccX").onclick=()=>{p.style.display="none";};
+    p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>draw(b.dataset.t));
+    const b=p.querySelector("#ccBdy");
+
+    if(curTab==="cats"){
+      b.innerHTML=`<div style="display:flex;gap:6px;margin-bottom:10px">
+        <input id="ccNewCat" placeholder="اسم صنف جديد (مثال: STICKERS)" style="flex:1;padding:9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
+        <button onclick="ccAddCat()" style="padding:9px 14px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800">+ إضافة</button>
+      </div>` + cats.map((c,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+        <input value="${c.replace(/"/g,"&quot;")}" onchange="ccRenCat(${i},this.value)" style="flex:1;padding:8px;border:1px solid #eee;border-radius:8px;font-weight:700">
+        <button onclick="ccDelCat(${i})" style="background:#fee2e2;color:#b91c1c;border:0;border-radius:8px;padding:8px 10px;font-weight:700">حذف</button>
+      </div>`).join("");
+    }else if(curTab==="prods"){
+      b.innerHTML=`<input id="pn" placeholder="اسم المنتج" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
+      <input id="pp" type="number" placeholder="السعر DA" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
+      <select id="pc" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;background:#fff;box-sizing:border-box">${opts}</select>
+      <input id="pf" type="file" accept="image/*" style="margin-bottom:8px">
+      <button onclick="ccAddP()" style="width:100%;padding:10px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800;margin-bottom:10px">+ إضافة منتج</button>` +
+      ps.map((x,i)=>`<div style="display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #eee;border-radius:8px;margin-bottom:6px">
+        ${x.img?`<img src="${x.img}" style="width:36px;height:36px;object-fit:cover;border-radius:6px">`:""}
+        <div style="flex:1;min-width:0">
+          <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${x.name}</div>
+          <select onchange="ccEdP(${i},'cat',this.value)" style="font-size:11px;margin-top:3px;padding:2px 4px;border:1px solid #ddd;border-radius:5px">${cats.map(c=>`<option value="${c.replace(/"/g,"&quot;")}" ${x.cat===c?"selected":""}>${c}</option>`).join("")}</select>
+        </div>
+        <input type="number" value="${x.price}" onchange="ccEdP(${i},'price',this.value)" style="width:68px;padding:5px">
+        <button onclick="ccDelP(${i})" style="background:#fee2e2;color:#b91c1c;border:0;border-radius:6px;padding:5px 8px;font-weight:700">حذف</button>
+      </div>`).join("");
+      b.querySelector("#pf").onchange=e=>{const r=new FileReader();r.onload=()=>img=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0]);};
+    }else{
+      b.innerHTML=`<input id="bl" type="file" accept="image/*" style="margin-bottom:8px">
+      <input id="bn" value="${(bs.name||"").replace(/"/g,"&quot;")}" placeholder="اسم الماركة" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
+      <input id="bt" value="${(bs.tag||"").replace(/"/g,"&quot;")}" placeholder="عبارة الواجهة" style="width:100%;padding:9px;margin-bottom:9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
+      <button id="bsBtn" style="width:100%;padding:10px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800">حفظ اللوغو والواجهة</button>`;
+      b.querySelector("#bl").onchange=e=>{const r=new FileReader();r.onload=()=>lg=r.result;if(e.target.files[0])r.readAsDataURL(e.target.files[0]);};
+      b.querySelector("#bsBtn").onclick=()=>{if(lg)bs.logo=lg;bs.name=b.querySelector("#bn").value.trim()||"Cutie Corner";bs.tag=b.querySelector("#bt").value.trim();sB();draw("brand");};
+    }
+  }
+
+  function openPanel(t="cats"){ cleanPage(); draw(t); }
+
+  cleanPage();
+  setInterval(cleanPage, 120);
+  window.addEventListener("load", ()=>{ applyB(); cleanPage(); if(location.hash==="#owner" && !window.ccAuto){ window.ccAuto=true; setTimeout(()=>openPanel("cats"),300); } });
+})();
+</script>
