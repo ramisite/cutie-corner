@@ -2762,4 +2762,31 @@ setInterval(function(){
   });
 })();
 </script>
-                                                                                                                           
+<script>
+(function(){
+  const killOld = () => {
+    document.querySelectorAll("div,section").forEach(el => {
+      if(el.id==="ccPanel" || el.closest("#ccPanel")) return;
+      const t = (el.innerText||"").trim();
+      if((t.includes("لوحة التحكم الشاملة") && t.includes("إدارة الأصناف")) || (t.includes("Cutie Corner Admin") && t.includes("UNLOCK"))){
+        el.remove();
+      }
+    });
+  };
+  const lockTop = () => {
+    killOld();
+    const p = document.getElementById("ccPanel");
+    if(p && p.style.display==="flex"){
+      p.style.setProperty("z-index","2147483647","important");
+      p.style.setProperty("display","flex","important");
+    }
+  };
+  new MutationObserver(lockTop).observe(document.documentElement, {childList:true, subtree:true});
+  window.addEventListener("hashchange", () => {
+    killOld();
+    if(location.hash==="#owner" && typeof openPanel==="function") setTimeout(()=>openPanel("cats"), 100);
+  });
+  setInterval(lockTop, 300);
+})();
+</script>
+
