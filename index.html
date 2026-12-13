@@ -2143,3 +2143,248 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("hashchange", openCheck);
 })();
 </script>
+<script>
+(function(){
+  const PIN = "1234";
+  const DEF_CATS = ["KEYCHAINS", "GIFT SETS", "MODELS", "ACCESSORIES"];
+  let cats = JSON.parse(localStorage.getItem("cc_cats_v1") || "null") || [...DEF_CATS];
+  window.ccGetCats = () => cats;
+  window.ccSaveCats = () => {
+    localStorage.setItem("cc_cats_v1", JSON.stringify(cats));
+    if(window.ccRenderBar) window.ccRenderBar();
+    if(window.ccRenderTab) window.ccRenderTab();
+  };
+
+  function hideLegacyAdmin(){
+    document.querySelectorAll("div, section, aside, modal, dialog").forEach(el => {
+      if(el.id === "ccBox" || el.id === "ccTopBar" || el.closest("#ccBox")) return;
+      const txt = (el.innerText || "");
+      if(txt.includes("Cutie Corner Admin") && (txt.includes("المنتجات") || txt.includes("Enter admin PIN"))){
+        el.style.setProperty("display", "none", "important");
+      }
+    });
+  }
+
+  window.ccMakeShell = function(){
+    if(document.getElementById("ccBox")) return;
+    const box = document.createElement("div");
+    box.id = "ccBox";
+    box.dir = "rtl";
+    box.style.cssText = "display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:999999;overflow:auto;padding:12px;font-family:sans-serif;";
+    box.innerHTML = `
+      <div style="max-width:460px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;">
+        <div style="background:#6b0f1a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-weight:800;font-size:14px;">لوحة التحكم الشاملة • Cutie Corner</div>
+            <div style="font-size:11px;opacity:.9;">إدارة الأصناف، المنتجات، اللوغو والواجهة</div>
+          </div>
+          <button onclick="document.getElementById('ccBox').style.display='none'" style="background:#9e2a38;color:#fff;border:none;border-radius:8px;padding:6px 10px;cursor:pointer;">✕</button>
+        </div>
+        <div style="display:flex;gap:6px;padding:10px 12px;background:#fdf2f4;border-bottom:1px solid #f3d2d7;">
+          <button id="ccTabCats" onclick="ccSwitchTab('cats')" style="flex:1;padding:8px;border:none;border-radius:10px;background:#6b0f1a;color:#fff;font-weight:700;font-size:12px;cursor:pointer;">الأصناف</button>
+          <button id="ccTabProds" onclick="ccSwitchTab('prods')" style="flex:1;padding:8px;border:none;border-radius:10px;background:#fff;color:#6b0f1a;font-weight:700;font-size:12px;cursor:pointer;">المنتجات</button>
+          <button id="ccTabBrand" onclick="ccSwitchTab('brand')" style="flex:1;padding:8px;border:none;border-radius:10px;background:#fff;color:#6b0f1a;font-weight:700;font-size:12px;cursor:pointer;">اللوغو والواجهة</button>
+        </div>
+        <div id="ccBody" style="padding:14px;"></div>
+      </div>`;
+    document.body.appendChild(box);
+  };
+
+  window.ccActiveTab = "cats";
+  window.ccSwitchTab = function(t){
+    window.ccActiveTab = t;
+    ["cats","prods","brand"].forEach(k => {
+      const btn = document.getElementById("ccTab" + k[0].toUpperCase() + k.slice(1));
+      if(btn){
+        const active = (k === t);
+        btn.style.background = active ? "#6b0f1a" : "#fff";
+        btn.style.color = active ? "#fff" : "#6b0f1a";
+      }
+    });
+    if(window.ccRenderTab) window.ccRenderTab();
+  };
+
+  window.ccRenderCats = function(body){
+    body.innerHTML = `
+      <div style="font-weight:800;font-size:14px;margin-bottom:4px;">إدارة الأصناف (Categories) 🏷️</div>
+      <div style="font-size:11px;color:#666;margin-bottom:10px;">أضف أو احذف الأصناف — تتحدث أوتوماتيكياً في الفلترة.</div>
+      <input id="ccNewCat" placeholder="اسم الصنف الجديد (مثال: STICKERS)" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:10px;margin-bottom:8px;box-sizing:border-box;">
+      <button id="ccAddCatBtn" style="width:100%;padding:10px;border:none;border-radius:10px;background:#6b0f1a;color:#fff;font-weight:800;margin-bottom:12px;cursor:pointer;">إضافة صنف +</button>
+      <div style="font-weight:700;font-size:12px;margin-bottom:6px;">الأصناف الحالية (${cats.length}) :</div>
+      ${cats.map((c,i) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid #eee;border-radius:10px;margin-bottom:6px;background:#fff8f9;">
+          <b>${c}</b>
+          <button onclick="ccRmCat(${i})" style="border:none;background:#fee2e2;color:#b91c1c;padding:4px 8px;border-radius:7px;font-weight:700;cursor:pointer;">✕ حذف</button>
+        </div>`).join("")}`;
+    document.getElementById("ccAddCatBtn").onclick = () => {
+      const v = document.getElementById("ccNewCat").value.trim().toUpperCase();
+      if(v && !cats.includes(v)){ cats.push(v); window.ccSaveCats(); }
+    };
+  };
+  window.ccRmCat = function(i){ cats.splice(i,1); window.ccSaveCats(); };
+
+  window.ccRenderTab = function(){
+    const body = document.getElementById("ccBody");
+    if(!body) return;
+    if(window.ccActiveTab === "cats") window.ccRenderCats(body);
+    else if(window.ccActiveTab === "prods" && window.ccRenderProds) window.ccRenderProds(body);
+    else if(window.ccActiveTab === "brand" && window.ccRenderBrand) window.ccRenderBrand(body);
+    else body.innerHTML = `<div style="font-size:12px;color:#666;">جاري تحميل التبويب...</div>`;
+  };
+
+  setInterval(hideLegacyAdmin, 400);
+  window.addEventListener("load", () => {
+    window.ccMakeShell();
+    hideLegacyAdmin();
+    if(location.hash === "#owner" && prompt("أدخل رمز الدخول:") === PIN){
+      hideLegacyAdmin();
+      document.getElementById("ccBox").style.display = "block";
+      window.ccSwitchTab("cats");
+    }
+  });
+})();
+</script>
+<script>
+(function(){
+  const DEF_PRODS = [
+    {id:1, name:"Moto", price:2300, cat:"MODELS", badge:"", desc:"", img:""},
+    {id:2, name:"Batman matching keychain", price:1800, cat:"KEYCHAINS", badge:"", desc:"", img:""},
+    {id:3, name:"Hello Kitty bricks", price:1200, cat:"MODELS", badge:"", desc:"", img:""},
+    {id:4, name:"Mini helmet keychain", price:900, cat:"KEYCHAINS", badge:"", desc:"", img:""},
+    {id:5, name:"Shark matching keychain", price:1800, cat:"KEYCHAINS", badge:"", desc:"", img:""}
+  ];
+  let prods = JSON.parse(localStorage.getItem("cc_prods_v1") || "null") || [...DEF_PRODS];
+  let draftImg = "";
+
+  function saveProds(){
+    localStorage.setItem("cc_prods_v1", JSON.stringify(prods));
+    if(window.ccRenderTab) window.ccRenderTab();
+  }
+
+  window.ccRenderProds = function(body){
+    const cats = (window.ccGetCats && window.ccGetCats()) || ["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"];
+    body.innerHTML = `
+      <div style="font-weight:800;font-size:14px;margin-bottom:8px;">إدارة المنتجات (الأسعار، الإضافة، الصور، الحذف) 🛍️</div>
+      <input id="ccPName" placeholder="اسم المنتج" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;margin-bottom:6px;box-sizing:border-box;">
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <input id="ccPPrice" type="number" placeholder="السعر (DA)" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+        <select id="ccPCat" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;background:#fff;box-sizing:border-box;">
+          ${cats.map(c => `<option value="${c}">${c}</option>`).join("")}
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <input id="ccPBadge" placeholder="شارة (مثال: NEW)" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+        <input id="ccPDesc" placeholder="وصف قصير" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:8px;font-size:12px;">
+        <label style="display:block;margin-bottom:4px;font-weight:700;">تصويرة المنتج:</label>
+        <input id="ccPImg" type="file" accept="image/*">
+      </div>
+      <button id="ccAddProdBtn" style="width:100%;padding:10px;border:none;border-radius:10px;background:#6b0f1a;color:#fff;font-weight:800;margin-bottom:12px;cursor:pointer;">+ إضافة منتج</button>
+      <div style="font-weight:700;font-size:12px;margin-bottom:6px;">المنتجات (${prods.length}) — بدّل السعر مباشرة أو احذف:</div>
+      ${prods.map((p,i) => `
+        <div style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #eee;border-radius:10px;margin-bottom:6px;background:#fff8f9;">
+          ${p.img ? `<img src="${p.img}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;">` : `<div style="width:42px;height:42px;border-radius:8px;background:#f3d2d7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6b0f1a;">IMG</div>`}
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+            <div style="font-size:10px;color:#666;">${p.cat}${p.badge ? " • " + p.badge : ""}</div>
+          </div>
+          <input type="number" value="${p.price}" onchange="ccUpdPrice(${i}, this.value)" style="width:74px;padding:6px;border:1px solid #ddd;border-radius:8px;font-size:12px;font-weight:700;">
+          <button onclick="ccRmProd(${i})" style="border:none;background:#fee2e2;color:#b91c1c;padding:6px 8px;border-radius:8px;font-weight:700;cursor:pointer;">حذف</button>
+        </div>`).join("")}`;
+
+    document.getElementById("ccPImg").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { draftImg = r.result; };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("ccAddProdBtn").onclick = () => {
+      const name = document.getElementById("ccPName").value.trim();
+      const price = Number(document.getElementById("ccPPrice").value || 0);
+      const cat = document.getElementById("ccPCat").value;
+      const badge = document.getElementById("ccPBadge").value.trim();
+      const desc = document.getElementById("ccPDesc").value.trim();
+      if(!name) return;
+      prods.unshift({id:Date.now(), name, price, cat, badge, desc, img:draftImg});
+      draftImg = "";
+      saveProds();
+    };
+  };
+
+  window.ccUpdPrice = function(i, val){
+    if(prods[i]){ prods[i].price = Number(val || 0); saveProds(); }
+  };
+  window.ccRmProd = function(i){
+    prods.splice(i,1);
+    saveProds();
+  };
+})();
+</script>
+<script>
+(function(){
+  const DEF_BRAND = {
+    logo: "",
+    name: "Cutie Corner",
+    tagline: ""
+  };
+  let brand = JSON.parse(localStorage.getItem("cc_brand_v1") || "null") || {...DEF_BRAND};
+
+  function applyBrand(){
+    if(brand.logo){
+      document.querySelectorAll("header img, .logo img, [class*='logo'] img").forEach(img => {
+        if(!img.closest("#ccBox")) img.src = brand.logo;
+      });
+    }
+    if(brand.name){
+      document.title = brand.name;
+      document.querySelectorAll("header h1, header .brand, .brand-name, [class*='brand-title']").forEach(el => {
+        if(!el.closest("#ccBox")) el.textContent = brand.name;
+      });
+    }
+  }
+
+  function saveBrand(){
+    localStorage.setItem("cc_brand_v1", JSON.stringify(brand));
+    applyBrand();
+    if(window.ccRenderTab) window.ccRenderTab();
+  }
+
+  window.ccRenderBrand = function(body){
+    body.innerHTML = `
+      <div style="font-weight:800;font-size:14px;margin-bottom:10px;">اللوغو والواجهة 🎨</div>
+      <div style="margin-bottom:10px;font-size:12px;">
+        <label style="display:block;margin-bottom:4px;font-weight:700;">اللوغو (صورة):</label>
+        <input id="ccBLogo" type="file" accept="image/*">
+        ${brand.logo ? `<div style="margin-top:6px;"><img src="${brand.logo}" style="height:44px;border-radius:8px;object-fit:contain;"></div>` : ""}
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:block;margin-bottom:4px;font-size:12px;font-weight:700;">اسم الماركة:</label>
+        <input id="ccBName" value="${(brand.name || "").replace(/"/g,"&quot;")}" placeholder="Cutie Corner" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;margin-bottom:4px;font-size:12px;font-weight:700;">عبارة الواجهة:</label>
+        <input id="ccBTag" value="${(brand.tagline || "").replace(/"/g,"&quot;")}" placeholder="... اكتب عبارة الواجهة" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+      </div>
+      <button id="ccSaveBrandBtn" style="width:100%;padding:10px;border:none;border-radius:10px;background:#6b0f1a;color:#fff;font-weight:800;cursor:pointer;">حفظ اللوغو والواجهة</button>`;
+
+    document.getElementById("ccBLogo").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { brand.logo = r.result; };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("ccSaveBrandBtn").onclick = () => {
+      brand.name = document.getElementById("ccBName").value.trim() || "Cutie Corner";
+      brand.tagline = document.getElementById("ccBTag").value.trim();
+      saveBrand();
+    };
+  };
+
+  window.addEventListener("load", applyBrand);
+})();
+</script>
