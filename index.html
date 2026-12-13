@@ -2764,79 +2764,54 @@ setInterval(function(){
 </script>
 <script>
 (()=>{
-  let closedByUser = false;
-
-  const killOldShell = () => {
-    const shell = document.getElementById("ccAdminShell");
-    if (shell) shell.remove();
+  const cleanAndLock = () => {
+    const old = document.getElementById("ccAdminShell");
+    if (old) old.remove();
 
     document.querySelectorAll("div, section").forEach(el => {
       if (el.id === "ccPanel" || el.closest("#ccPanel")) return;
-      const txt = (el.innerText || "").trim();
-      if (
-        (txt.includes("لوحة تحكم Cutie Corner") && txt.includes("الأصناف الحالية:")) ||
-        txt.includes("أدخل الرمز السري لفتح لوحة المالك")
-      ) {
-        if (el.offsetHeight < 900) el.remove();
+      const t = (el.innerText || "").trim();
+      if (t.includes("لوحة تحكم Cutie Corner") && t.includes("الأصناف الحالية:")) {
+        el.remove();
       }
     });
-  };
 
-  const showNewOnly = () => {
-    killOldShell();
-    if (closedByUser) return;
-    if (location.hash === "#owner" && typeof openPanel === "function") {
-      openPanel("cats");
-    }
-    const p = document.getElementById("ccPanel");
-    if (p) {
-      p.style.setProperty("display", "block", "important");
-      p.style.setProperty("visibility", "visible", "important");
-      p.style.setProperty("opacity", "1", "important");
-      p.style.setProperty("z-index", "999999", "important");
+    const panel = document.getElementById("ccPanel");
+    if (panel && location.hash === "#owner") {
+      panel.style.display = "block";
+      panel.style.visibility = "visible";
+      panel.style.opacity = "1";
+      panel.style.zIndex = "999999";
     }
   };
 
-  const closeAllPanels = () => {
-    closedByUser = true;
-    killOldShell();
-    const p = document.getElementById("ccPanel");
-    if (p) p.style.setProperty("display", "none", "important");
-    if (location.hash === "#owner") {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
-  };
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      if (location.hash === "#owner" && typeof openPanel === "function") {
+        openPanel("cats");
+      }
+      cleanAndLock();
+    }, 1000);
+  });
+
+  window.addEventListener("hashchange", () => {
+    setTimeout(() => {
+      if (location.hash === "#owner" && typeof openPanel === "function") {
+        openPanel("cats");
+      }
+      cleanAndLock();
+    }, 300);
+  });
 
   document.addEventListener("click", e => {
     const btn = e.target.closest("button");
-    if (!btn) return;
-    const label = (btn.textContent || "").trim();
-    if (label === "×" || label === "✕") {
-      closeAllPanels();
-      return;
-    }
-    setTimeout(killOldShell, 50);
-  }, true);
-
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#owner") {
-      closedByUser = false;
-      showNewOnly();
-      setTimeout(showNewOnly, 150);
-      setTimeout(showNewOnly, 400);
-    } else {
-      killOldShell();
+    if (btn && (btn.textContent.trim() === "×" || btn.textContent.trim() === "✕")) {
+      const panel = document.getElementById("ccPanel");
+      if (panel) panel.style.display = "none";
+      if (location.hash === "#owner") {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
     }
   });
-
-  const obs = new MutationObserver(() => {
-    if (document.getElementById("ccAdminShell")) {
-      killOldShell();
-      if (!closedByUser && location.hash === "#owner") showNewOnly();
-    }
-  });
-  obs.observe(document.documentElement, { childList: true, subtree: true });
-
-  [100, 350, 800].forEach(d => setTimeout(showNewOnly, d));
 })();
 </script>
