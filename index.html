@@ -2762,31 +2762,3 @@ setInterval(function(){
   });
 })();
 </script>
-<script>
-(()=>{
-  const keepOldOnly = () => {
-    const newPanel = document.getElementById("ccPanel");
-    if (newPanel) {
-      newPanel.style.setProperty("display", "none", "important");
-      newPanel.style.setProperty("visibility", "hidden", "important");
-      newPanel.style.setProperty("opacity", "0", "important");
-    }
-
-    const oldShell = document.getElementById("ccAdminShell");
-    if (oldShell && location.hash === "#owner") {
-      oldShell.style.setProperty("display", "block", "important");
-      oldShell.style.setProperty("visibility", "visible", "important");
-      oldShell.style.setProperty("opacity", "1", "important");
-      oldShell.style.setProperty("z-index", "999999", "important");
-    }
-  };
-
-  window.addEventListener("load", () => {
-    keepOldOnly();
-    setTimeout(keepOldOnly, 400);
-    setTimeout(keepOldOnly, 1000);
-  });
-
-  window.addEventListener("hashchange", keepOldOnly);
-})();
-</script>
