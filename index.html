@@ -2764,29 +2764,38 @@ setInterval(function(){
 </script>
 <script>
 (function(){
-  const killOld = () => {
+  const killClutter = () => {
     document.querySelectorAll("div,section").forEach(el => {
       if(el.id==="ccPanel" || el.closest("#ccPanel")) return;
       const t = (el.innerText||"").trim();
-      if((t.includes("لوحة التحكم الشاملة") && t.includes("إدارة الأصناف")) || (t.includes("Cutie Corner Admin") && t.includes("UNLOCK"))){
+      if(
+        t.includes("أدخل الرمز السري لفتح لوحة المالك") ||
+        (t.includes("لوحة التحكم") && t.includes("ZR Express")) ||
+        (t.includes("لوحة التحكم الشاملة") && t.includes("إدارة الأصناف")) ||
+        (t.includes("Cutie Corner Admin") && t.includes("UNLOCK"))
+      ){
         el.remove();
       }
     });
   };
-  const lockTop = () => {
-    killOld();
-    const p = document.getElementById("ccPanel");
-    if(p && p.style.display==="flex"){
-      p.style.setProperty("z-index","2147483647","important");
-      p.style.setProperty("display","flex","important");
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if(!btn) return;
+    const boxText = (btn.closest("div,section")?.innerText || "");
+    if(boxText.includes("أدخل الرمز السري لفتح لوحة المالك") || btn.textContent.trim() === "دخول"){
+      e.preventDefault();
+      e.stopPropagation();
+      killClutter();
+      if(typeof openPanel === "function") openPanel("cats");
     }
-  };
-  new MutationObserver(lockTop).observe(document.documentElement, {childList:true, subtree:true});
-  window.addEventListener("hashchange", () => {
-    killOld();
-    if(location.hash==="#owner" && typeof openPanel==="function") setTimeout(()=>openPanel("cats"), 100);
-  });
-  setInterval(lockTop, 300);
+  }, true);
+
+  killClutter();
+  setTimeout(killClutter, 300);
+  setTimeout(killClutter, 900);
+  if(location.hash === "#owner" && typeof openPanel === "function"){
+    setTimeout(() => { killClutter(); openPanel("cats"); }, 250);
+  }
 })();
 </script>
-
