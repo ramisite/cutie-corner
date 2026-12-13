@@ -1910,3 +1910,30 @@ document.addEventListener("DOMContentLoaded", () => {
   setTimeout(runCircle, 500);
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const hideOffer = () => {
+    document.querySelectorAll("div, p, section").forEach(el => {
+      if (el.children.length <= 2 && el.textContent.includes("OFFRE SPÉCIALE")) {
+        el.style.display = "none";
+      }
+    });
+  };
+  hideOffer();
+  setTimeout(hideOffer, 400);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const clearDuoOffer = () => {
+    document.querySelectorAll("div, p, span").forEach(el => {
+      const t = el.textContent || "";
+      if (el.children.length <= 2 && (t.includes("2,000 DA") || t.includes("2000 DA")) && t.toLowerCase().includes("panier")) {
+        el.style.display = "none";
+      }
+    });
+  };
+  clearDuoOffer();
+  setTimeout(clearDuoOffer, 400);
+});
+</script>
