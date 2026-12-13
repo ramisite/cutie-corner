@@ -2143,3 +2143,201 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("hashchange", openCheck);
 })();
 </script>
+<script>
+(function(){
+  const DEF = [
+    {id:1, name:"Moto", price:2300, cat:"MODELS", badge:"", desc:"", img:""},
+    {id:2, name:"Batman matching keychain", price:1800, cat:"KEYCHAINS", badge:"", desc:"", img:""},
+    {id:3, name:"Hello Kitty bricks", price:1200, cat:"MODELS", badge:"", desc:"", img:""},
+    {id:4, name:"Mini helmet keychain", price:900, cat:"KEYCHAINS", badge:"", desc:"", img:""},
+    {id:5, name:"Shark matching keychain", price:1800, cat:"KEYCHAINS", badge:"", desc:"", img:""}
+  ];
+  let list = JSON.parse(localStorage.getItem("cc_p_v2") || "null") || [...DEF];
+  let imgData = "";
+
+  function save(){
+    localStorage.setItem("cc_p_v2", JSON.stringify(list));
+    drawProds();
+  }
+
+  function paintBtn(id){
+    document.querySelectorAll("#ccTabs button").forEach(b => {
+      const active = (b.id === id);
+      b.style.background = active ? "#6b0f1a" : "#fff";
+      b.style.color = active ? "#fff" : "#6b0f1a";
+    });
+  }
+
+  function drawProds(){
+    const area = document.getElementById("ccArea");
+    if(!area) return;
+    paintBtn("ccTabP");
+    const cats = (window.ccGetCats && window.ccGetCats()) || ["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"];
+    area.innerHTML = `
+      <div style="font-weight:800;font-size:14px;margin-bottom:8px;">المنتجات 🛍️</div>
+      <input id="pN" placeholder="اسم المنتج" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;margin-bottom:6px;box-sizing:border-box;">
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <input id="pPr" type="number" placeholder="السعر (DA)" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+        <select id="pCa" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;background:#fff;box-sizing:border-box;">
+          ${cats.map(c => `<option value="${c}">${c}</option>`).join("")}
+        </select>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:6px;">
+        <input id="pBa" placeholder="شارة (NEW...)" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+        <input id="pDe" placeholder="وصف قصير" style="flex:1;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:8px;font-size:12px;">
+        <label style="display:block;margin-bottom:4px;font-weight:700;">تصويرة المنتج:</label>
+        <input id="pIm" type="file" accept="image/*">
+      </div>
+      <button id="pGo" style="width:100%;padding:10px;border:none;border-radius:10px;background:#6b0f1a;color:#fff;font-weight:800;margin-bottom:12px;cursor:pointer;">+ إضافة منتج</button>
+      ${list.map((p,i) => `
+        <div style="display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #eee;border-radius:10px;margin-bottom:6px;background:#fff8f9;">
+          ${p.img ? `<img src="${p.img}" style="width:42px;height:42px;object-fit:cover;border-radius:8px;">` : `<div style="width:42px;height:42px;border-radius:8px;background:#f3d2d7;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6b0f1a;">IMG</div>`}
+          <div style="flex:1;min-width:0;">
+            <div style="font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
+            <div style="font-size:10px;color:#666;">${p.cat}${p.badge ? " • " + p.badge : ""}</div>
+          </div>
+          <input type="number" value="${p.price}" onchange="ccSetPrice(${i},this.value)" style="width:74px;padding:6px;border:1px solid #ddd;border-radius:8px;font-size:12px;font-weight:700;">
+          <button onclick="ccDelProd(${i})" style="border:none;background:#fee2e2;color:#b91c1c;padding:6px 8px;border-radius:8px;font-weight:700;cursor:pointer;">حذف</button>
+        </div>`).join("")}`;
+
+    document.getElementById("pIm").onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { imgData = r.result; };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("pGo").onclick = () => {
+      const name = document.getElementById("pN").value.trim();
+      const price = Number(document.getElementById("pPr").value || 0);
+      const cat = document.getElementById("pCa").value;
+      const badge = document.getElementById("pBa").value.trim();
+      const desc = document.getElementById("pDe").value.trim();
+      if(!name) return;
+      list.unshift({id:Date.now(), name, price, cat, badge, desc, img:imgData});
+      imgData = "";
+      save();
+    };
+  }
+
+  window.ccSetPrice = function(i, v){ if(list[i]){ list[i].price = Number(v || 0); save(); } };
+  window.ccDelProd = function(i){ list.splice(i,1); save(); };
+
+  function ensureTab(){
+    const bar = document.getElementById("ccTabs");
+    if(!bar || document.getElementById("ccTabP")) return;
+    const b = document.createElement("button");
+    b.id = "ccTabP";
+    b.textContent = "المنتجات";
+    b.style.cssText = "flex:1;padding:8px;border:none;border-radius:10px;background:#fff;color:#6b0f1a;font-weight:700;font-size:12px;cursor:pointer;";
+    b.onclick = () => window.ccOpenTab("prods");
+    bar.appendChild(b);
+  }
+
+  const oldTab = window.ccOpenTab;
+  window.ccOpenTab = function(t){
+    ensureTab();
+    if(t === "prods") return drawProds();
+    paintBtn("tCats");
+    if(oldTab) oldTab(t);
+  };
+
+  setTimeout(ensureTab, 200);
+})();
+</script>
+<script>
+(function(){
+  const DEF_B = { logo:"", name:"Cutie Corner", tag:"" };
+  let bData = JSON.parse(localStorage.getItem("cc_b_v2") || "null") || {...DEF_B};
+
+  function applyB(){
+    if(bData.logo){
+      document.querySelectorAll("header img, .logo img, [class*='logo'] img").forEach(img => {
+        if(!img.closest("#ccBox")) img.src = bData.logo;
+      });
+    }
+    if(bData.name){
+      document.title = bData.name;
+      document.querySelectorAll("header h1, header .brand, .brand-name, [class*='brand-title']").forEach(el => {
+        if(!el.closest("#ccBox")) el.textContent = bData.name;
+      });
+    }
+  }
+
+  function saveB(){
+    localStorage.setItem("cc_b_v2", JSON.stringify(bData));
+    applyB();
+    drawB();
+  }
+
+  function paintB(){
+    document.querySelectorAll("#ccTabs button").forEach(b => {
+      const on = (b.id === "ccTabB");
+      b.style.background = on ? "#6b0f1a" : "#fff";
+      b.style.color = on ? "#fff" : "#6b0f1a";
+    });
+  }
+
+  function drawB(){
+    const area = document.getElementById("ccArea");
+    if(!area) return;
+    paintB();
+    area.innerHTML = `
+      <div style="font-weight:800;font-size:14px;margin-bottom:10px;">اللوغو والواجهة 🎨</div>
+      <div style="margin-bottom:10px;font-size:12px;">
+        <label style="display:block;margin-bottom:4px;font-weight:700;">اللوغو (صورة):</label>
+        <input id="bLogo" type="file" accept="image/*">
+        ${bData.logo ? `<div style="margin-top:6px;"><img src="${bData.logo}" style="height:44px;border-radius:8px;object-fit:contain;"></div>` : ""}
+      </div>
+      <div style="margin-bottom:10px;">
+        <label style="display:block;margin-bottom:4px;font-size:12px;font-weight:700;">اسم الماركة:</label>
+        <input id="bName" value="${(bData.name || "").replace(/"/g,"&quot;")}" placeholder="Cutie Corner" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:12px;">
+        <label style="display:block;margin-bottom:4px;font-size:12px;font-weight:700;">عبارة الواجهة:</label>
+        <input id="bTag" value="${(bData.tag || "").replace(/"/g,"&quot;")}" placeholder="... اكتب عبارة الواجهة" style="width:100%;padding:9px;border:1px solid #ddd;border-radius:10px;box-sizing:border-box;">
+      </div>
+      <button id="bSave" style="width:100%;padding:10px;border:none;border-radius:10px;background:#6b0f1a;color:#fff;font-weight:800;cursor:pointer;">حفظ اللوغو والواجهة</button>`;
+
+    document.getElementById("bLogo").onchange = e => {
+      const f = e.target.files && e.target.files[0];
+      if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { bData.logo = r.result; };
+      r.readAsDataURL(f);
+    };
+
+    document.getElementById("bSave").onclick = () => {
+      bData.name = document.getElementById("bName").value.trim() || "Cutie Corner";
+      bData.tag = document.getElementById("bTag").value.trim();
+      saveB();
+    };
+  }
+
+  function addBBtn(){
+    const bar = document.getElementById("ccTabs");
+    if(!bar || document.getElementById("ccTabB")) return;
+    const btn = document.createElement("button");
+    btn.id = "ccTabB";
+    btn.textContent = "اللوغو والواجهة";
+    btn.style.cssText = "flex:1;padding:8px;border:none;border-radius:10px;background:#fff;color:#6b0f1a;font-weight:700;font-size:12px;cursor:pointer;";
+    btn.onclick = () => window.ccOpenTab("brand");
+    bar.appendChild(btn);
+  }
+
+  const prevFn = window.ccOpenTab;
+  window.ccOpenTab = function(t){
+    addBBtn();
+    if(t === "brand") return drawB();
+    if(prevFn) prevFn(t);
+  };
+
+  window.addEventListener("load", () => {
+    applyB();
+    setTimeout(addBBtn, 250);
+  });
+})();
+</script>
