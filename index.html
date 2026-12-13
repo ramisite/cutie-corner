@@ -2773,6 +2773,13 @@ setInterval(function(){
         e.style.setProperty("display","none","important");
       }
     });
+    document.querySelectorAll("div,section").forEach(el=>{
+      if(el.closest("#ccPanel"))return;
+      const txt=(el.innerText||"").trim();
+      if(txt.startsWith("الأصناف الحالية:")&&el.offsetHeight>80&&el.offsetHeight<700){
+        el.style.setProperty("display","none","important");
+      }
+    });
   };
   document.addEventListener("click",e=>{
     const b=e.target.closest("button");
@@ -2784,8 +2791,11 @@ setInterval(function(){
   },true);
   window.addEventListener("hashchange",()=>{
     if(location.hash==="#owner"){closed=false;if(typeof openPanel==="function")openPanel("cats");}
-    hideOld();
+    hideOld();setTimeout(hideOld,120);setTimeout(hideOld,400);
   });
-  setTimeout(()=>{hideOld();if(location.hash==="#owner"&&!closed&&typeof openPanel==="function")openPanel("cats");},250);
+  [120,350,800].forEach(d=>setTimeout(()=>{
+    hideOld();
+    if(location.hash==="#owner"&&!closed&&typeof openPanel==="function")openPanel("cats");
+  },d));
 })();
 </script>
