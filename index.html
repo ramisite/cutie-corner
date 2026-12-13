@@ -2645,16 +2645,13 @@ setInterval(function(){
   });
 }, 250);
 </script>
-<style id="ccHideStyle">
-  [data-cc-old], .cc-old-filter { display: none !important; }
-</style>
 <script>
 (function(){
-  const CK="cc_cats_v2", PK="cc_prods_v2", BK="cc_brand_v2";
+  const CK="cc_cats_v3", PK="cc_prods_v3", BK="cc_brand_v3";
   const defCats=["KEYCHAINS","GIFT SETS","MODELS","ACCESSORIES"];
-  let cats = JSON.parse(localStorage.getItem(CK)||"null") || defCats.slice();
-  let ps   = JSON.parse(localStorage.getItem(PK)||"[]");
-  let bs   = JSON.parse(localStorage.getItem(BK)||'{"name":"Cutie Corner","tag":"","logo":""}');
+  let cats=JSON.parse(localStorage.getItem(CK)||"null")||defCats.slice();
+  let ps=JSON.parse(localStorage.getItem(PK)||"[]");
+  let bs=JSON.parse(localStorage.getItem(BK)||'{"name":"Cutie Corner","tag":"","logo":""}');
   let curTab="cats", img="", lg="";
 
   const sC=()=>localStorage.setItem(CK,JSON.stringify(cats));
@@ -2666,65 +2663,45 @@ setInterval(function(){
     if(bs.name){document.title=bs.name;document.querySelectorAll("header h1,.brand-name").forEach(e=>{if(!e.closest("#ccPanel"))e.textContent=bs.name;});}
   }
 
-  function cleanPage(){
-    const pOpen = !!document.getElementById("ccPanel") && document.getElementById("ccPanel").style.display==="flex";
+  function hideOld(){
+    const pOpen=document.getElementById("ccPanel")?.style.display==="flex";
     document.querySelectorAll("div,section,nav").forEach(el=>{
       if(el.id==="ccPanel"||el.closest("#ccPanel"))return;
       const t=(el.innerText||"").trim();
-      const isOldAdmin = (t.includes("Cutie Corner Admin")&&t.includes("UNLOCK")) || (t.includes("لوحة التحكم الشاملة")&&t.includes("إدارة الأصناف"));
-      const isTopFilter = t.includes("الكل") && (t.includes("KEYCHAINS")||t.includes("MODELS")) && el.children.length<=8 && t.length<140;
-      if(isOldAdmin || (isTopFilter && !pOpen)){
-        el.style.setProperty("display","none","important");
-      }
+      const old1=t.includes("Cutie Corner Admin")&&t.includes("UNLOCK");
+      const old2=t.includes("لوحة التحكم الشاملة")&&t.includes("إدارة الأصناف");
+      const topF=!pOpen&&t.includes("الكل")&&(t.includes("KEYCHAINS")||t.includes("MODELS"))&&el.children.length<=8&&t.length<140;
+      if(old1||old2||topF)el.style.setProperty("display","none","important");
     });
   }
 
-  const origPrompt = window.prompt;
-  window.prompt = function(msg){
-    if(String(msg||"").includes("رمز") || String(msg||"").toLowerCase().includes("pin")){
-      setTimeout(()=>openPanel("cats"), 40);
+  const origPrompt=window.prompt;
+  window.prompt=function(msg){
+    if(String(msg||"").includes("رمز")||String(msg||"").toLowerCase().includes("pin")){
+      setTimeout(()=>openPanel("cats"),50);
       return "1234";
     }
-    return origPrompt ? origPrompt.apply(this, arguments) : null;
+    return origPrompt?origPrompt.apply(this,arguments):null;
   };
 
-  window.ccAddCat = ()=>{
-    const inp=document.getElementById("ccNewCat");
-    const v=(inp?.value||"").trim();
-    if(!v || cats.includes(v))return;
-    cats.push(v); sC(); draw("cats");
-  };
-  window.ccRenCat = (i,v)=>{
-    const nv=(v||"").trim();
-    if(!nv)return;
-    cats[i]=nv; sC(); draw("cats");
-  };
-  window.ccDelCat = i=>{ cats.splice(i,1); sC(); draw("cats"); };
-
-  window.ccAddP = ()=>{
-    const n=(document.getElementById("pn")?.value||"").trim();
-    const pr=+(document.getElementById("pp")?.value||0);
-    const cat=document.getElementById("pc")?.value || cats[0] || "GENERAL";
-    if(!n)return;
-    ps.unshift({name:n, price:pr, cat, img});
-    img=""; sP(); draw("prods");
-  };
-  window.ccEdP = (i,k,v)=>{
-    ps[i][k] = k==="price" ? (+v||0) : v;
-    sP();
-  };
-  window.ccDelP = i=>{ ps.splice(i,1); sP(); draw("prods"); };
+  window.ccAddCat=()=>{const v=(document.getElementById("ccNewCat")?.value||"").trim();if(!v||cats.includes(v))return;cats.push(v);sC();draw("cats");};
+  window.ccRenCat=(i,v)=>{const nv=(v||"").trim();if(!nv)return;cats[i]=nv;sC();draw("cats");};
+  window.ccDelCat=i=>{cats.splice(i,1);sC();draw("cats");};
+  window.ccAddP=()=>{const n=(document.getElementById("pn")?.value||"").trim();const pr=+(document.getElementById("pp")?.value||0);const cat=document.getElementById("pc")?.value||cats[0]||"GENERAL";if(!n)return;ps.unshift({name:n,price:pr,cat,img});img="";sP();draw("prods");};
+  window.ccEdP=(i,k,v)=>{ps[i][k]=k==="price"?(+v||0):v;sP();};
+  window.ccDelP=i=>{ps.splice(i,1);sP();draw("prods");};
 
   function draw(tab){
-    if(tab) curTab=tab;
+    if(tab)curTab=tab;
+    hideOld();
     let p=document.getElementById("ccPanel");
     if(!p){
-      p=document.createElement("div"); p.id="ccPanel"; p.dir="rtl";
-      p.style.cssText="position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px";
+      p=document.createElement("div");p.id="ccPanel";p.dir="rtl";
+      p.style.cssText="position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:12px";
       document.body.appendChild(p);
     }
     p.style.display="flex";
-    const opts = cats.map(c=>`<option value="${c.replace(/"/g,"&quot;")}">${c}</option>`).join("");
+    const opts=cats.map(c=>`<option value="${c.replace(/"/g,"&quot;")}">${c}</option>`).join("");
     p.innerHTML=`<div style="width:100%;max-width:450px;max-height:88vh;overflow:auto;background:#fff;border-radius:16px;font-family:sans-serif;box-shadow:0 12px 35px rgba(0,0,0,.3)">
       <div style="background:#6b0f1a;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center">
         <b>لوحة تحكم Cutie Corner</b>
@@ -2737,7 +2714,7 @@ setInterval(function(){
       </div>
       <div id="ccBdy" style="padding:14px"></div>
     </div>`;
-    p.querySelector("#ccX").onclick=()=>{p.style.display="none";};
+    p.querySelector("#ccX").onclick=()=>{p.style.display="none";hideOld();};
     p.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>draw(b.dataset.t));
     const b=p.querySelector("#ccBdy");
 
@@ -2745,7 +2722,7 @@ setInterval(function(){
       b.innerHTML=`<div style="display:flex;gap:6px;margin-bottom:10px">
         <input id="ccNewCat" placeholder="اسم صنف جديد (مثال: STICKERS)" style="flex:1;padding:9px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
         <button onclick="ccAddCat()" style="padding:9px 14px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800">+ إضافة</button>
-      </div>` + cats.map((c,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
+      </div>`+cats.map((c,i)=>`<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px">
         <input value="${c.replace(/"/g,"&quot;")}" onchange="ccRenCat(${i},this.value)" style="flex:1;padding:8px;border:1px solid #eee;border-radius:8px;font-weight:700">
         <button onclick="ccDelCat(${i})" style="background:#fee2e2;color:#b91c1c;border:0;border-radius:8px;padding:8px 10px;font-weight:700">حذف</button>
       </div>`).join("");
@@ -2754,7 +2731,7 @@ setInterval(function(){
       <input id="pp" type="number" placeholder="السعر DA" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box">
       <select id="pc" style="width:100%;padding:9px;margin-bottom:7px;border:1px solid #ccc;border-radius:8px;background:#fff;box-sizing:border-box">${opts}</select>
       <input id="pf" type="file" accept="image/*" style="margin-bottom:8px">
-      <button onclick="ccAddP()" style="width:100%;padding:10px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800;margin-bottom:10px">+ إضافة منتج</button>` +
+      <button onclick="ccAddP()" style="width:100%;padding:10px;background:#6b0f1a;color:#fff;border:0;border-radius:8px;font-weight:800;margin-bottom:10px">+ إضافة منتج</button>`+
       ps.map((x,i)=>`<div style="display:flex;align-items:center;gap:6px;padding:7px;border:1px solid #eee;border-radius:8px;margin-bottom:6px">
         ${x.img?`<img src="${x.img}" style="width:36px;height:36px;object-fit:cover;border-radius:6px">`:""}
         <div style="flex:1;min-width:0">
@@ -2775,10 +2752,14 @@ setInterval(function(){
     }
   }
 
-  function openPanel(t="cats"){ cleanPage(); draw(t); }
+  function openPanel(t="cats"){ hideOld(); draw(t); }
 
-  cleanPage();
-  setInterval(cleanPage, 120);
-  window.addEventListener("load", ()=>{ applyB(); cleanPage(); if(location.hash==="#owner" && !window.ccAuto){ window.ccAuto=true; setTimeout(()=>openPanel("cats"),300); } });
+  window.addEventListener("DOMContentLoaded", ()=>{ hideOld(); setTimeout(hideOld, 400); });
+  window.addEventListener("load", ()=>{
+    applyB(); hideOld();
+    setTimeout(hideOld, 800);
+    if(location.hash==="#owner" && !window.ccDone){ window.ccDone=true; setTimeout(()=>openPanel("cats"), 350); }
+  });
 })();
 </script>
+                                                                                                                           
