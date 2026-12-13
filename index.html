@@ -2341,3 +2341,105 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 })();
 </script>
+<script>
+setInterval(function(){
+  document.querySelectorAll("div,section").forEach(function(e){
+    var t = e.innerText || "";
+    if(t.indexOf("Cutie Corner Admin") > -1 && t.indexOf("UNLOCK") > -1){
+      e.style.setProperty("display","none","important");
+    }
+  });
+}, 500);
+</script>
+<script>
+setInterval(function(){
+  if(document.getElementById("ccTBar")) return;
+  var box = Array.from(document.querySelectorAll("div,section")).find(function(x){
+    return (x.innerText||"").indexOf("لوحة التحكم الشاملة") > -1 && (x.innerText||"").indexOf("إدارة الأصناف") > -1;
+  });
+  if(!box || !box.firstElementChild) return;
+  var bar = document.createElement("div");
+  bar.id = "ccTBar";
+  bar.style.cssText = "display:flex;gap:6px;padding:8px 12px;background:#fdf2f4;";
+  ["الأصناف","المنتجات","اللوغو والواجهة"].forEach(function(lbl, idx){
+    var b = document.createElement("button");
+    b.textContent = lbl;
+    b.style.cssText = "flex:1;padding:8px;border:1px solid #6b0f1a;border-radius:8px;font-size:11px;font-weight:800;background:"+(idx===0?"#6b0f1a":"#fff")+";color:"+(idx===0?"#fff":"#6b0f1a");
+    b.onclick = function(){ window.ccTabMode = idx; window.dispatchEvent(new Event("ccTabChange")); };
+    bar.appendChild(b);
+  });
+  box.firstElementChild.insertAdjacentElement("afterend", bar);
+}, 500);
+</script>
+<script>
+(function(){
+  var key = "cc_p_mini_v1";
+  var def = [{name:"Moto",price:2300,cat:"MODELS",img:""},{name:"Batman keychain",price:1800,cat:"KEYCHAINS",img:""}];
+  var items = JSON.parse(localStorage.getItem(key) || "null") || def.slice();
+  var pic = "";
+
+  function save(){ localStorage.setItem(key, JSON.stringify(items)); draw(); }
+  window.ccDelP = function(i){ items.splice(i,1); save(); };
+  window.ccPrP = function(i,v){ items[i].price = Number(v||0); save(); };
+
+  function draw(){
+    var bar = document.getElementById("ccTBar");
+    if(!bar) return;
+    var btns = bar.querySelectorAll("button");
+    btns.forEach(function(b,i){
+      var on = (i === (window.ccTabMode || 0));
+      b.style.background = on ? "#6b0f1a" : "#fff";
+      b.style.color = on ? "#fff" : "#6b0f1a";
+    });
+    var view = document.getElementById("ccPView");
+    if(!view){ view = document.createElement("div"); view.id = "ccPView"; view.style.padding = "12px"; bar.insertAdjacentElement("afterend", view); }
+    var nexts = Array.from(view.parentElement.children).slice(Array.from(view.parentElement.children).indexOf(view)+1);
+    if((window.ccTabMode || 0) !== 1){ view.style.display = "none"; nexts.forEach(function(n){ n.style.display = ""; }); return; }
+    nexts.forEach(function(n){ n.style.display = "none"; });
+    view.style.display = "block";
+    view.innerHTML = '<input id="pn" placeholder="اسم المنتج" style="width:100%;padding:8px;margin-bottom:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;"><input id="pp" type="number" placeholder="السعر DA" style="width:100%;padding:8px;margin-bottom:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;"><input id="pf" type="file" accept="image/*" style="margin-bottom:6px;font-size:12px;"><button id="pa" style="width:100%;padding:9px;background:#6b0f1a;color:#fff;border:none;border-radius:8px;font-weight:800;margin-bottom:10px;">+ إضافة</button>' +
+      items.map(function(it,i){ return '<div style="display:flex;align-items:center;gap:6px;padding:6px;border:1px solid #eee;border-radius:8px;margin-bottom:5px;">'+(it.img?'<img src="'+it.img+'" style="width:36px;height:36px;object-fit:cover;border-radius:6px;">':'')+'<span style="flex:1;font-size:12px;font-weight:700;">'+it.name+'</span><input type="number" value="'+it.price+'" onchange="ccPrP('+i+',this.value)" style="width:68px;padding:4px;"><button onclick="ccDelP('+i+')" style="background:#fee2e2;color:#b91c1c;border:none;border-radius:6px;padding:4px 7px;">حذف</button></div>'; }).join("");
+    document.getElementById("pf").onchange = function(e){ var f=e.target.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){pic=r.result;}; r.readAsDataURL(f); };
+    document.getElementById("pa").onclick = function(){ var n=document.getElementById("pn").value.trim(); var p=Number(document.getElementById("pp").value||0); if(!n)return; items.unshift({name:n,price:p,cat:"ALL",img:pic}); pic=""; save(); };
+  }
+
+  window.addEventListener("ccTabChange", draw);
+  setInterval(draw, 500);
+})();
+</script>
+<script>
+(function(){
+  var key = "cc_b_mini_v1";
+  var def = {logo:"", name:"Cutie Corner", tag:""};
+  var b = JSON.parse(localStorage.getItem(key) || "null") || Object.assign({}, def);
+  var lg = "";
+
+  function apply(){
+    if(b.logo){
+      document.querySelectorAll("header img,.logo img,[class*='logo'] img").forEach(function(i){ i.src = b.logo; });
+    }
+    if(b.name){
+      document.title = b.name;
+      document.querySelectorAll("header h1,.brand-title,.brand-name").forEach(function(e){ e.textContent = b.name; });
+    }
+  }
+
+  function drawB(){
+    var bar = document.getElementById("ccTBar");
+    if(!bar) return;
+    var v = document.getElementById("ccBView");
+    if(!v){ v = document.createElement("div"); v.id = "ccBView"; v.style.padding = "12px"; bar.insertAdjacentElement("afterend", v); }
+    var nexts = Array.from(v.parentElement.children).slice(Array.from(v.parentElement.children).indexOf(v)+1);
+    if((window.ccTabMode || 0) !== 2){ v.style.display = "none"; return; }
+    nexts.forEach(function(n){ n.style.display = "none"; });
+    v.style.display = "block";
+    v.innerHTML = '<input id="bl" type="file" accept="image/*" style="margin-bottom:8px;font-size:12px;"><input id="bn" value="'+(b.name||"").replace(/"/g,"&quot;")+'" placeholder="اسم الماركة" style="width:100%;padding:8px;margin-bottom:6px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;"><input id="bt" value="'+(b.tag||"").replace(/"/g,"&quot;")+'" placeholder="عبارة الواجهة" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box;"><button id="bs" style="width:100%;padding:9px;background:#6b0f1a;color:#fff;border:none;border-radius:8px;font-weight:800;">حفظ اللوغو والواجهة</button>';
+    document.getElementById("bl").onchange = function(e){ var f=e.target.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){lg=r.result;}; r.readAsDataURL(f); };
+    document.getElementById("bs").onclick = function(){ if(lg)b.logo=lg; b.name=document.getElementById("bn").value.trim()||"Cutie Corner"; b.tag=document.getElementById("bt").value.trim(); localStorage.setItem(key,JSON.stringify(b)); apply(); drawB(); };
+  }
+
+  window.addEventListener("load", apply);
+  window.addEventListener("ccTabChange", drawB);
+  setInterval(drawB, 500);
+})();
+</script>
