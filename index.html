@@ -2762,3 +2762,57 @@ setInterval(function(){
   });
 })();
 </script>
+<script>
+(()=>{
+  const clearBlurOverlays = () => {
+    document.querySelectorAll("div, section, aside").forEach(el => {
+      if (el.id === "ccPanel" || el.closest("#ccPanel")) return;
+      if (el.id === "ccAdminShell" || el.closest("#ccAdminShell")) return;
+
+      const s = getComputedStyle(el);
+      const isFixedFull =
+        (s.position === "fixed" || s.position === "sticky") &&
+        parseFloat(s.width) >= window.innerWidth * 0.8 &&
+        parseFloat(s.height) >= window.innerHeight * 0.8;
+
+      const hasBackdropOrDim =
+        (s.backdropFilter && s.backdropFilter !== "none") ||
+        (s.webkitBackdropFilter && s.webkitBackdropFilter !== "none") ||
+        (s.backgroundColor && s.backgroundColor !== "rgba(0, 0, 0, 0)" && s.backgroundColor !== "transparent" && parseInt(s.zIndex || "0", 10) >= 50);
+
+      const hasText = (el.innerText || "").trim().length > 0;
+
+      if (isFixedFull && hasBackdropOrDim && !hasText) {
+        el.style.setProperty("display", "none", "important");
+        el.style.setProperty("backdrop-filter", "none", "important");
+        el.style.setProperty("-webkit-backdrop-filter", "none", "important");
+      }
+    });
+
+    document.documentElement.style.setProperty("filter", "none", "important");
+    document.body.style.setProperty("filter", "none", "important");
+    document.body.style.setProperty("overflow", "auto", "important");
+  };
+
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+    if (txt === "×" || txt === "✕" || btn.getAttribute("aria-label") === "Close") {
+      const panel = document.getElementById("ccPanel");
+      if (panel) panel.style.setProperty("display", "none", "important");
+
+      const oldShell = document.getElementById("ccAdminShell");
+      if (oldShell) oldShell.style.setProperty("display", "none", "important");
+
+      if (location.hash === "#owner") {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+
+      clearBlurOverlays();
+      setTimeout(clearBlurOverlays, 120);
+      setTimeout(clearBlurOverlays, 400);
+    }
+  }, true);
+})();
+</script>
