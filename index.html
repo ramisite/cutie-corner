@@ -2891,3 +2891,153 @@ setInterval(function(){
   }, 600);
 })();
 </script>
+<script>
+(()=>{
+  const EXTRA_CATS_KEY = "cc_state_extra_cats_v1";
+
+  const loadExtraCats = () => {
+    try { return JSON.parse(localStorage.getItem(EXTRA_CATS_KEY) || "[]"); } catch { return []; }
+  };
+  const saveExtraCats = (arr) => {
+    try { localStorage.setItem(EXTRA_CATS_KEY, JSON.stringify([...new Set(arr)])); } catch {}
+  };
+
+  // دمج الأصناف المضافة يدوياً مع getCategories الأصلية إن وُجدت
+  const patchCategoriesAndRender = () => {
+    if (typeof window.getCategories === "function" && !window.__ccGetCatPatched) {
+      const origGetCat = window.getCategories;
+      window.getCategories = function() {
+        const base = origGetCat.apply(this, arguments) || ["ALL"];
+        const extra = loadExtraCats().filter(Boolean);
+        return [...new Set([...base, ...extra])];
+      };
+      window.__ccGetCatPatched = true;
+    }
+  };
+
+  const refreshStoreViews = () => {
+    patchCategoriesAndRender();
+    try { if (typeof window.saveState === "function") window.saveState(); } catch {}
+    try { if (typeof window.renderFilters === "function") window.renderFilters(); } catch {}
+    try { if (typeof window.renderProducts === "function") window.renderProducts(); } catch {}
+  };
+
+  // حقن زر Download HTML داخل اللوحة
+  const ensureDownloadButton = () => {
+    const panel = Array.from(document.querySelectorAll("div, section")).find(el =>
+      (el.innerText || "").includes("لوحة تحكم Cutie Corner") && el.offsetHeight > 200
+    );
+    if (!panel || panel.querySelector("#ccDownloadHtmlBtn")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "ccDownloadHtmlBtn";
+    btn.type = "button";
+    btn.textContent = "⬇ Download HTML (حفظ نسخة للموقع)";
+    btn.style.cssText = "width:100%;margin-top:12px;padding:12px;border:none;border-radius:12px;background:#1f2937;color:#fff;font-weight:700;font-size:14px;cursor:pointer;";
+    btn.onclick = () => {
+      refreshStoreViews();
+      const clone = document.documentElement.cloneNode(true);
+      const livePanel = Array.from(clone.querySelectorAll("div, section")).find(el =>
+        (el.innerText || "").includes("لوحة تحكم Cutie Corner") && el.querySelector("#ccDownloadHtmlBtn")
+      );
+      if (livePanel) livePanel.style.display = "none";
+
+      const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    const targetBox = panel.querySelector("div > div:last-child") || panel;
+    targetBox.appendChild(btn);
+  };
+
+  // التقاط بيانات المنتج الحالي قبل أن يفرّغها الكود الأصلي
+  let pendingProductDraft = null;
+
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+
+    // 1) زر + إضافة صنف
+    if (txt === "+ إضافة") {
+      const box = btn.parentElement;
+      const input = box ? box.querySelector("input") : null;
+      const catName = (input?.value || "").trim().toUpperCase();
+      if (!catName) return;
+
+      const extra = loadExtraCats();
+      if (!extra.includes(catName)) {
+        extra.push(catName);
+        saveExtraCats(extra);
+      }
+
+      document.querySelectorAll("select").forEach(sel => {
+        if (!Array.from(sel.options).some(o => o.value === catName || o.text === catName)) {
+          const opt = document.createElement("option");
+          opt.value = catName;
+          opt.textContent = catName;
+          sel.appendChild(opt);
+        }
+      });
+
+      setTimeout(() => {
+        refreshStoreViews();
+      }, 120);
+    }
+
+    // 2) زر + إضافة منتج
+    if (txt === "+ إضافة منتج") {
+      const container = btn.closest("div")?.parentElement || document;
+      const textInputs = Array.from(container.querySelectorAll("input")).filter(inp => {
+        const t = (inp.type || "text").toLowerCase();
+        return t === "text" || t === "number";
+      });
+
+      const title = (textInputs[0]?.value || "").trim();
+      const priceRaw = (textInputs[1]?.value || "").trim();
+      const priceNum = Number(String(priceRaw).replace(/[^\d.]/g, "")) || 0;
+      const selectEl = container.querySelector("select");
+      const category = (selectEl?.value || "KEYCHAINS").trim().toUpperCase();
+      const imgEl = container.querySelector("img");
+      const image = imgEl?.src || "";
+
+      if (title) {
+        pendingProductDraft = {
+          id: "prod_" + Date.now(),
+          title,
+          name: title,
+          price: priceNum,
+          category,
+          image,
+          desc: ""
+        };
+      }
+
+      setTimeout(() => {
+        if (pendingProductDraft && typeof window.state === "object" && Array.isArray(window.state.products)) {
+          const exists = window.state.products.some(p =>
+            (p.title || p.name) === pendingProductDraft.title && Number(p.price) === pendingProductDraft.price
+          );
+          if (!exists) {
+            window.state.products.push(pendingProductDraft);
+          }
+          pendingProductDraft = null;
+        }
+        refreshStoreViews();
+      }, 200);
+    }
+  }, true);
+
+  patchCategoriesAndRender();
+  setInterval(() => {
+    ensureDownloadButton();
+    patchCategoriesAndRender();
+  }, 700);
+})();
+</script>
