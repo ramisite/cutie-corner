@@ -2733,3 +2733,161 @@ setInterval(function(){
   }, true);
 })();
 </script>
+<script>
+(()=>{
+  const CAT_KEY = "cc_custom_cats_v1";
+  const PROD_KEY = "cc_custom_prods_v1";
+
+  const getCats = () => {
+    try { return JSON.parse(localStorage.getItem(CAT_KEY) || "[]"); } catch { return []; }
+  };
+  const saveCats = (list) => localStorage.setItem(CAT_KEY, JSON.stringify([...new Set(list)]));
+
+  const getProds = () => {
+    try { return JSON.parse(localStorage.getItem(PROD_KEY) || "[]"); } catch { return []; }
+  };
+  const saveProds = (list) => localStorage.setItem(PROD_KEY, JSON.stringify(list));
+
+  // حقن زر Download HTML داخل اللوحة
+  const injectDownloadBtn = () => {
+    const panel = Array.from(document.querySelectorAll("div, section")).find(el =>
+      (el.innerText || "").includes("لوحة تحكم Cutie Corner") && el.offsetHeight > 200
+    );
+    if (!panel || panel.querySelector("#ccDownloadHtmlBtn")) return;
+
+    const btn = document.createElement("button");
+    btn.id = "ccDownloadHtmlBtn";
+    btn.type = "button";
+    btn.textContent = "⬇ Download HTML (حفظ نسخة للموقع)";
+    btn.style.cssText = "width:100%;margin-top:12px;padding:12px;border:none;border-radius:12px;background:#1f2937;color:#fff;font-weight:700;font-size:14px;cursor:pointer;";
+    btn.onclick = () => {
+      const clone = document.documentElement.cloneNode(true);
+      const livePanel = Array.from(clone.querySelectorAll("div, section")).find(el =>
+        (el.innerText || "").includes("لوحة تحكم Cutie Corner") && el.querySelector("#ccDownloadHtmlBtn")
+      );
+      if (livePanel) livePanel.style.display = "none";
+
+      const htmlContent = "<!DOCTYPE html>\n" + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+
+    const innerBox = panel.querySelector("div > div:last-child") || panel;
+    innerBox.appendChild(btn);
+  };
+
+  // تفعيل زر + إضافة في تبويب الأصناف
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest("button");
+    if (!btn) return;
+    const txt = (btn.textContent || "").trim();
+
+    if (txt === "+ إضافة") {
+      const box = btn.parentElement;
+      const input = box ? box.querySelector("input") : null;
+      const val = (input?.value || "").trim().toUpperCase();
+      if (!val) return;
+
+      const cats = getCats();
+      if (!cats.includes(val)) {
+        cats.push(val);
+        saveCats(cats);
+      }
+
+      // إضافة صف الصنف بصرياً في اللوحة فوراً
+      const listContainer = box.parentElement;
+      if (listContainer && !Array.from(listContainer.querySelectorAll("div,span")).some(n => n.textContent.trim() === val)) {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:10px 14px;margin-top:8px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;";
+        row.innerHTML = `<button type="button" style="background:#fee2e2;color:#b91c1c;border:none;padding:6px 12px;border-radius:8px;font-weight:700;">حذف</button><span style="font-weight:700;color:#5b0e18;">${val}</span>`;
+        row.querySelector("button").onclick = () => {
+          saveCats(getCats().filter(c => c !== val));
+          row.remove();
+        };
+        listContainer.appendChild(row);
+      }
+
+      // إضافته لخيارات التصنيف في تبويب المنتجات وأزرار الفلترة
+      document.querySelectorAll("select").forEach(sel => {
+        if (!Array.from(sel.options).some(o => o.value === val || o.text === val)) {
+          const opt = document.createElement("option");
+          opt.value = val;
+          opt.textContent = val;
+          sel.appendChild(opt);
+        }
+      });
+
+      const filterBar = Array.from(document.querySelectorAll("div, nav")).find(el =>
+        (el.innerText || "").includes("KEYCHAINS") && (el.innerText || "").includes("ACCESSORIES") && el.querySelectorAll("button").length >= 3
+      );
+      if (filterBar && !Array.from(filterBar.querySelectorAll("button")).some(b => b.textContent.trim() === val)) {
+        const sampleBtn = filterBar.querySelector("button");
+        const fBtn = sampleBtn.cloneNode(true);
+        fBtn.textContent = val;
+        filterBar.appendChild(fBtn);
+      }
+
+      input.value = "";
+    }
+
+    // ربط زر + إضافة منتج بواجهة المتجر
+    if (txt === "+ إضافة منتج") {
+      setTimeout(() => {
+        const panel = btn.closest("div");
+        if (!panel) return;
+        const inputs = panel.querySelectorAll("input[type='text'], input:not([type]), input[type='number']");
+        const name = (inputs[0]?.value || "").trim();
+        const price = (inputs[1]?.value || "").trim();
+        const cat = panel.querySelector("select")?.value || "KEYCHAINS";
+        const lastImg = panel.querySelector("img:last-of-type")?.src || "";
+
+        if (!name || !price) return;
+        const prods = getProds();
+        prods.push({ name, price, cat, img: lastImg });
+        saveProds(prods);
+        renderExtraProducts();
+      }, 250);
+    }
+  }, true);
+
+  // عرض المنتجات المحفوظة في شبكة المتجر الرئيسية
+  const renderExtraProducts = () => {
+    const grid = Array.from(document.querySelectorAll("div, section")).find(el =>
+      el.children.length >= 2 &&
+      (el.innerText || "").includes("DA") &&
+      !(el.innerText || "").includes("لوحة تحكم Cutie Corner")
+    );
+    if (!grid) return;
+
+    const prods = getProds();
+    prods.forEach((p, idx) => {
+      const id = "cc-extra-prod-" + idx;
+      if (document.getElementById(id)) return;
+      const sampleCard = grid.children[0];
+      if (!sampleCard) return;
+
+      const card = sampleCard.cloneNode(true);
+      card.id = id;
+      card.setAttribute("data-category", p.cat);
+      const titleEl = card.querySelector("h3, h4, .title, [class*='name'], [class*='title']") || card.querySelector("div");
+      if (titleEl) titleEl.textContent = p.name;
+      const priceEl = Array.from(card.querySelectorAll("*")).find(n => n.children.length === 0 && (n.textContent || "").includes("DA"));
+      if (priceEl) priceEl.textContent = p.price + " DA";
+      const imgEl = card.querySelector("img");
+      if (imgEl && p.img) imgEl.src = p.img;
+
+      grid.appendChild(card);
+    });
+  };
+
+  setInterval(() => {
+    injectDownloadBtn();
+    renderExtraProducts();
+  }, 600);
+})();
+</script>
