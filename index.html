@@ -945,10 +945,13 @@
       const items = [...state.marqueeItems, ...state.marqueeItems];
       track.innerHTML = items.map(t => `<span class="marquee-item">♥ ${t}</span>`).join("");
         }
-            function getCategories() {
-      const set = new Set(state.products.map(p => p.category).filter(Boolean));
-      return ["ALL", ...set];
-    }
+      function getCategories() {
+  const fromCats = Array.isArray(state.categories) ? state.categories : [];
+  const fromProds = Array.isArray(state.products) ? state.products.map(p => p.category) : [];
+  const set = new Set([...fromCats, ...fromProds].map(c => String(c || "").trim()).filter(Boolean));
+  return ["ALL", ...set];
+      }
+        
 
     function renderFilters() {
       const row = document.getElementById("filterRow");
@@ -1608,36 +1611,89 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
+document.getElementById("addProdBtn")?.addEventListener("click", () => {
+  const title = document.getElementById("newProdTitle")?.value?.trim() || "";
+  const category = document.getElementById("newProdCat")?.value?.trim() || "";
+  const price = Number(document.getElementById("newProdPrice")?.value || 0);
+  const badge = document.getElementById("newProdBadge")?.value?.trim() || "";
+  const duoEnabled = Boolean(document.getElementById("newProdDuoEnabled")?.checked);
+  const duoPrice = duoEnabled ? Number(document.getElementById("newProdDuoPrice")?.value || 0) : 0;
+  const duoText = duoEnabled ? (document.getElementById("newProdDuoText")?.value?.trim() || "") : "";
+  const desc = document.getElementById("newProdDesc")?.value?.trim() || "";
+  const file = document.getElementById("newProdImgFile")?.files?.[0];
+  if (!title || !price) return;
 
-  document.getElementById("addProdBtn")?.addEventListener("click", () => {
-    const title = document.getElementById("newProdTitle")?.value.trim();
-    const category = document.getElementById("newProdCat")?.value || "";
-    const price = Number(document.getElementById("newProdPrice")?.value || 0);
-    const badge = document.getElementById("newProdBadge")?.value.trim() || "";
-    const duoEnabled = Boolean(document.getElementById("newProdDuoEnabled")?.checked);
-    const duoPrice = duoEnabled ? Number(document.getElementById("newProdDuoPrice")?.value || 0) : 0;
-    const duoText = duoEnabled ? (document.getElementById("newProdDuoText")?.value.trim() || "") : "";
-    const desc = document.getElementById("newProdDesc")?.value.trim() || "";
-    const file = document.getElementById("newProdImgFile")?.files?.[0];
-    if (!title || !price) return;
-
-    const pushProd = (imgSrc) => {
-      state.products.unshift({ id: Date.now(), title, category, price, badge, duoEnabled, duoPrice, duoText, desc, img: imgSrc || "" });
-      saveState();
-      renderAdminProducts();
-      if (typeof renderProducts === "function") renderProducts();
-      document.getElementById("newProdTitle").value = "";
-      document.getElementById("newProdPrice").value = "";
+  const compressImageToDataURL = (imgFile, maxSize = 800, quality = 0.75) => new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxSize || height > maxSize) {
+          if (width >= height) {
+            height = Math.round((height * maxSize) / width);
+            width = maxSize;
+          } else {
+            width = Math.round((width * maxSize) / height);
+            height = maxSize;
+          }
+        }
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.onerror = () => resolve(String(ev.target?.result || ""));
+      img.src = String(ev.target?.result || "");
     };
-
-    if (file) {
-      const reader = new FileReader();
-      reader.onload = () => pushProd(reader.result);
-      reader.readAsDataURL(file);
-    } else {
-      pushProd("");
-    }
+    reader.onerror = () => resolve("");
+    reader.readAsDataURL(imgFile);
   });
+
+  const pushProd = async (imgSrc) => {
+    const safeImg = imgSrc && imgSrc.length > 1500000 ? "" : (imgSrc || "");
+    state.products = Array.isArray(state.products) ? state.products : [];
+    state.products.unshift({
+      id: Date.now(),
+      title,
+      category,
+      price,
+      badge,
+      duoEnabled,
+      duoPrice,
+      duoText,
+      desc,
+      image: safeImg
+    });
+    saveState();
+    renderAdminProducts();
+    if (typeof syncCategoriesUI === "function") syncCategoriesUI();
+    if (typeof renderFilters === "function") renderFilters();
+    if (typeof renderProducts === "function") renderProducts();
+
+    const tEl = document.getElementById("newProdTitle");
+    const pEl = document.getElementById("newProdPrice");
+    const bEl = document.getElementById("newProdBadge");
+    const dEl = document.getElementById("newProdDesc");
+    const fEl = document.getElementById("newProdImgFile");
+    if (tEl) tEl.value = "";
+    if (pEl) pEl.value = "";
+    if (bEl) bEl.value = "";
+    if (dEl) dEl.value = "";
+    if (fEl) fEl.value = "";
+  };
+
+  if (file) {
+    compressImageToDataURL(file).then(pushProd);
+  } else {
+    pushProd("");
+  }
+});
+  
+  
+  
     function renderAdminShipping() {
     const box = document.getElementById("adminShippingList");
     if (!box) return;
